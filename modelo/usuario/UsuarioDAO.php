@@ -7,16 +7,12 @@
  *  A senha é guardada com password_hash() e conferida com password_verify().
  * ========================================================================== */
 
-require_once __DIR__ . "/../ConnectionFactory.php";
+require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/Usuario.php";
 
-class UsuarioDAO {
+class UsuarioDAO extends DAO {
 
-    private $con;
 
-    public function __construct() {
-        $this->con = ConnectionFactory::getConnection();
-    }
 
     // Devolve o Usuario se e-mail e senha estiverem certos e ele estiver ativo; senão null.
     public function logar($email, $senha) {
@@ -31,7 +27,7 @@ class UsuarioDAO {
             }
             return $this->montar($linha);
         } catch (PDOException $ex) {
-            echo "Erro ao realizar login: " . $ex->getMessage();
+            $this->erro("realizar login", $ex);
             return null;
         }
     }
@@ -50,7 +46,7 @@ class UsuarioDAO {
             $stmt->execute();
             return $this->con->lastInsertId();
         } catch (PDOException $ex) {
-            echo "Erro ao cadastrar usuário: " . $ex->getMessage();
+            $this->erro("cadastrar usuário", $ex);
             return 0;
         }
     }
@@ -74,7 +70,7 @@ class UsuarioDAO {
             $stmt->bindValue(":id",     $u->getId());
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao alterar usuário: " . $ex->getMessage();
+            $this->erro("alterar usuário", $ex);
             return false;
         }
     }
@@ -87,7 +83,7 @@ class UsuarioDAO {
             $stmt->bindValue(":id",    $id);
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao alterar usuário: " . $ex->getMessage();
+            $this->erro("alterar usuário", $ex);
             return false;
         }
     }
@@ -101,7 +97,7 @@ class UsuarioDAO {
             }
             return $lista;
         } catch (PDOException $ex) {
-            echo "Erro ao listar usuários: " . $ex->getMessage();
+            $this->erro("listar usuários", $ex);
             return array();
         }
     }
@@ -114,7 +110,7 @@ class UsuarioDAO {
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
             return $linha ? $this->montar($linha) : null;
         } catch (PDOException $ex) {
-            echo "Erro ao exibir usuário: " . $ex->getMessage();
+            $this->erro("exibir usuário", $ex);
             return null;
         }
     }

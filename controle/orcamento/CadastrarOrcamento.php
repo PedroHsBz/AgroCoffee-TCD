@@ -16,27 +16,24 @@ class CadastrarOrcamento {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
         $produtoDAO    = new ProdutoDAO();
         $fornecedorDAO = new FornecedorDAO();
         $produtos      = $produtoDAO->listar(false);
         $fornecedores  = $fornecedorDAO->listar(true);   // só os ativos
 
-        if (!isset($_POST["enviar"])) {
+        if (!enviado()) {
             require __DIR__ . "/../../visao/orcamento/form.php";
             return;
         }
 
         $o = new Orcamento();
-        $o->setFornecedorId($_POST["fornecedor_id"]);
-        $o->setProdutoId($_POST["produto_id"]);
-        $o->setQuantidade((int) $_POST["quantidade"]);
-        $o->setValorUnitario($_POST["valor_unitario"]);
-        $o->setVencimento($_POST["vencimento"] == "" ? null : $_POST["vencimento"]);   // vazio = paga na chegada do produto
+        $o->setFornecedorId(campo("fornecedor_id"));
+        $o->setProdutoId(campo("produto_id"));
+        $o->setQuantidade((int) campo("quantidade"));
+        $o->setValorUnitario(campo("valor_unitario"));
+        $o->setVencimento(campo("vencimento") == "" ? null : campo("vencimento"));   // vazio = paga na chegada do produto
 
         if ($fornecedorDAO->exibir($o->getFornecedorId()) === null) {
             $erro = "Escolha o fornecedor.";

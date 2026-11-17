@@ -14,28 +14,25 @@ class SalvarUsuario {
 
     public function __construct() {
 
-        if (!temAcesso(array("gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("gerente"))) return;
 
         $dao = new UsuarioDAO();
 
         // Formulário ainda não enviado: mostra em branco ou com os dados do usuário
-        if (!isset($_POST["enviar"])) {
-            $u = isset($_GET["id"]) ? $dao->exibir($_GET["id"]) : new Usuario();
+        if (!enviado()) {
+            $u = idDaUrl() ? $dao->exibir(idDaUrl()) : new Usuario();
             require __DIR__ . "/../../visao/usuario/form.php";
             return;
         }
 
         $u = new Usuario();
-        $u->setId($_POST["id"]);
-        $u->setNome($_POST["nome"]);
-        $u->setEmail($_POST["email"]);
-        $u->setPerfil($_POST["perfil"]);
+        $u->setId(campo("id"));
+        $u->setNome(campo("nome"));
+        $u->setEmail(campo("email"));
+        $u->setPerfil(campo("perfil"));
         $u->setSenha($_POST["senha"]);
 
-        $novo = $_POST["id"] == "";
+        $novo = campo("id") == "";
 
         // Conta de cliente nasce no cadastro do site (que também cria o Cliente).
         // Aqui o gerente cria só funcionários.

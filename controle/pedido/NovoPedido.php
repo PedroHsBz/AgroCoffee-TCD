@@ -17,33 +17,30 @@ class NovoPedido {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
         $produtoDAO = new ProdutoDAO();
         $clienteDAO = new ClienteDAO();
         $produtos   = $produtoDAO->listar(true);   // para os <select> do formulário
         $clientes   = $clienteDAO->listar();
 
-        if (!isset($_POST["enviar"])) {
+        if (!enviado()) {
             require __DIR__ . "/../../visao/pedido/form.php";
             return;
         }
 
-        $produto    = $produtoDAO->exibir($_POST["produto_id"]);
-        $quantidade = (int) $_POST["quantidade"];
-        $novoNome   = trim($_POST["novo_nome"]);
-        $novoCpfCnpj = trim($_POST["novo_cpf_cnpj"]);
-        $novoTipo    = $_POST["novo_tipo"] == "Jurídica" ? "Jurídica" : "Física";
+        $produto    = $produtoDAO->exibir(campo("produto_id"));
+        $quantidade = (int) campo("quantidade");
+        $novoNome   = campo("novo_nome");
+        $novoCpfCnpj = campo("novo_cpf_cnpj");
+        $novoTipo    = campo("novo_tipo") == "Jurídica" ? "Jurídica" : "Física";
 
         // Cliente: o escolhido na lista ou um novo
-        $clienteId = $_POST["cliente_id"];
+        $clienteId = campo("cliente_id");
 
         if ($clienteId == "" && $novoNome == "") {
             $erro = "Escolha um cliente da lista ou cadastre um novo.";
-        } elseif ($clienteId == "" && trim($_POST["novo_telefone"]) == "") {
+        } elseif ($clienteId == "" && campo("novo_telefone") == "") {
             $erro = "Informe o telefone do cliente novo.";
         } elseif ($clienteId == "" && !documentoValido($novoTipo, $novoCpfCnpj)) {
             $erro = erroDocumento($novoTipo);
@@ -65,7 +62,7 @@ class NovoPedido {
             $c->setNome($novoNome);
             $c->setTipo($novoTipo);
             $c->setCpfCnpj($novoCpfCnpj);
-            $c->setTelefone(trim($_POST["novo_telefone"]));
+            $c->setTelefone(campo("novo_telefone"));
             $c->setEmail("");
             $clienteId = $clienteDAO->cadastrar($c);
         }
@@ -75,7 +72,7 @@ class NovoPedido {
         $p->setProdutoId($produto->getId());
         $p->setQuantidade($quantidade);
         $p->setValor($produto->getPreco() * $quantidade);
-        $p->setOrigem($_POST["origem"]);
+        $p->setOrigem(campo("origem"));
         $p->setEncomenda($quantidade > $produto->getEstoque() ? 1 : 0);
 
         $dao = new PedidoDAO();

@@ -14,13 +14,13 @@ class LoginUsuario {
 
     public function __construct() {
 
-        if (!isset($_POST["enviar"])) {
+        if (!enviado()) {
             require __DIR__ . "/../../visao/usuario/formLogin.php";
             return;
         }
 
         $dao     = new UsuarioDAO();
-        $usuario = $dao->logar($_POST["email"], $_POST["senha"]);
+        $usuario = $dao->logar(campo("email"), $_POST["senha"]);
 
         if ($usuario === null) {
             $erro = "E-mail ou senha incorretos.";

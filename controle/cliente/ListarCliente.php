@@ -13,14 +13,11 @@ class ListarCliente {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
         $dao   = new ClienteDAO();
-        $busca = isset($_GET["busca"]) ? trim($_GET["busca"]) : "";
-        $campo = isset($_GET["campo"]) ? $_GET["campo"] : "";   // "Buscar em" (vazio = todos os campos)
+        $busca = parametro("busca");
+        $campo = parametro("campo");   // "Buscar em" (vazio = todos os campos)
         $lista = $dao->listar($busca, $campo);
         require __DIR__ . "/../../visao/cliente/lista.php";
     }

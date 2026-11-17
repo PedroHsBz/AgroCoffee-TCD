@@ -15,25 +15,22 @@ class SalvarFornecedor {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "financeiro", "gerente"))) return;
 
         $dao = new FornecedorDAO();
 
-        if (!isset($_POST["enviar"])) {
-            $f = isset($_GET["id"]) ? $dao->exibir($_GET["id"]) : new Fornecedor();
+        if (!enviado()) {
+            $f = idDaUrl() ? $dao->exibir(idDaUrl()) : new Fornecedor();
             require __DIR__ . "/../../visao/fornecedor/form.php";
             return;
         }
 
         $f = new Fornecedor();
-        $f->setId($_POST["id"]);
-        $f->setNome(trim($_POST["nome"]));
-        $f->setCnpj(trim($_POST["cnpj"]));
-        $f->setTelefone(trim($_POST["telefone"]));
-        $f->setEmail(trim($_POST["email"]));
+        $f->setId(campo("id"));
+        $f->setNome(campo("nome"));
+        $f->setCnpj(campo("cnpj"));
+        $f->setTelefone(campo("telefone"));
+        $f->setEmail(campo("email"));
         $f->setAtivo(isset($_POST["ativo"]) ? 1 : 0);
 
         if ($f->getNome() == "" || $f->getTelefone() == "") {

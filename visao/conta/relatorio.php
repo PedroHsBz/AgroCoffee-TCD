@@ -8,17 +8,34 @@
    ============================================================ */
 ?>
 <main class="conteudo">
-    <h2>Relatório financeiro</h2>
-    <p>Período: <?php echo dataBr($de); ?> a <?php echo dataBr($ate); ?> (gerado em <?php echo date("d/m/Y H:i"); ?>)</p>
+    <!-- Título e período à esquerda; imprimir e voltar à direita -->
+    <div class="cabecalhoRelatorio">
+        <div>
+            <h2>Relatório financeiro</h2>
+            <p class="periodoInfo">
+                Período de <strong><?php echo dataBr($de); ?></strong> a <strong><?php echo dataBr($ate); ?></strong>
+                · gerado em <?php echo date("d/m/Y H:i"); ?>
+            </p>
+        </div>
+        <div class="acoesRelatorio naoImprimir">
+            <button class="botao botaoSecundario" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
+            <a class="botaoContorno" href="conta.php?fun=listar">Voltar às contas</a>
+        </div>
+    </div>
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
-    <form class="filtros naoImprimir" method="get" action="conta.php">
+    <!-- Escolha do período -->
+    <form class="painelPeriodo naoImprimir" method="get" action="conta.php">
         <input type="hidden" name="fun" value="relatorio">
-        De <input type="date" name="de" value="<?php echo $de; ?>">
-        até <input type="date" name="ate" value="<?php echo $ate; ?>">
-        <button class="botao" type="submit">Gerar</button>
-        <button class="botao botaoSecundario" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
-        <a href="conta.php?fun=listar">Voltar às contas</a>
+        <div class="campoData">
+            <label for="de">De</label>
+            <input type="date" id="de" name="de" value="<?php echo $de; ?>">
+        </div>
+        <div class="campoData">
+            <label for="ate">Até</label>
+            <input type="date" id="ate" name="ate" value="<?php echo $ate; ?>">
+        </div>
+        <button class="botao" type="submit">Gerar relatório</button>
     </form>
 
     <div class="resumo">

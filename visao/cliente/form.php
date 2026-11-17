@@ -7,7 +7,7 @@
 
 $novo = $c->getId() == "";
 ?>
-<main class="conteudo">
+<main class="conteudo container">
     <form class="formulario" method="post" action="cliente.php?fun=salvar">
         <h2><?php echo $novo ? "Novo cliente" : "Alterar cliente"; ?></h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>

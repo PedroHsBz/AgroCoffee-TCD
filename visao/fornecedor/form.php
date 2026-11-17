@@ -7,7 +7,7 @@
 
 $novo = $f->getId() == "";
 ?>
-<main class="conteudo">
+<main class="conteudo container">
     <form class="formulario" method="post" action="fornecedor.php?fun=salvar">
         <h2><?php echo $novo ? "Novo fornecedor" : "Alterar fornecedor"; ?></h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>

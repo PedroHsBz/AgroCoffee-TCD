@@ -14,13 +14,10 @@ class ExcluirCliente {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
         $dao     = new ClienteDAO();
-        $cliente = isset($_GET["id"]) ? $dao->exibir($_GET["id"]) : null;
+        $cliente = $dao->exibir(idDaUrl());
         $busca   = "";
 
         if ($cliente === null) {
@@ -31,7 +28,7 @@ class ExcluirCliente {
         }
 
         // Passo 2 — confirmado: exclui e mostra a lista
-        if (isset($_GET["conf"]) && $_GET["conf"] == "sim") {
+        if (parametro("conf") == "sim") {
             $erro = $dao->excluir($cliente);
             if ($erro === null) {
                 $status = "Cliente " . $cliente->getNome() . " excluído.";

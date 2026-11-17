@@ -16,13 +16,10 @@ class RelatorioConta {
 
     public function __construct() {
 
-        if (!temAcesso(array("financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("financeiro", "gerente"))) return;
 
-        $de   = isset($_GET["de"])  && $_GET["de"]  != "" ? $_GET["de"]  : date("Y-m-01");
-        $ate  = isset($_GET["ate"]) && $_GET["ate"] != "" ? $_GET["ate"] : date("Y-m-t");
+        $de   = parametro("de") != "" ? parametro("de") : date("Y-m-01");
+        $ate  = parametro("ate") != "" ? parametro("ate") : date("Y-m-t");
         $hoje = date("Y-m-d");
 
         if ($de > $ate) {

@@ -10,7 +10,7 @@ $novo       = $p->getId() == "";
 $categorias = array("Tratores", "Implementos");
 $condicoes  = array("Novo", "Seminovo");
 ?>
-<main class="conteudo">
+<main class="conteudo container">
     <form class="formulario" method="post" action="produto.php?fun=salvar" enctype="multipart/form-data">
         <h2><?php echo $novo ? "Novo produto" : "Alterar produto"; ?></h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>

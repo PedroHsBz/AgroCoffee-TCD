@@ -7,17 +7,13 @@
  *  CNPJ e e-mail são opcionais: campo vazio é gravado como NULL.
  * ========================================================================== */
 
-require_once __DIR__ . "/../ConnectionFactory.php";
+require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Fornecedor.php";
 
-class FornecedorDAO {
+class FornecedorDAO extends DAO {
 
-    private $con;
 
-    public function __construct() {
-        $this->con = ConnectionFactory::getConnection();
-    }
 
     public function cadastrar(Fornecedor $f) {
         try {
@@ -28,7 +24,7 @@ class FornecedorDAO {
             $this->bindDados($stmt, $f);
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao cadastrar fornecedor: " . $ex->getMessage();
+            $this->erro("cadastrar fornecedor", $ex);
             return false;
         }
     }
@@ -44,7 +40,7 @@ class FornecedorDAO {
             $stmt->bindValue(":id", $f->getId());
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao alterar fornecedor: " . $ex->getMessage();
+            $this->erro("alterar fornecedor", $ex);
             return false;
         }
     }
@@ -87,7 +83,7 @@ class FornecedorDAO {
             }
             return $lista;
         } catch (PDOException $ex) {
-            echo "Erro ao listar fornecedores: " . $ex->getMessage();
+            $this->erro("listar fornecedores", $ex);
             return array();
         }
     }
@@ -100,7 +96,7 @@ class FornecedorDAO {
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
             return $linha ? $this->montar($linha) : null;
         } catch (PDOException $ex) {
-            echo "Erro ao exibir fornecedor: " . $ex->getMessage();
+            $this->erro("exibir fornecedor", $ex);
             return null;
         }
     }

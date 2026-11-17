@@ -18,7 +18,7 @@ class CadastrarUsuario {
 
     public function __construct() {
 
-        if (!isset($_POST["enviar"])) {
+        if (!enviado()) {
             require __DIR__ . "/../../visao/usuario/formCadastro.php";
             return;
         }
@@ -26,15 +26,15 @@ class CadastrarUsuario {
         $usuarioDAO = new UsuarioDAO();
         $clienteDAO = new ClienteDAO();
 
-        $cpfCnpj   = trim($_POST["cpf_cnpj"]);
-        $tipo      = $_POST["tipo"] == "Jurídica" ? "Jurídica" : "Física";
+        $cpfCnpj   = campo("cpf_cnpj");
+        $tipo      = campo("tipo") == "Jurídica" ? "Jurídica" : "Física";
         $existente = $clienteDAO->buscarPorCpfCnpj($cpfCnpj);   // cadastrado antes no balcão?
 
-        if (trim($_POST["nome"]) == "" || $cpfCnpj == "" || trim($_POST["telefone"]) == "") {
+        if (campo("nome") == "" || $cpfCnpj == "" || campo("telefone") == "") {
             $erro = "Preencha todos os campos.";
         } elseif (!documentoValido($tipo, $cpfCnpj)) {
             $erro = erroDocumento($tipo);
-        } elseif ($usuarioDAO->emailEmUso($_POST["email"])) {
+        } elseif ($usuarioDAO->emailEmUso(campo("email"))) {
             $erro = "Este e-mail já está cadastrado.";
         } elseif ($existente !== null && $existente->getUsuarioId() != null) {
             $erro = "Este CPF/CNPJ já tem uma conta. Use a opção Entrar.";
@@ -49,8 +49,8 @@ class CadastrarUsuario {
 
         /* ----------- 1. Usuário (login) ----------- */
         $u = new Usuario();
-        $u->setNome($_POST["nome"]);
-        $u->setEmail($_POST["email"]);
+        $u->setNome(campo("nome"));
+        $u->setEmail(campo("email"));
         $u->setSenha($_POST["senha"]);
         $u->setPerfil("cliente");
         $usuarioId = $usuarioDAO->cadastrar($u);
@@ -60,11 +60,11 @@ class CadastrarUsuario {
             $clienteDAO->vincularUsuario($existente->getId(), $usuarioId);
         } else {
             $c = new Cliente();
-            $c->setNome($_POST["nome"]);
+            $c->setNome(campo("nome"));
             $c->setTipo($tipo);
             $c->setCpfCnpj($cpfCnpj);
-            $c->setTelefone($_POST["telefone"]);
-            $c->setEmail($_POST["email"]);
+            $c->setTelefone(campo("telefone"));
+            $c->setEmail(campo("email"));
             $c->setUsuarioId($usuarioId);
             $clienteDAO->cadastrar($c);
         }

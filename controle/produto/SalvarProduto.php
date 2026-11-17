@@ -15,31 +15,28 @@ class SalvarProduto {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "financeiro", "gerente"))) return;
 
         $dao = new ProdutoDAO();
 
-        if (!isset($_POST["enviar"])) {
-            $p = isset($_GET["id"]) ? $dao->exibir($_GET["id"]) : new Produto();
+        if (!enviado()) {
+            $p = idDaUrl() ? $dao->exibir(idDaUrl()) : new Produto();
             require __DIR__ . "/../../visao/produto/form.php";
             return;
         }
 
         $p = new Produto();
-        $p->setId($_POST["id"]);
-        $p->setCategoria($_POST["categoria"]);
-        $p->setMarca($_POST["marca"]);
-        $p->setModelo($_POST["modelo"]);
-        $p->setCondicao($_POST["condicao"]);
-        $p->setAno($_POST["ano"]);
-        $p->setHoras($_POST["horas"]);
-        $p->setPreco($_POST["preco"]);
-        $p->setDescricao($_POST["descricao"]);
+        $p->setId(campo("id"));
+        $p->setCategoria(campo("categoria"));
+        $p->setMarca(campo("marca"));
+        $p->setModelo(campo("modelo"));
+        $p->setCondicao(campo("condicao"));
+        $p->setAno(campo("ano"));
+        $p->setHoras(campo("horas"));
+        $p->setPreco(campo("preco"));
+        $p->setDescricao(campo("descricao"));
         $p->setAtivo(isset($_POST["ativo"]) ? 1 : 0);
-        $p->setImagem($_POST["imagemAtual"]);   // mantém a foto antiga se não enviar outra
+        $p->setImagem(campo("imagemAtual"));   // mantém a foto antiga se não enviar outra
 
         /* ----------- Upload da foto ----------- */
         if (isset($_FILES["imagem"]) && $_FILES["imagem"]["error"] === UPLOAD_ERR_OK) {
@@ -47,17 +44,28 @@ class SalvarProduto {
 
             if (in_array($extensao, array("jpg", "jpeg", "png", "webp"))) {
                 $novoNome = uniqid("produto-") . "." . $extensao;
-                $destino  = __DIR__ . "/../../assets/img/produtos/" . $novoNome;
+                $pasta    = __DIR__ . "/../../assets/img/produtos/";
 
-                if (move_uploaded_file($_FILES["imagem"]["tmp_name"], $destino)) {
+                // A pasta das fotos não vai para o GitHub (.gitignore):
+                // numa instalação nova ela é criada no primeiro upload.
+                if (!is_dir($pasta)) {
+                    mkdir($pasta, 0755, true);
+                }
+
+                if (is_dir($pasta) && move_uploaded_file($_FILES["imagem"]["tmp_name"], $pasta . $novoNome)) {
                     $p->setImagem("assets/img/produtos/" . $novoNome);
+                } else {
+                    error_log("AgroCoffee - não foi possível gravar a foto em " . $pasta);
+                    $erroFoto = "Não foi possível salvar a foto. Tente novamente ou fale com o administrador.";
                 }
             } else {
-                $erro = "A foto precisa ser JPG, PNG ou WEBP.";
+                $erroFoto = "A foto precisa ser JPG, PNG ou WEBP.";
             }
         }
 
-        if (trim($p->getMarca()) == "" || trim($p->getModelo()) == "") {
+        if (isset($erroFoto)) {
+            $erro = $erroFoto;
+        } elseif (trim($p->getMarca()) == "" || trim($p->getModelo()) == "") {
             $erro = "Informe a marca e o modelo.";
         } elseif ($p->getPreco() <= 0) {
             $erro = "Informe um preço maior que zero.";

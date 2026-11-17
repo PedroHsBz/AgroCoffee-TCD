@@ -14,32 +14,29 @@ class ExibirOrcamento {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "financeiro", "gerente"))) return;
 
         $dao       = new OrcamentoDAO();
-        $id        = isset($_GET["id"]) ? $_GET["id"] : 0;
+        $id        = idDaUrl();
         $orcamento = $dao->exibir($id);
         $gerente   = temAcesso(array("gerente"));
 
         if ($orcamento === null) {
-            echo "<main class='conteudo'><p class='erro'>Orçamento não encontrado.</p></main>";
+            naoEncontrado("Orçamento");
             return;
         }
 
-        if ($gerente && isset($_POST["aprovar"])) {
+        if ($gerente && enviado("aprovar")) {
             $erro = $dao->aprovar($orcamento);
             if ($erro === null) {
                 $status = "Orçamento aprovado. A conta a pagar foi enviada ao financeiro.";
             }
         }
 
-        if ($gerente && isset($_POST["rejeitar"])) {
-            if (trim($_POST["motivo"]) == "") {
+        if ($gerente && enviado("rejeitar")) {
+            if (campo("motivo") == "") {
                 $erro = "Informe o motivo da rejeição.";
-            } elseif ($dao->rejeitar($id, $_POST["motivo"])) {
+            } elseif ($dao->rejeitar($id, campo("motivo"))) {
                 $status = "Orçamento rejeitado.";
             } else {
                 $erro = "Só é possível rejeitar orçamentos pendentes.";

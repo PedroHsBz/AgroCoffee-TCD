@@ -13,16 +13,13 @@ class ExibirCliente {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
         $dao     = new ClienteDAO();
-        $cliente = isset($_GET["id"]) ? $dao->exibir($_GET["id"]) : null;
+        $cliente = $dao->exibir(idDaUrl());
 
         if ($cliente === null) {
-            echo "<main class='conteudo'><p class='erro'>Cliente não encontrado.</p></main>";
+            naoEncontrado("Cliente");
             return;
         }
 

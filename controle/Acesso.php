@@ -8,6 +8,7 @@
  * ========================================================================== */
 
 require_once __DIR__ . "/../modelo/usuario/Usuario.php";
+require_once __DIR__ . "/Requisicao.php";
 
 // Devolve o Usuario logado, ou null se ninguém entrou.
 function usuarioLogado() {
@@ -22,4 +23,15 @@ function usuarioLogado() {
 function temAcesso($perfis) {
     $usuario = usuarioLogado();
     return $usuario !== null && in_array($usuario->getPerfil(), $perfis);
+}
+
+// Usada no início de cada controlador: se o perfil não pode abrir a tela,
+// mostra a página de acesso negado e devolve false.
+// Exemplo: if (!exigirAcesso(array("vendedor", "gerente"))) return;
+function exigirAcesso($perfis) {
+    if (temAcesso($perfis)) {
+        return true;
+    }
+    require __DIR__ . "/../visao/layout/semAcesso.php";
+    return false;
 }

@@ -8,14 +8,13 @@
  *  também dá entrada no estoque e conclui o orçamento.
  * ========================================================================== */
 
-require_once __DIR__ . "/../ConnectionFactory.php";
+require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Conta.php";
 require_once __DIR__ . "/../orcamento/OrcamentoDAO.php";
 
-class ContaDAO {
+class ContaDAO extends DAO {
 
-    private $con;
 
     // Campos que podem ser escolhidos no "Buscar em" (ver modelo/Busca.php)
     public static function camposBusca() {
@@ -33,9 +32,6 @@ class ContaDAO {
         );
     }
 
-    public function __construct() {
-        $this->con = ConnectionFactory::getConnection();
-    }
 
     // Conta avulsa (aluguel, energia...) cadastrada pelo financeiro
     public function cadastrar(Conta $c) {
@@ -50,7 +46,7 @@ class ContaDAO {
             $stmt->bindValue(":vencimento", $c->getVencimento());
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao cadastrar conta: " . $ex->getMessage();
+            $this->erro("cadastrar conta", $ex);
             return false;
         }
     }
@@ -95,7 +91,7 @@ class ContaDAO {
             }
             return $lista;
         } catch (PDOException $ex) {
-            echo "Erro ao listar contas: " . $ex->getMessage();
+            $this->erro("listar contas", $ex);
             return array();
         }
     }
@@ -108,7 +104,7 @@ class ContaDAO {
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
             return $linha ? $this->montar($linha) : null;
         } catch (PDOException $ex) {
-            echo "Erro ao exibir conta: " . $ex->getMessage();
+            $this->erro("exibir conta", $ex);
             return null;
         }
     }
@@ -139,7 +135,7 @@ class ContaDAO {
             return null;
         } catch (PDOException $ex) {
             $this->con->rollBack();
-            return "Erro ao pagar conta: " . $ex->getMessage();
+            return $this->mensagemErro("pagar conta", $ex);
         }
     }
 
@@ -169,7 +165,7 @@ class ContaDAO {
             }
             return $lista;
         } catch (PDOException $ex) {
-            echo "Erro ao gerar relatório: " . $ex->getMessage();
+            $this->erro("gerar relatório", $ex);
             return array();
         }
     }

@@ -12,7 +12,7 @@ class ListarProduto {
 
     public function __construct() {
         $dao   = new ProdutoDAO();
-        $busca = isset($_GET["busca"]) ? trim($_GET["busca"]) : "";
+        $busca = parametro("busca");
         $lista = $dao->listar(true, $busca);
         require __DIR__ . "/../../visao/produto/lista.php";
     }

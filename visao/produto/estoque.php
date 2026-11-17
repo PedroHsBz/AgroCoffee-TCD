@@ -6,7 +6,7 @@
     Espera do CONTROLE: $produto (Produto) e $movimentos (array)
    ============================================================ */
 ?>
-<main class="conteudo">
+<main class="conteudo container">
     <h2>Estoque: <?php echo texto($produto->getNome()); ?></h2>
     <p class="destaque">Quantidade atual: <?php echo $produto->getEstoque(); ?></p>
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>

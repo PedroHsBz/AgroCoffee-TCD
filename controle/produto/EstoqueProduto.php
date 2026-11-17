@@ -14,22 +14,19 @@ class EstoqueProduto {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "financeiro", "gerente"))) return;
 
         $dao = new ProdutoDAO();
-        $id  = isset($_GET["id"]) ? $_GET["id"] : 0;
+        $id  = idDaUrl();
 
-        if (isset($_POST["enviar"])) {
-            $quantidade = (int) $_POST["quantidade"];
+        if (enviado()) {
+            $quantidade = (int) campo("quantidade");
 
             if ($quantidade < 1) {
                 $erro = "A quantidade precisa ser pelo menos 1.";
-            } elseif (trim($_POST["motivo"]) == "") {
+            } elseif (campo("motivo") == "") {
                 $erro = "Informe o motivo.";
-            } elseif (!$dao->movimentar($id, $_POST["tipo"], $quantidade, $_POST["motivo"])) {
+            } elseif (!$dao->movimentar($id, campo("tipo"), $quantidade, campo("motivo"))) {
                 $erro = "Estoque insuficiente para essa saída.";
             } else {
                 $status = "Estoque atualizado.";
@@ -38,7 +35,7 @@ class EstoqueProduto {
 
         $produto = $dao->exibir($id);
         if ($produto === null) {
-            echo "<main class='conteudo'><p class='erro'>Produto não encontrado.</p></main>";
+            naoEncontrado("Produto");
             return;
         }
 

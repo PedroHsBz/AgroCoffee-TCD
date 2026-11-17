@@ -25,6 +25,17 @@ if ($fun == "sair") {
     exit;
 }
 
+// Título da aba do navegador (WCAG 2.4.2)
+$titulos = array(
+    "cadastrar" => "Criar conta",
+    "inicio" => "Início",
+    "listar" => "Usuários",
+    "salvar" => "Cadastro de usuário",
+    "ativar" => "Usuários",
+    "logar" => "Entrar",
+);
+$tituloPagina = isset($titulos[$fun]) ? $titulos[$fun] : "Entrar";
+
 require_once __DIR__ . "/visao/layout/topo.php";
 
 switch ($fun) {

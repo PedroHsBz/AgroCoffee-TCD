@@ -16,29 +16,26 @@ class ExibirPedido {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
         $dao    = new PedidoDAO();
-        $id     = isset($_GET["id"]) ? $_GET["id"] : 0;
+        $id     = idDaUrl();
         $pedido = $dao->exibir($id);
 
         if ($pedido === null) {
-            echo "<main class='conteudo'><p class='erro'>Pedido não encontrado.</p></main>";
+            naoEncontrado("Pedido");
             return;
         }
 
-        if (isset($_POST["concluir"])) {
-            $parcelas = (int) $_POST["parcelas"];
+        if (enviado("concluir")) {
+            $parcelas = (int) campo("parcelas");
 
-            if ($_POST["vencimento"] == "") {
+            if (campo("vencimento") == "") {
                 $erro = "Informe o vencimento da 1ª parcela.";
             } elseif ($parcelas < 1 || $parcelas > 24) {
                 $erro = "O número de parcelas deve ser de 1 a 24.";
             } else {
-                $erro = $dao->concluir($pedido, $_POST["vencimento"], $parcelas);
+                $erro = $dao->concluir($pedido, campo("vencimento"), $parcelas);
                 if ($erro === null) {
                     if ($parcelas == 1) {
                         $status = "Pedido concluído. Estoque baixado e conta a receber gerada (à vista).";
@@ -57,10 +54,10 @@ class ExibirPedido {
             }
         }
 
-        if (isset($_POST["cancelar"])) {
-            if (trim($_POST["motivo"]) == "") {
+        if (enviado("cancelar")) {
+            if (campo("motivo") == "") {
                 $erro = "Informe o motivo do cancelamento.";
-            } elseif ($dao->cancelar($id, $_POST["motivo"])) {
+            } elseif ($dao->cancelar($id, campo("motivo"))) {
                 $status = "Pedido cancelado.";
             } else {
                 $erro = "Só é possível cancelar pedidos pendentes.";

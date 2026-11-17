@@ -16,17 +16,14 @@ class CancelarPedido {
 
     public function __construct() {
 
-        if (!temAcesso(array("cliente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("cliente"))) return;
 
         $clienteDAO = new ClienteDAO();
         $cliente    = $clienteDAO->buscarPorUsuario(usuarioLogado()->getId());
         $clienteId  = $cliente === null ? 0 : $cliente->getId();
 
         $dao    = new PedidoDAO();
-        $pedido = $dao->exibir($_GET["id"]);
+        $pedido = $dao->exibir(idDaUrl());
 
         // O cliente só pode cancelar pedido dele e que esteja pendente
         if ($pedido === null || $pedido->getClienteId() != $clienteId || $pedido->getStatus() != "Pendente") {
@@ -36,7 +33,7 @@ class CancelarPedido {
             return;
         }
 
-        if (isset($_GET["conf"]) && $_GET["conf"] == "sim") {
+        if (parametro("conf") == "sim") {
             $dao->cancelar($pedido->getId(), "Cancelado pelo cliente");
             $status = "Pedido #" . $pedido->getId() . " cancelado.";
             $lista  = $dao->listarDoCliente($clienteId);

@@ -13,14 +13,11 @@ class GerenciarProduto {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "financeiro", "gerente"))) return;
 
         $dao   = new ProdutoDAO();
-        $busca = isset($_GET["busca"]) ? trim($_GET["busca"]) : "";
-        $campo = isset($_GET["campo"]) ? $_GET["campo"] : "";   // "Buscar em" (vazio = todos os campos)
+        $busca = parametro("busca");
+        $campo = parametro("campo");   // "Buscar em" (vazio = todos os campos)
         $lista = $dao->listar(false, $busca, $campo);
         require __DIR__ . "/../../visao/produto/admin.php";
     }

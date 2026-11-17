@@ -17,26 +17,23 @@ class SalvarCliente {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
         $dao = new ClienteDAO();
 
-        if (!isset($_POST["enviar"])) {
-            $c = isset($_GET["id"]) ? $dao->exibir($_GET["id"]) : new Cliente();
+        if (!enviado()) {
+            $c = idDaUrl() ? $dao->exibir(idDaUrl()) : new Cliente();
             require __DIR__ . "/../../visao/cliente/form.php";
             return;
         }
 
         $c = new Cliente();
-        $c->setId($_POST["id"]);
-        $c->setNome(trim($_POST["nome"]));
-        $c->setTipo($_POST["tipo"] == "Jurídica" ? "Jurídica" : "Física");
-        $c->setCpfCnpj(trim($_POST["cpf_cnpj"]));
-        $c->setTelefone(trim($_POST["telefone"]));
-        $c->setEmail(trim($_POST["email"]));
+        $c->setId(campo("id"));
+        $c->setNome(campo("nome"));
+        $c->setTipo(campo("tipo") == "Jurídica" ? "Jurídica" : "Física");
+        $c->setCpfCnpj(campo("cpf_cnpj"));
+        $c->setTelefone(campo("telefone"));
+        $c->setEmail(campo("email"));
 
         if ($c->getNome() == "" || $c->getTelefone() == "") {
             $erro = "Informe o nome e o telefone.";

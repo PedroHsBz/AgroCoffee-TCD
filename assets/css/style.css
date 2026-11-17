@@ -6,6 +6,10 @@
     --verdeClaro: #52b788;
     --laranja: #f77f00;
     --laranjaHover: #d96f00;
+    /* Laranja escurecido para texto e botões: contraste de 4,98:1 com o branco
+       (o --laranja fica só nos detalhes decorativos) */
+    --laranjaForte: #b35500;
+    --laranjaForteHover: #9a4900;
     --bege: #fbf7f0;
     --fundo: #f6f8f6;
     --borda: #d8e2dc;
@@ -50,6 +54,21 @@ a {
 img {
     max-width: 100%;
 }
+
+/* Foco do teclado sempre visível (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+.botao:focus-visible {
+    outline: 3px solid var(--verdeEscuro);
+    outline-offset: 3px;
+}
+
+/* Dentro da lista verde do menu o contorno fica branco */
+.barraUsuario a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -3px;
+}
+
 
 /* ==========================================================================
    ANIMAÇÕES (keyframes)
@@ -219,79 +238,127 @@ header.rolou .imgLogo {
     box-shadow: 0 10px 22px rgba(27, 67, 50, .3);
 }
 
-/* Barra com os links do usuário logado */
+/* Menu do usuário logado: botão ☰ no topo (onde ficava o Sair) que abre uma
+   lista para baixo, com o Sair no fim. Usa o Dropdown do Bootstrap 5 (só o JS):
+   o Bootstrap põe/tira a classe .show e posiciona a lista (Popper);
+   o visual abaixo é do AgroCoffee. */
 
-.menuUser {
-    background: linear-gradient(100deg, var(--verdeEscuro), var(--verde));
-    color: white;
-    padding: 14px 0;
-    margin: 0;
-    text-align: left;
+.menuConta {
+    position: relative;       /* a lista abre logo abaixo do botão */
+    flex: 0 0 auto;
 }
 
 .barraUsuario {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    padding: 12px 5%;
+    position: absolute;       /* o Popper do Bootstrap calcula o lugar exato */
+    z-index: 300;
+    min-width: 240px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, var(--verdeEscuro), var(--verde));
+    box-shadow: var(--sombraForte);
 }
 
 .barraUsuario a {
+    position: relative;       /* o texto fica por cima da pílula */
+    z-index: 1;
+    display: block;
     color: white;
     text-decoration: none;
     border-radius: 999px;
-    padding: 10px 20px;
-    transition: background .25s, transform .25s;
+    padding: 11px 18px;
+    transition: color .25s;
 }
 
-.barraUsuario a:hover {
-    background: rgba(255, 255, 255, .15);
-    transform: translateX(4px);
+/* Linha que separa o Sair dos outros itens (.dropdown-divider do Bootstrap) */
+.barraUsuario .dropdown-divider {
+    width: 100%;
+    margin: 6px 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, .25);
 }
 
-/* Menu ☰ do usuário: começa fechado; clicar no ☰ abre e fecha */
-.menuCheck {
-    display: none;            /* o checkbox nunca aparece */
+/* Página atual: texto em negrito (a pílula fica atrás dele) */
+.barraUsuario a.ativo {
+    font-weight: 700;
 }
 
+/* Pílula clara que desliza entre os links (movida pelo animacoes.js) */
+.pilula {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .18);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .35s var(--curva), width .35s var(--curva), height .35s var(--curva), opacity .2s;
+}
+
+.pilula.semTransicao {
+    transition: none;
+}
+
+/* Sem JavaScript, o link da página atual ainda fica marcado */
+html:not(.js) .barraUsuario a.ativo {
+    background: rgba(255, 255, 255, .18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pilula {
+        transition: opacity .2s;
+    }
+}
+
+/* Botão ☰ Menu com o mesmo visual do antigo botão Sair / Entrar */
 .botaoMenu {
     display: inline-block;
-    font-size: 20px;
+    background: var(--verdeEscuro);
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    font-family: inherit;
+    font-size: 16px;
     font-weight: 600;
-    margin: 0 5%;
-    padding: 4px 14px;
-    border-radius: 8px;
+    border-radius: 999px;
     cursor: pointer;
     user-select: none;
-    transition: background .25s;
+    box-shadow: 0 6px 16px rgba(27, 67, 50, .25);
+    transition: background .3s, transform .3s var(--curva), box-shadow .3s;
 }
 
-.botaoMenu:hover {
-    background: rgba(255, 255, 255, .15);
+.botaoMenu:hover,
+.botaoMenu[aria-expanded="true"] {
+    background: var(--verde);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(27, 67, 50, .3);
 }
 
-.menuUser .barraUsuario {
-    display: none;            /* menu fechado */
+/* Fechado por padrão; o Bootstrap acrescenta .show ao abrir */
+.barraUsuario {
+    display: none;
 }
 
-/* ☰ clicado (checkbox marcado): o menu abre deslizando */
-.menuCheck:checked ~ .barraUsuario {
-    display: grid;
-    animation: descer .35s var(--curva);
+/* O Bootstrap lê esta variável para alinhar a lista pela direita do botão
+   (no CSS dele vem pronta; como só usamos o JS, declaramos aqui) */
+.dropdown-menu-end {
+    --bs-position: end;
 }
 
-/* No celular o menu aberto mostra um link por linha */
-@media (max-width: 800px) {
-    .menuUser .barraUsuario {
-        grid-template-columns: 1fr;
-        padding: 10px 0 0;
-    }
+.barraUsuario.show {
+    display: flex;
+    animation: aparecer .25s var(--curva);
+}
 
-    .barraUsuario a {
-        margin: 0;
-        border-radius: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-    }
+@keyframes aparecer {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 /* ==========================================================================
@@ -304,35 +371,6 @@ header.rolou .imgLogo {
     display: flex;
     background: linear-gradient(135deg, var(--bege) 0%, #eef6f0 100%);
     padding: 80px 0;
-}
-
-/* Bolhas decorativas no fundo */
-.hero::before,
-.hero::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: .45;
-    pointer-events: none;
-    animation: bolha 12s ease-in-out infinite;
-}
-
-.hero::before {
-    width: 380px;
-    height: 380px;
-    background: var(--verdeClaro);
-    top: -120px;
-    left: -100px;
-}
-
-.hero::after {
-    width: 320px;
-    height: 320px;
-    background: #ffb703;
-    bottom: -120px;
-    right: -60px;
-    animation-delay: -6s;
 }
 
 .heroInterna {
@@ -367,7 +405,7 @@ header.rolou .imgLogo {
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: var(--laranja);
+    color: var(--laranjaForte);
     background: rgba(247, 127, 0, .1);
     padding: 6px 14px;
     border-radius: 999px;
@@ -416,7 +454,8 @@ header.rolou .imgLogo {
     position: relative;
     overflow: hidden;
     display: inline-block;
-    background: linear-gradient(135deg, var(--laranja), #ff9e1b);
+    /* Degradê nos tons escuros: o texto branco fica com contraste de 4,98:1 ou mais */
+    background: linear-gradient(135deg, var(--laranjaForte), var(--laranjaForteHover));
     color: white;
     padding: 18px 34px;
     border-radius: 999px;
@@ -484,6 +523,21 @@ section:not(.hero) > h2::after {
     box-shadow: var(--sombra);
     transition: transform .45s var(--curva), box-shadow .45s, background .45s;
     padding-bottom: 16px;
+    /* Os dois textos (normal e do hover) ficam na mesma linha da grade:
+       o card já nasce com a altura do maior e não cresce no hover,
+       então o rodapé não se mexe */
+    display: grid;
+    grid-template-rows: auto auto;
+}
+
+.card .img-card {
+    grid-row: 1;
+}
+
+.card .card-text,
+.card .texto-oculto {
+    grid-row: 2;
+    grid-column: 1;
 }
 
 .img-card {
@@ -510,11 +564,12 @@ section:not(.hero) > h2::after {
 
 .card-text p:first-of-type {
     font-weight: 600;
-    color: var(--laranja);
+    color: var(--laranjaForte);
 }
 
 .texto-oculto {
-    display: none;
+    visibility: hidden;       /* escondido, mas já ocupa espaço */
+    opacity: 0;
     font-size: 16px;
     text-align: left;
     padding: 0 22px;
@@ -537,11 +592,13 @@ section:not(.hero) > h2::after {
 }
 
 .card:hover .card-text {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
 }
 
 .card:hover .texto-oculto {
-    display: block;
+    visibility: visible;
+    opacity: 1;
     animation: subir .45s var(--curva);
 }
 
@@ -609,12 +666,13 @@ section:not(.hero) > h2::after {
 /* Botões */
 .botao {
     display: inline-block;
-    background: var(--laranja);
+    background: var(--laranjaForte);
     color: white;
     border: none;
     border-radius: 999px;
-    padding: 10px 22px;
-    font-size: 15px;
+    min-height: 44px;         /* área de toque mínima */
+    padding: 12px 24px;
+    font-size: 16px;
     font-weight: 600;
     font-family: inherit;
     text-decoration: none;
@@ -625,7 +683,7 @@ section:not(.hero) > h2::after {
 
 .botao:hover {
     color: white;
-    background: var(--laranjaHover);
+    background: var(--laranjaForteHover);
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(247, 127, 0, .35);
 }
@@ -731,6 +789,13 @@ section:not(.hero) > h2::after {
     box-shadow: var(--sombra);
     text-align: left;
     animation: subir .6s var(--curva) both;
+}
+
+/* Formulário sozinho na página (cadastros, login...): centralizado no container.
+   Em telas com mais conteúdo (ex.: estoque) ele segue alinhado com o resto. */
+.conteudo > .formulario:only-child {
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .formulario label {
@@ -888,23 +953,70 @@ section:not(.hero) > h2::after {
 }
 
 /* Atalhos da página inicial do usuário */
+/* Página inicial do usuário: faixa de boas-vindas */
+.boasVindas {
+    padding: 28px 32px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, var(--verdeEscuro), var(--verde));
+    color: white;
+    box-shadow: var(--sombraForte);
+}
+
+.boasVindas h2 {
+    margin: 6px 0 4px;
+    color: white;
+}
+
+.boasVindas p {
+    margin: 0;
+    color: rgba(255, 255, 255, .88);
+}
+
+.boasVindas .perfilEtiqueta {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .18);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* Atalhos agrupados por área */
+.grupoAtalhos {
+    margin-bottom: 28px;
+}
+
+.grupoAtalhos h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--verde);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
 .atalhos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
 }
 
 .atalho {
     position: relative;
     overflow: hidden;
-    flex: 1 1 250px;
-    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 88px;
+    padding: 18px 20px;
     border: 1px solid var(--borda);
     border-radius: 16px;
     background: white;
     box-shadow: var(--sombra);
-    font-weight: 600;
-    font-size: 17px;
+    color: var(--verdeEscuro);
     text-decoration: none;
     transition: transform .35s var(--curva), box-shadow .35s, border-color .35s, color .35s;
 }
@@ -933,7 +1045,147 @@ section:not(.hero) > h2::after {
     transform: scaleY(1);
 }
 
+/* Ícone num círculo verde-claro */
+.iconeAtalho {
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--fundoVerde);
+    color: var(--verde);
+    transition: background .35s, color .35s;
+}
+
+.atalho:hover .iconeAtalho {
+    background: var(--verdeEscuro);
+    color: white;
+}
+
+.textoAtalho {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.textoAtalho strong {
+    font-size: 16px;
+}
+
+.textoAtalho small {
+    font-size: 14px;
+    color: var(--verde);
+}
+
+/* Seta que aparece deslizando no hover */
+.setaAtalho {
+    font-size: 20px;
+    color: var(--laranjaForte);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity .3s, transform .3s var(--curva);
+}
+
+.atalho:hover .setaAtalho,
+.atalho:focus-visible .setaAtalho {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 /* ===== RELATÓRIO ===== */
+
+/* Relatório financeiro: cabeçalho (título + ações) e painel do período */
+.cabecalhoRelatorio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.cabecalhoRelatorio h2 {
+    margin: 0;
+}
+
+.periodoInfo {
+    margin: 6px 0 0;
+    color: var(--verde);
+}
+
+.acoesRelatorio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Botão só com contorno (ação secundária, como "Voltar") */
+.botaoContorno {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1.5px solid var(--verde);
+    border-radius: 999px;
+    color: var(--verde);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s, color .25s;
+}
+
+.botaoContorno:hover {
+    background: var(--fundoVerde);
+    color: var(--verdeEscuro);
+}
+
+.painelPeriodo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 0 0 22px;
+    padding: 18px 20px;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.campoData {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campoData label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--verde);
+}
+
+.campoData input {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--borda);
+    border-radius: 12px;
+    background: white;
+    color: var(--verdeEscuro);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.campoData input:focus {
+    outline: none;
+    border-color: var(--verdeClaro);
+    box-shadow: 0 0 0 4px rgba(82, 183, 136, .2);
+}
+
+.painelPeriodo .botao {
+    margin: 0;
+}
 
 .resumo {
     display: grid;
@@ -976,7 +1228,6 @@ section:not(.hero) > h2::after {
 
     .navbar,
     header,
-    .menuUser,
     footer,
     .whats,
     .naoImprimir {
@@ -1058,7 +1309,7 @@ section:not(.hero) > h2::after {
 .preco {
     font-size: 24px;
     font-weight: 800;
-    color: var(--laranja);
+    color: var(--laranjaForte);
     margin: 8px 0 14px;
 }
 
@@ -1084,8 +1335,23 @@ section:not(.hero) > h2::after {
     flex: 1;
 }
 
+/* Nome do produto: virou <h1>, mantém o tamanho que tinha como <h2> */
+.detalheProduto h1 {
+    font-size: 32px;
+    margin: 4px 0 0;
+}
+
+/* Links soltos do detalhe e do rodapé com área de toque de 44 px */
+.detalheProduto a:not(.botao),
+.rodape a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
 .formPedido input {
     width: 80px;
+    min-height: 44px;
     padding: 9px;
     margin: 0 10px;
     border: 1.5px solid var(--borda);
@@ -1109,6 +1375,13 @@ section:not(.hero) > h2::after {
 .rodapeSup {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+}
+
+/* Marca do rodapé: era <h1>; virou <p> com a mesma aparência */
+.agencia {
+    font-size: 2em;
+    font-weight: 700;
+    margin: .67em 0;
 }
 
 .tituloRodape {

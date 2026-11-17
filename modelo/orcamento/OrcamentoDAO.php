@@ -10,14 +10,13 @@
  *                  (chamado pelo ContaDAO quando a conta é paga)
  * ========================================================================== */
 
-require_once __DIR__ . "/../ConnectionFactory.php";
+require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Orcamento.php";
 require_once __DIR__ . "/../produto/ProdutoDAO.php";
 
-class OrcamentoDAO {
+class OrcamentoDAO extends DAO {
 
-    private $con;
 
     private $select = "SELECT o.*, f.nome AS fornecedor_nome,
                               CONCAT(pr.marca, ' ', pr.modelo) AS produto_nome
@@ -25,9 +24,6 @@ class OrcamentoDAO {
                          JOIN fornecedor f ON f.id  = o.fornecedor_id
                          JOIN produto pr   ON pr.id = o.produto_id";
 
-    public function __construct() {
-        $this->con = ConnectionFactory::getConnection();
-    }
 
     public function cadastrar(Orcamento $o) {
         try {
@@ -42,7 +38,7 @@ class OrcamentoDAO {
             $stmt->bindValue(":vencimento", $o->getVencimento());
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao cadastrar orçamento: " . $ex->getMessage();
+            $this->erro("cadastrar orçamento", $ex);
             return false;
         }
     }
@@ -81,7 +77,7 @@ class OrcamentoDAO {
             }
             return $lista;
         } catch (PDOException $ex) {
-            echo "Erro ao listar orçamentos: " . $ex->getMessage();
+            $this->erro("listar orçamentos", $ex);
             return array();
         }
     }
@@ -94,7 +90,7 @@ class OrcamentoDAO {
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
             return $linha ? $this->montar($linha) : null;
         } catch (PDOException $ex) {
-            echo "Erro ao exibir orçamento: " . $ex->getMessage();
+            $this->erro("exibir orçamento", $ex);
             return null;
         }
     }
@@ -126,7 +122,7 @@ class OrcamentoDAO {
             return null;
         } catch (PDOException $ex) {
             $this->con->rollBack();
-            return "Erro ao aprovar orçamento: " . $ex->getMessage();
+            return $this->mensagemErro("aprovar orçamento", $ex);
         }
     }
 
@@ -141,7 +137,7 @@ class OrcamentoDAO {
             $stmt->execute();
             return $stmt->rowCount() > 0;
         } catch (PDOException $ex) {
-            echo "Erro ao rejeitar orçamento: " . $ex->getMessage();
+            $this->erro("rejeitar orçamento", $ex);
             return false;
         }
     }

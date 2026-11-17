@@ -13,10 +13,10 @@ class ExibirProduto {
 
     public function __construct() {
         $dao     = new ProdutoDAO();
-        $produto = isset($_GET["id"]) ? $dao->exibir($_GET["id"]) : null;
+        $produto = $dao->exibir(idDaUrl());
 
         if ($produto === null || $produto->getAtivo() == 0) {
-            echo "<main class='conteudo'><p class='erro'>Produto não encontrado.</p></main>";
+            naoEncontrado("Produto");
             return;
         }
 

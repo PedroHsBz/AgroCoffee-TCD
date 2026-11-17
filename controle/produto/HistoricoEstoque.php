@@ -13,10 +13,7 @@ class HistoricoEstoque {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "financeiro", "gerente"))) return;
 
         $dao        = new ProdutoDAO();
         $movimentos = $dao->listarTodosMovimentos();

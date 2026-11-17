@@ -14,13 +14,10 @@ class ExcluirProduto {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "financeiro", "gerente"))) return;
 
         $dao     = new ProdutoDAO();
-        $produto = isset($_GET["id"]) ? $dao->exibir($_GET["id"]) : null;
+        $produto = $dao->exibir(idDaUrl());
 
         if ($produto === null) {
             $erro  = "Produto não encontrado.";
@@ -30,7 +27,7 @@ class ExcluirProduto {
         }
 
         // Passo 2 — confirmado: exclui e mostra a lista
-        if (isset($_GET["conf"]) && $_GET["conf"] == "sim") {
+        if (parametro("conf") == "sim") {
             $erro = $dao->excluir($produto->getId());
 
             if ($erro === null) {

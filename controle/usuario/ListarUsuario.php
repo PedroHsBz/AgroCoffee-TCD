@@ -12,10 +12,7 @@ class ListarUsuario {
 
     public function __construct() {
 
-        if (!temAcesso(array("gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("gerente"))) return;
 
         $dao   = new UsuarioDAO();
         $lista = $dao->listar();

@@ -14,7 +14,7 @@ if ($u->getPerfil() == "cliente") {
     $perfis[] = "cliente";
 }
 ?>
-<main class="conteudo">
+<main class="conteudo container">
     <form class="formulario" method="post" action="usuario.php?fun=salvar">
         <h2><?php echo $novo ? "Novo usuário" : "Alterar usuário"; ?></h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>

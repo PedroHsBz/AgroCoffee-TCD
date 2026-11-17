@@ -9,14 +9,13 @@
  *  conta a receber. Se qualquer passo falhar, nada é gravado (rollBack).
  * ========================================================================== */
 
-require_once __DIR__ . "/../ConnectionFactory.php";
+require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Pedido.php";
 require_once __DIR__ . "/../produto/ProdutoDAO.php";
 
-class PedidoDAO {
+class PedidoDAO extends DAO {
 
-    private $con;
 
     // SELECT usado nas listagens, já trazendo o nome do cliente e do produto
     private $select = "SELECT p.*, c.nome AS cliente_nome, c.telefone AS cliente_telefone, c.email AS cliente_email,
@@ -42,9 +41,6 @@ class PedidoDAO {
         );
     }
 
-    public function __construct() {
-        $this->con = ConnectionFactory::getConnection();
-    }
 
     public function cadastrar(Pedido $p) {
         try {
@@ -60,7 +56,7 @@ class PedidoDAO {
             $stmt->bindValue(":encomenda",  $p->getEncomenda());
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao cadastrar pedido: " . $ex->getMessage();
+            $this->erro("cadastrar pedido", $ex);
             return false;
         }
     }
@@ -90,7 +86,7 @@ class PedidoDAO {
             $stmt->execute();
             return $this->montarLista($stmt);
         } catch (PDOException $ex) {
-            echo "Erro ao listar pedidos: " . $ex->getMessage();
+            $this->erro("listar pedidos", $ex);
             return array();
         }
     }
@@ -103,7 +99,7 @@ class PedidoDAO {
             $stmt->execute();
             return $this->montarLista($stmt);
         } catch (PDOException $ex) {
-            echo "Erro ao listar pedidos: " . $ex->getMessage();
+            $this->erro("listar pedidos", $ex);
             return array();
         }
     }
@@ -116,7 +112,7 @@ class PedidoDAO {
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
             return $linha ? $this->montar($linha) : null;
         } catch (PDOException $ex) {
-            echo "Erro ao exibir pedido: " . $ex->getMessage();
+            $this->erro("exibir pedido", $ex);
             return null;
         }
     }
@@ -133,7 +129,7 @@ class PedidoDAO {
             $stmt->execute();
             return $stmt->rowCount() > 0;
         } catch (PDOException $ex) {
-            echo "Erro ao cancelar pedido: " . $ex->getMessage();
+            $this->erro("cancelar pedido", $ex);
             return false;
         }
     }
@@ -204,7 +200,7 @@ class PedidoDAO {
             return null;
         } catch (PDOException $ex) {
             $this->con->rollBack();
-            return "Erro ao concluir pedido: " . $ex->getMessage();
+            return $this->mensagemErro("concluir pedido", $ex);
         }
     }
 

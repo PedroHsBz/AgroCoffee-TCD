@@ -14,10 +14,7 @@ class MeusPedidos {
 
     public function __construct() {
 
-        if (!temAcesso(array("cliente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("cliente"))) return;
 
         $clienteDAO = new ClienteDAO();
         $cliente    = $clienteDAO->buscarPorUsuario(usuarioLogado()->getId());

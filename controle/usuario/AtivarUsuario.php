@@ -14,18 +14,15 @@ class AtivarUsuario {
 
     public function __construct() {
 
-        if (!temAcesso(array("gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("gerente"))) return;
 
         $dao   = new UsuarioDAO();
-        $ativo = $_GET["ativo"] == "1" ? 1 : 0;
+        $ativo = parametro("ativo") == "1" ? 1 : 0;
 
-        if ($_GET["id"] == usuarioLogado()->getId()) {
+        if (idDaUrl() == usuarioLogado()->getId()) {
             $erro = "Você não pode desativar o seu próprio usuário.";
         } else {
-            $dao->alterarAtivo($_GET["id"], $ativo);
+            $dao->alterarAtivo(idDaUrl(), $ativo);
             $status = $ativo == 1 ? "Usuário ativado." : "Usuário desativado.";
         }
 

@@ -7,17 +7,13 @@
  *  CPF/CNPJ e e-mail são opcionais: campo vazio é gravado como NULL.
  * ========================================================================== */
 
-require_once __DIR__ . "/../ConnectionFactory.php";
+require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Cliente.php";
 
-class ClienteDAO {
+class ClienteDAO extends DAO {
 
-    private $con;
 
-    public function __construct() {
-        $this->con = ConnectionFactory::getConnection();
-    }
 
     // Grava o cliente e devolve o id dele (ou 0 se der erro)
     public function cadastrar(Cliente $c) {
@@ -31,7 +27,7 @@ class ClienteDAO {
             $stmt->execute();
             return $this->con->lastInsertId();
         } catch (PDOException $ex) {
-            echo "Erro ao cadastrar cliente: " . $ex->getMessage();
+            $this->erro("cadastrar cliente", $ex);
             return 0;
         }
     }
@@ -46,7 +42,7 @@ class ClienteDAO {
             $stmt->bindValue(":id", $c->getId());
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao alterar cliente: " . $ex->getMessage();
+            $this->erro("alterar cliente", $ex);
             return false;
         }
     }
@@ -84,7 +80,7 @@ class ClienteDAO {
             $stmt->execute();
             return null;
         } catch (PDOException $ex) {
-            return "Erro ao excluir cliente: " . $ex->getMessage();
+            return $this->mensagemErro("excluir cliente", $ex);
         }
     }
 
@@ -122,7 +118,7 @@ class ClienteDAO {
             }
             return $lista;
         } catch (PDOException $ex) {
-            echo "Erro ao listar clientes: " . $ex->getMessage();
+            $this->erro("listar clientes", $ex);
             return array();
         }
     }
@@ -160,7 +156,7 @@ class ClienteDAO {
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
             return $linha ? $this->montar($linha) : null;
         } catch (PDOException $ex) {
-            echo "Erro ao buscar cliente: " . $ex->getMessage();
+            $this->erro("buscar cliente", $ex);
             return null;
         }
     }

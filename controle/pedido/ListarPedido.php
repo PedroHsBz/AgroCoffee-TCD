@@ -13,16 +13,13 @@ class ListarPedido {
 
     public function __construct() {
 
-        if (!temAcesso(array("vendedor", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
-        $filtro = isset($_GET["status"]) ? $_GET["status"] : "";
+        $filtro = parametro("status");
 
         $dao   = new PedidoDAO();
-        $busca = isset($_GET["busca"]) ? trim($_GET["busca"]) : "";
-        $campo = isset($_GET["campo"]) ? $_GET["campo"] : "";   // "Buscar em" (vazio = todos os campos)
+        $busca = parametro("busca");
+        $campo = parametro("campo");   // "Buscar em" (vazio = todos os campos)
         $lista = $dao->listar($filtro, $busca, $campo);
         require __DIR__ . "/../../visao/pedido/lista.php";
     }

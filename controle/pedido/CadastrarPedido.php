@@ -15,17 +15,14 @@ class CadastrarPedido {
 
     public function __construct() {
 
-        if (!temAcesso(array("cliente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("cliente"))) return;
 
         $produtoDAO = new ProdutoDAO();
-        $produto    = $produtoDAO->exibir($_POST["produto_id"]);
-        $quantidade = (int) $_POST["quantidade"];
+        $produto    = $produtoDAO->exibir(campo("produto_id"));
+        $quantidade = (int) campo("quantidade");
 
         if ($produto === null || $produto->getAtivo() == 0) {
-            echo "<main class='conteudo'><p class='erro'>Produto não encontrado.</p></main>";
+            naoEncontrado("Produto");
             return;
         }
         if ($quantidade < 1) {

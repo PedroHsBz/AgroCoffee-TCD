@@ -12,21 +12,18 @@ class CadastrarConta {
 
     public function __construct() {
 
-        if (!temAcesso(array("financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("financeiro", "gerente"))) return;
 
-        if (!isset($_POST["enviar"])) {
+        if (!enviado()) {
             require __DIR__ . "/../../visao/conta/form.php";
             return;
         }
 
         $c = new Conta();
-        $c->setTipo($_POST["tipo"]);
-        $c->setDescricao($_POST["descricao"]);
-        $c->setValor($_POST["valor"]);
-        $c->setVencimento($_POST["vencimento"] == "" ? null : $_POST["vencimento"]);   // vazio = sem vencimento
+        $c->setTipo(campo("tipo"));
+        $c->setDescricao(campo("descricao"));
+        $c->setValor(campo("valor"));
+        $c->setVencimento(campo("vencimento") == "" ? null : campo("vencimento"));   // vazio = sem vencimento
 
         if (trim($c->getDescricao()) == "") {
             $erro = "Informe a descrição.";

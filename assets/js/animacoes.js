@@ -49,4 +49,52 @@ document.addEventListener("DOMContentLoaded", function () {
         window.addEventListener("scroll", verificar, { passive: true });
         verificar();
     }
+
+    // Barra do usuário com destaque: a pílula desliza até o link
+    // sob o mouse (ou com foco do teclado) e volta para a página atual.
+    var barra = document.querySelector(".barraUsuario");
+    var pilula = barra ? barra.querySelector(".pilula") : null;
+    if (barra && pilula) {
+        var ativo = barra.querySelector("a.ativo");
+
+        var moverPara = function (link) {
+            if (!link || link.offsetWidth === 0) {      // menu fechado ou sem link ativo
+                pilula.style.opacity = "0";
+                return;
+            }
+            pilula.style.opacity = "1";
+            pilula.style.width = link.offsetWidth + "px";
+            pilula.style.height = link.offsetHeight + "px";
+            pilula.style.transform = "translate(" + link.offsetLeft + "px, " + link.offsetTop + "px)";
+        };
+
+        barra.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("mouseenter", function () { moverPara(link); });
+            link.addEventListener("focus", function () { moverPara(link); });
+        });
+        barra.addEventListener("mouseleave", function () { moverPara(ativo); });
+        barra.addEventListener("focusout", function (e) {
+            if (!barra.contains(e.relatedTarget)) {
+                moverPara(ativo);
+            }
+        });
+
+        // Abrir, fechar (clique fora / Esc) e as setas do teclado são do Dropdown
+        // do Bootstrap. Aqui só reposicionamos a pílula quando a lista abre
+        // (evento "shown.bs.dropdown", disparado no botão ☰ Menu).
+        var botaoMenu = document.getElementById("menuUsuario");
+        if (botaoMenu) {
+            botaoMenu.addEventListener("shown.bs.dropdown", function () {
+                pilula.classList.add("semTransicao");
+                moverPara(ativo);
+                requestAnimationFrame(function () { pilula.classList.remove("semTransicao"); });
+            });
+        }
+        window.addEventListener("resize", function () { moverPara(ativo); });
+
+        // Primeira posição sem animação (não "voa" do canto ao carregar)
+        pilula.classList.add("semTransicao");
+        moverPara(ativo);
+        requestAnimationFrame(function () { pilula.classList.remove("semTransicao"); });
+    }
 });

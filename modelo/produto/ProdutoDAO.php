@@ -8,17 +8,13 @@
  *  estoque do produto e registra a movimentação.
  * ========================================================================== */
 
-require_once __DIR__ . "/../ConnectionFactory.php";
+require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Produto.php";
 
-class ProdutoDAO {
+class ProdutoDAO extends DAO {
 
-    private $con;
 
-    public function __construct() {
-        $this->con = ConnectionFactory::getConnection();
-    }
 
     // $somenteAtivos = true para o catálogo do site
     // Campos que podem ser escolhidos no "Buscar em" (ver modelo/Busca.php)
@@ -61,7 +57,7 @@ class ProdutoDAO {
             }
             return $lista;
         } catch (PDOException $ex) {
-            echo "Erro ao listar produtos: " . $ex->getMessage();
+            $this->erro("listar produtos", $ex);
             return array();
         }
     }
@@ -74,7 +70,7 @@ class ProdutoDAO {
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
             return $linha ? $this->montar($linha) : null;
         } catch (PDOException $ex) {
-            echo "Erro ao exibir produto: " . $ex->getMessage();
+            $this->erro("exibir produto", $ex);
             return null;
         }
     }
@@ -89,7 +85,7 @@ class ProdutoDAO {
             $this->bindDados($stmt, $p);
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao cadastrar produto: " . $ex->getMessage();
+            $this->erro("cadastrar produto", $ex);
             return false;
         }
     }
@@ -106,7 +102,7 @@ class ProdutoDAO {
             $stmt->bindValue(":id", $p->getId());
             return $stmt->execute();
         } catch (PDOException $ex) {
-            echo "Erro ao alterar produto: " . $ex->getMessage();
+            $this->erro("alterar produto", $ex);
             return false;
         }
     }
@@ -147,7 +143,7 @@ class ProdutoDAO {
             if ($this->con->inTransaction()) {
                 $this->con->rollBack();
             }
-            return "Erro ao excluir produto: " . $ex->getMessage();
+            return $this->mensagemErro("excluir produto", $ex);
         }
     }
 

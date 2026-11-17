@@ -12,9 +12,19 @@
 session_start();
 require_once __DIR__ . "/controle/Acesso.php";
 
+$fun = isset($_GET["fun"]) ? $_GET["fun"] : "listar";
+
+// Título da aba do navegador (WCAG 2.4.2)
+$titulos = array(
+    "cadastrar" => "Nova conta",
+    "pagar" => "Registrar pagamento",
+    "relatorio" => "Relatório financeiro",
+    "listar" => "Contas",
+);
+$tituloPagina = isset($titulos[$fun]) ? $titulos[$fun] : "Contas";
+
 require_once __DIR__ . "/visao/layout/topo.php";
 
-$fun = isset($_GET["fun"]) ? $_GET["fun"] : "listar";
 
 switch ($fun) {
     case "cadastrar":

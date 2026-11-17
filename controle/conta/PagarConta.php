@@ -13,15 +13,12 @@ class PagarConta {
 
     public function __construct() {
 
-        if (!temAcesso(array("financeiro", "gerente"))) {
-            require __DIR__ . "/../../visao/layout/semAcesso.php";
-            return;
-        }
+        if (!exigirAcesso(array("financeiro", "gerente"))) return;
 
         $dao   = new ContaDAO();
-        $conta = isset($_POST["id"]) ? $dao->exibir($_POST["id"]) : null;
+        $conta = $dao->exibir((int) campo("id"));
 
-        $dataPagamento = isset($_POST["pago_em"]) ? $_POST["pago_em"] : "";
+        $dataPagamento = campo("pago_em");
 
         if ($conta === null) {
             $erro = "Conta não encontrada.";

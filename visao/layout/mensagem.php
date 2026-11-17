@@ -8,8 +8,9 @@
    ============================================================ */
 
 if (isset($status)) {
-    echo "<p class='mensagem'>" . texto($status) . "</p>";
+    // role: o leitor de tela anuncia a mensagem assim que ela aparece
+    echo "<p class='mensagem' role='status'>" . texto($status) . "</p>";
 }
 if (isset($erro)) {
-    echo "<p class='erro'>" . texto($erro) . "</p>";
+    echo "<p class='erro' role='alert'>" . texto($erro) . "</p>";
 }

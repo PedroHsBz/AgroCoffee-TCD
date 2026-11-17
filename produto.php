@@ -15,9 +15,25 @@
 session_start();
 require_once __DIR__ . "/controle/Acesso.php";
 
-require_once __DIR__ . "/visao/layout/topo.php";
-
 $fun = isset($_GET["fun"]) ? $_GET["fun"] : "listar";
+
+// Título da aba do navegador (WCAG 2.4.2). Na página do produto vai o nome dele.
+$titulos = array(
+    "gerenciar" => "Produtos",
+    "salvar"    => "Cadastro de produto",
+    "estoque"   => "Estoque do produto",
+    "excluir"   => "Excluir produto",
+    "historico" => "Histórico de estoque",
+    "listar"    => "Catálogo",
+);
+$tituloPagina = isset($titulos[$fun]) ? $titulos[$fun] : "Catálogo";
+if ($fun == "exibir") {
+    require_once __DIR__ . "/modelo/produto/ProdutoDAO.php";
+    $produtoTitulo = (new ProdutoDAO())->exibir(idDaUrl());
+    $tituloPagina  = $produtoTitulo !== null ? $produtoTitulo->getNome() : "Produto";
+}
+
+require_once __DIR__ . "/visao/layout/topo.php";
 
 switch ($fun) {
     case "exibir":
