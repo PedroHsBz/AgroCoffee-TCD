@@ -59,9 +59,9 @@
         </select>
 
         <label>Quantidade</label>
-        <input type="number" name="quantidade" min="1" value="<?php echo valorCampo("quantidade") == "" ? 1 : valorCampo("quantidade"); ?>" required>
+        <input type="number" name="quantidade" min="1" value="<?php if (valorCampo("quantidade") == "") { echo 1; } else { echo valorCampo("quantidade"); } ?>" required>
 
         <button class="botao" type="submit" name="enviar">Registrar</button>
-        <a href="pedido.php?fun=listar">Voltar</a>
+        <a class="linkVoltar" href="pedido.php?fun=listar">Voltar</a>
     </form>
 </main>

@@ -5,7 +5,7 @@
     Espera do CONTROLE: $orcamento (Orcamento) e $gerente (true/false)
    ============================================================ */
 ?>
-<main class="conteudo">
+<main class="conteudo container">
     <h2>Orçamento #<?php echo $orcamento->getId(); ?></h2>
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
@@ -44,5 +44,5 @@
         <p>Aprovado. Quando o financeiro pagar a conta, os produtos entram no estoque.</p>
     <?php endif; ?>
 
-    <p><a href="orcamento.php?fun=listar">Voltar aos orçamentos</a></p>
+    <p><a class="linkVoltar" href="orcamento.php?fun=listar">Voltar aos orçamentos</a></p>
 </main>

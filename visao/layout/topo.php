@@ -16,7 +16,8 @@ function texto($valor)
 
 function dinheiro($valor)
 {
-    return "R$ " . number_format($valor, 2, ",", ".");
+    // &nbsp;: o "R$" nunca fica numa linha e o número na outra
+    return "R$&nbsp;" . number_format($valor, 2, ",", ".");
 }
 
 function dataBr($data)
@@ -51,14 +52,24 @@ function corStatus($status)
 // não havendo lista, o 1º link do mesmo arquivo. Sem ?fun= vale como "listar".
 function linkAtivo($links) {
     $arquivo = basename($_SERVER["SCRIPT_NAME"]);
-    $fun     = isset($_GET["fun"]) && $_GET["fun"] != "" ? $_GET["fun"] : "listar";
+    $fun = "listar";
+    if (isset($_GET["fun"]) && $_GET["fun"] != "") {
+        $fun = $_GET["fun"];
+    }
     $lista   = -1;
     $primeiro = -1;
 
     foreach ($links as $i => $link) {
         $partes = parse_url($link[0]);
-        parse_str(isset($partes["query"]) ? $partes["query"] : "", $q);
-        $funLink = isset($q["fun"]) ? $q["fun"] : "";
+        $query = "";
+        if (isset($partes["query"])) {
+            $query = $partes["query"];
+        }
+        parse_str($query, $q);
+        $funLink = "";
+        if (isset($q["fun"])) {
+            $funLink = $q["fun"];
+        }
         if (basename($partes["path"]) != $arquivo) {
             continue;
         }
@@ -72,7 +83,10 @@ function linkAtivo($links) {
             $primeiro = $i;
         }
     }
-    return $lista != -1 ? $lista : $primeiro;
+    if ($lista != -1) {
+        return $lista;
+    }
+    return $primeiro;
 }
 
 $logado = usuarioLogado();
@@ -85,13 +99,11 @@ $logado = usuarioLogado();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ?v=... muda sempre que o arquivo é salvo, então o navegador não usa a versão velha do cache -->
     <link rel="stylesheet" href="assets/css/style.css?v=<?php echo filemtime(__DIR__ . "/../../assets/css/style.css"); ?>">
-    <!-- Bootstrap 5.3.3 (só o JavaScript, com o Popper incluído): usado no menu do usuário.
-         O CSS do Bootstrap não é carregado para não mudar o visual do resto do site.
-         Fica na pasta do projeto, então funciona sem internet. -->
-    <script src="assets/js/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <!-- jQuery: usado pelo animacoes.js (menu, animações); carrega antes dele -->
+    <script src="assets/js/jquery/jquery-3.7.1.min.js"></script>
     <script src="assets/js/animacoes.js?v=<?php echo filemtime(__DIR__ . "/../../assets/js/animacoes.js"); ?>"></script>
     <!-- O roteador pode definir $tituloPagina antes de carregar o topo -->
-    <title><?php echo isset($tituloPagina) ? texto($tituloPagina) . " – AgroCoffee" : "AgroCoffee"; ?></title>
+    <title><?php if (isset($tituloPagina)) { echo texto($tituloPagina) . " – AgroCoffee"; } else { echo "AgroCoffee"; } ?></title>
 </head>
 
 <body>
@@ -109,12 +121,10 @@ $logado = usuarioLogado();
             <?php if ($logado === null): ?>
                 <a id="botton" href="usuario.php?fun=logar">Entrar</a>
             <?php else: ?>
-            <!-- Menu do usuário no lugar do antigo botão Sair, feito com o componente
-                 Dropdown do Bootstrap 5 (assets/js/bootstrap). O Bootstrap cuida de abrir,
-                 fechar (clique fora ou Esc), setas do teclado e aria-expanded. -->
-            <div class="dropdown menuConta">
-            <button class="botaoMenu dropdown-toggle" type="button" id="menuUsuario"
-                    data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false">
+            <!-- Menu do usuário no lugar do antigo botão Sair. O animacoes.js (jQuery)
+                 abre e fecha (botão, clique fora ou Esc) e atualiza o aria-expanded. -->
+            <div class="menuConta">
+            <button class="botaoMenu" type="button" id="menuUsuario" aria-expanded="false" aria-controls="barraUsuario">
                 <span aria-hidden="true">&#9776;</span> Menu
             </button>
 
@@ -147,17 +157,17 @@ $logado = usuarioLogado();
             <!-- Barra com destaque: a pílula (.pilula) desliza até o link sob o mouse
                  ou o foco do teclado e volta para o link da página atual (.ativo).
                  Quem move a pílula é o assets/js/animacoes.js. -->
-            <nav class="dropdown-menu dropdown-menu-end barraUsuario" aria-label="Menu do usuário">
+            <nav class="barraUsuario" id="barraUsuario" aria-label="Menu do usuário">
                 <span class="pilula" aria-hidden="true"></span>
                 <?php foreach ($linksMenu as $i => $link): ?>
                     <?php if ($i === $ativo): ?>
-                        <a class="dropdown-item ativo" aria-current="page" href="<?php echo $link[0]; ?>"><?php echo $link[1]; ?></a>
+                        <a class="ativo" aria-current="page" href="<?php echo $link[0]; ?>"><?php echo $link[1]; ?></a>
                     <?php else: ?>
-                        <a class="dropdown-item" href="<?php echo $link[0]; ?>"><?php echo $link[1]; ?></a>
+                        <a href="<?php echo $link[0]; ?>"><?php echo $link[1]; ?></a>
                     <?php endif; ?>
                 <?php endforeach; ?>
-                <hr class="dropdown-divider">
-                <a class="dropdown-item sairMenu" href="usuario.php?fun=sair">Sair</a>
+                <hr>
+                <a class="sairMenu" href="usuario.php?fun=sair">Sair</a>
             </nav>
             </div>
             <?php endif; ?>

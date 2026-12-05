@@ -27,7 +27,10 @@ class CadastrarUsuario {
         $clienteDAO = new ClienteDAO();
 
         $cpfCnpj   = campo("cpf_cnpj");
-        $tipo      = campo("tipo") == "Jurídica" ? "Jurídica" : "Física";
+        $tipo = "Física";
+        if (campo("tipo") == "Jurídica") {
+            $tipo = "Jurídica";
+        }
         $existente = $clienteDAO->buscarPorCpfCnpj($cpfCnpj);   // cadastrado antes no balcão?
 
         if (campo("nome") == "" || $cpfCnpj == "" || campo("telefone") == "") {

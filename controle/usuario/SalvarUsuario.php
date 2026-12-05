@@ -20,7 +20,15 @@ class SalvarUsuario {
 
         // Formulário ainda não enviado: mostra em branco ou com os dados do usuário
         if (!enviado()) {
-            $u = idDaUrl() ? $dao->exibir(idDaUrl()) : new Usuario();
+            if (idDaUrl()) {
+                $u = $dao->exibir(idDaUrl());
+                if ($u === null) {
+                    naoEncontrado("Usuário");
+                    return;
+                }
+            } else {
+                $u = new Usuario();
+            }
             require __DIR__ . "/../../visao/usuario/form.php";
             return;
         }

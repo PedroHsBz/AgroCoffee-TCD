@@ -6,7 +6,12 @@
    ============================================================ */
 
 // Produto já escolhido: vem do POST (erro no envio) ou do link da tela de estoque
-$produtoEscolhido = isset($_POST["produto_id"]) ? $_POST["produto_id"] : (isset($_GET["produto"]) ? $_GET["produto"] : "");
+$produtoEscolhido = "";
+if (isset($_POST["produto_id"])) {
+    $produtoEscolhido = $_POST["produto_id"];
+} elseif (isset($_GET["produto"])) {
+    $produtoEscolhido = $_GET["produto"];
+}
 ?>
 <main class="conteudo container">
     <form class="formulario" method="post" action="orcamento.php?fun=cadastrar">
@@ -35,7 +40,7 @@ $produtoEscolhido = isset($_POST["produto_id"]) ? $_POST["produto_id"] : (isset(
         </select>
 
         <label>Quantidade</label>
-        <input type="number" name="quantidade" min="1" value="<?php echo valorCampo("quantidade") == "" ? 1 : valorCampo("quantidade"); ?>" required>
+        <input type="number" name="quantidade" min="1" value="<?php if (valorCampo("quantidade") == "") { echo 1; } else { echo valorCampo("quantidade"); } ?>" required>
 
         <label>Valor unitário (R$)</label>
         <input type="number" name="valor_unitario" step="0.01" min="0" value="<?php echo valorCampo("valor_unitario"); ?>" required>
@@ -44,6 +49,6 @@ $produtoEscolhido = isset($_POST["produto_id"]) ? $_POST["produto_id"] : (isset(
         <input type="date" name="vencimento" value="<?php echo valorCampo("vencimento"); ?>">
 
         <button class="botao" type="submit" name="enviar">Registrar</button>
-        <a href="orcamento.php?fun=listar">Voltar</a>
+        <a class="linkVoltar" href="orcamento.php?fun=listar">Voltar</a>
     </form>
 </main>

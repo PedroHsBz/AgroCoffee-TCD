@@ -33,7 +33,12 @@ class CadastrarOrcamento {
         $o->setProdutoId(campo("produto_id"));
         $o->setQuantidade((int) campo("quantidade"));
         $o->setValorUnitario(campo("valor_unitario"));
-        $o->setVencimento(campo("vencimento") == "" ? null : campo("vencimento"));   // vazio = paga na chegada do produto
+        // vazio = paga na chegada do produto
+        if (campo("vencimento") == "") {
+            $o->setVencimento(null);
+        } else {
+            $o->setVencimento(campo("vencimento"));
+        }
 
         if ($fornecedorDAO->exibir($o->getFornecedorId()) === null) {
             $erro = "Escolha o fornecedor.";

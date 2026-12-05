@@ -16,7 +16,7 @@ if ($u->getPerfil() == "cliente") {
 ?>
 <main class="conteudo container">
     <form class="formulario" method="post" action="usuario.php?fun=salvar">
-        <h2><?php echo $novo ? "Novo usuário" : "Alterar usuário"; ?></h2>
+        <h2><?php if ($novo) { echo "Novo usuário"; } else { echo "Alterar usuário"; } ?></h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
         <input type="hidden" name="id" value="<?php echo $u->getId(); ?>">
@@ -34,10 +34,10 @@ if ($u->getPerfil() == "cliente") {
             <?php endforeach; ?>
         </select>
 
-        <label><?php echo $novo ? "Senha (mínimo 6 caracteres)" : "Nova senha (deixe em branco para manter a atual)"; ?></label>
+        <label><?php if ($novo) { echo "Senha (mínimo 6 caracteres)"; } else { echo "Nova senha (deixe em branco para manter a atual)"; } ?></label>
         <input type="password" name="senha" <?php if ($novo) echo "required"; ?>>
 
         <button class="botao" type="submit" name="enviar">Salvar</button>
-        <a href="usuario.php?fun=listar">Voltar</a>
+        <a class="linkVoltar" href="usuario.php?fun=listar">Voltar</a>
     </form>
 </main>

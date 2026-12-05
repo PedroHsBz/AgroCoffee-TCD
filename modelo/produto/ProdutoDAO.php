@@ -68,7 +68,10 @@ class ProdutoDAO extends DAO {
             $stmt->bindValue(":id", $id);
             $stmt->execute();
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
-            return $linha ? $this->montar($linha) : null;
+            if ($linha) {
+                return $this->montar($linha);
+            }
+            return null;
         } catch (PDOException $ex) {
             $this->erro("exibir produto", $ex);
             return null;

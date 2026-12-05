@@ -184,13 +184,13 @@ INSERT INTO fornecedor (nome, cnpj, telefone, email) VALUES
 ('Implementos Alto Paranaíba',  '12.345.678/0001-95', '(34) 3842-0000', 'comercial@implementosap.test');
 
 INSERT INTO produto (categoria, marca, modelo, condicao, ano, horas, preco, imagem, descricao, estoque) VALUES
-('Tratores',    'John Deere', '5075E',                   'Novo',     2025, 0,    289900, 'assets/img/card1.jpg',    'Trator compacto e econômico, ideal para pequenas e médias propriedades.', 3),
-('Tratores',    'John Deere', '6125J',                   'Novo',     2025, 0,    598000, 'assets/img/headline.jpg', 'Versátil e robusto, com cabine climatizada para longas jornadas.', 2),
-('Tratores',    'John Deere', '6155J',                   'Novo',     2025, 0,    742000, 'assets/img/sobre2.jpg',   'Alta potência com baixo consumo, para implementos pesados.', 1),
-('Tratores',    'John Deere', '7230J',                   'Novo',     2025, 0,    915000, 'assets/img/sobre1.jpg',   'Piloto automático de fábrica, para máxima precisão no plantio.', 1),
-('Tratores',    'Case IH',    'Magnum 340',              'Novo',     2024, 0,    1250000,'assets/img/sobre.jpg',    'Transmissão CVT, feito para grandes áreas.', 0),
-('Tratores',    'John Deere', '6110J',                   'Seminovo', 2021, 2300, 389000, 'assets/img/card3.jpg',    'Seminovo revisado, único dono, manutenções em dia.', 1),
-('Implementos', 'Baldan',     'Grade Aradora 14 discos', 'Novo',     2025, 0,    68500,  'assets/img/card2.jpg',    'Grade aradora para preparo primário do solo.', 6);
+('Tratores',    'John Deere', '5075E',                   'Novo',     2025, 0,    289900, 'assets/img/catalogo/john-deere-5075e.jpg', 'Trator compacto e econômico, ideal para pequenas e médias propriedades.', 3),
+('Tratores',    'John Deere', '6125J',                   'Novo',     2025, 0,    598000, 'assets/img/catalogo/john-deere-6125j.jpg', 'Versátil e robusto, com cabine climatizada para longas jornadas.', 2),
+('Tratores',    'John Deere', '6155J',                   'Novo',     2025, 0,    742000, 'assets/img/catalogo/john-deere-6155j.jpg', 'Alta potência com baixo consumo, para implementos pesados.', 1),
+('Tratores',    'John Deere', '7230J',                   'Novo',     2025, 0,    915000, 'assets/img/catalogo/john-deere-7230j.jpg', 'Piloto automático de fábrica, para máxima precisão no plantio.', 1),
+('Tratores',    'Case IH',    'Magnum 340',              'Novo',     2024, 0,    1250000,'assets/img/catalogo/case-ih-magnum-340.jpg', 'Transmissão CVT, feito para grandes áreas.', 0),
+('Tratores',    'John Deere', '6110J',                   'Seminovo', 2021, 2300, 389000, 'assets/img/catalogo/john-deere-6110j.jpg', 'Seminovo revisado, único dono, manutenções em dia.', 1),
+('Implementos', 'Baldan',     'Grade Aradora 14 discos', 'Novo',     2025, 0,    68500,  'assets/img/catalogo/grade-aradora-baldan.jpg', 'Grade aradora para preparo primário do solo.', 6);
 
 INSERT INTO estoque_movimento (produto_id, tipo, quantidade, saldo, motivo)
 SELECT id, 'Entrada', estoque, estoque, 'Estoque inicial' FROM produto WHERE estoque > 0;

@@ -154,7 +154,10 @@ class ClienteDAO extends DAO {
             $stmt->bindValue(":valor", $valor);
             $stmt->execute();
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
-            return $linha ? $this->montar($linha) : null;
+            if ($linha) {
+                return $this->montar($linha);
+            }
+            return null;
         } catch (PDOException $ex) {
             $this->erro("buscar cliente", $ex);
             return null;
@@ -164,9 +167,17 @@ class ClienteDAO extends DAO {
     private function bindDados($stmt, Cliente $c) {
         $stmt->bindValue(":nome",     $c->getNome());
         $stmt->bindValue(":tipo",     $c->getTipo());
-        $stmt->bindValue(":cpf_cnpj", $c->getCpfCnpj() == "" ? null : $c->getCpfCnpj());
+        if ($c->getCpfCnpj() == "") {
+            $stmt->bindValue(":cpf_cnpj", null);
+        } else {
+            $stmt->bindValue(":cpf_cnpj", $c->getCpfCnpj());
+        }
         $stmt->bindValue(":telefone", $c->getTelefone());
-        $stmt->bindValue(":email",    $c->getEmail() == "" ? null : $c->getEmail());
+        if ($c->getEmail() == "") {
+            $stmt->bindValue(":email", null);
+        } else {
+            $stmt->bindValue(":email", $c->getEmail());
+        }
     }
 
     private function montar($linha) {

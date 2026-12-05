@@ -22,7 +22,15 @@ class SalvarCliente {
         $dao = new ClienteDAO();
 
         if (!enviado()) {
-            $c = idDaUrl() ? $dao->exibir(idDaUrl()) : new Cliente();
+            if (idDaUrl()) {
+                $c = $dao->exibir(idDaUrl());
+                if ($c === null) {
+                    naoEncontrado("Cliente");
+                    return;
+                }
+            } else {
+                $c = new Cliente();
+            }
             require __DIR__ . "/../../visao/cliente/form.php";
             return;
         }
@@ -30,7 +38,11 @@ class SalvarCliente {
         $c = new Cliente();
         $c->setId(campo("id"));
         $c->setNome(campo("nome"));
-        $c->setTipo(campo("tipo") == "Jurídica" ? "Jurídica" : "Física");
+        if (campo("tipo") == "Jurídica") {
+            $c->setTipo("Jurídica");
+        } else {
+            $c->setTipo("Física");
+        }
         $c->setCpfCnpj(campo("cpf_cnpj"));
         $c->setTelefone(campo("telefone"));
         $c->setEmail(campo("email"));

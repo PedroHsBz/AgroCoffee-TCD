@@ -94,7 +94,10 @@ class FornecedorDAO extends DAO {
             $stmt->bindValue(":id", $id);
             $stmt->execute();
             $linha = $stmt->fetch(PDO::FETCH_ASSOC);
-            return $linha ? $this->montar($linha) : null;
+            if ($linha) {
+                return $this->montar($linha);
+            }
+            return null;
         } catch (PDOException $ex) {
             $this->erro("exibir fornecedor", $ex);
             return null;
@@ -115,9 +118,17 @@ class FornecedorDAO extends DAO {
 
     private function bindDados($stmt, Fornecedor $f) {
         $stmt->bindValue(":nome",     $f->getNome());
-        $stmt->bindValue(":cnpj",     $f->getCnpj()  == "" ? null : $f->getCnpj());
+        if ($f->getCnpj() == "") {
+            $stmt->bindValue(":cnpj", null);
+        } else {
+            $stmt->bindValue(":cnpj", $f->getCnpj());
+        }
         $stmt->bindValue(":telefone", $f->getTelefone());
-        $stmt->bindValue(":email",    $f->getEmail() == "" ? null : $f->getEmail());
+        if ($f->getEmail() == "") {
+            $stmt->bindValue(":email", null);
+        } else {
+            $stmt->bindValue(":email", $f->getEmail());
+        }
         $stmt->bindValue(":ativo",    $f->getAtivo());
     }
 

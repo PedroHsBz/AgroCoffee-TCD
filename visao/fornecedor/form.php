@@ -9,7 +9,7 @@ $novo = $f->getId() == "";
 ?>
 <main class="conteudo container">
     <form class="formulario" method="post" action="fornecedor.php?fun=salvar">
-        <h2><?php echo $novo ? "Novo fornecedor" : "Alterar fornecedor"; ?></h2>
+        <h2><?php if ($novo) { echo "Novo fornecedor"; } else { echo "Alterar fornecedor"; } ?></h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
         <input type="hidden" name="id" value="<?php echo $f->getId(); ?>">
@@ -32,6 +32,6 @@ $novo = $f->getId() == "";
         </label>
 
         <button class="botao" type="submit" name="enviar">Salvar</button>
-        <a href="fornecedor.php?fun=listar">Voltar</a>
+        <a class="linkVoltar" href="fornecedor.php?fun=listar">Voltar</a>
     </form>
 </main>

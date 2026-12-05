@@ -27,6 +27,6 @@
         <input type="date" name="vencimento" value="<?php echo valorCampo("vencimento"); ?>">
 
         <button class="botao" type="submit" name="enviar">Cadastrar</button>
-        <a href="conta.php?fun=listar">Voltar</a>
+        <a class="linkVoltar" href="conta.php?fun=listar">Voltar</a>
     </form>
 </main>

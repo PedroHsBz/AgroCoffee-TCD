@@ -10,14 +10,20 @@
 session_start();
 require_once __DIR__ . "/controle/Acesso.php";
 
-$fun = isset($_GET["fun"]) ? $_GET["fun"] : "listar";
+$fun = "listar";
+if (isset($_GET["fun"])) {
+    $fun = $_GET["fun"];
+}
 
 // Título da aba do navegador (WCAG 2.4.2)
 $titulos = array(
     "salvar" => "Cadastro de fornecedor",
     "listar" => "Fornecedores",
 );
-$tituloPagina = isset($titulos[$fun]) ? $titulos[$fun] : "Fornecedores";
+$tituloPagina = "Fornecedores";
+if (isset($titulos[$fun])) {
+    $tituloPagina = $titulos[$fun];
+}
 
 require_once __DIR__ . "/visao/layout/topo.php";
 

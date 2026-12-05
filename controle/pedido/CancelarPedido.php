@@ -6,7 +6,7 @@
  *  O cliente cancela um pedido seu que ainda está Pendente.
  *  Em 2 passos, igual à exclusão da agenda:
  *    1. pedido.php?fun=cancelar&id=5           -> pede confirmação
- *    2. pedido.php?fun=cancelar&id=5&conf=sim  -> cancela
+ *    2. pedido.php?fun=cancelar&id=5  (POST, botão "confirmar") -> cancela
  * ========================================================================== */
 
 require_once __DIR__ . "/../../modelo/pedido/PedidoDAO.php";
@@ -20,7 +20,10 @@ class CancelarPedido {
 
         $clienteDAO = new ClienteDAO();
         $cliente    = $clienteDAO->buscarPorUsuario(usuarioLogado()->getId());
-        $clienteId  = $cliente === null ? 0 : $cliente->getId();
+        $clienteId = 0;
+        if ($cliente !== null) {
+            $clienteId = $cliente->getId();
+        }
 
         $dao    = new PedidoDAO();
         $pedido = $dao->exibir(idDaUrl());
@@ -33,7 +36,7 @@ class CancelarPedido {
             return;
         }
 
-        if (parametro("conf") == "sim") {
+        if (enviado("confirmar")) {
             $dao->cancelar($pedido->getId(), "Cancelado pelo cliente");
             $status = "Pedido #" . $pedido->getId() . " cancelado.";
             $lista  = $dao->listarDoCliente($clienteId);

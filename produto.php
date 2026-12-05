@@ -15,7 +15,10 @@
 session_start();
 require_once __DIR__ . "/controle/Acesso.php";
 
-$fun = isset($_GET["fun"]) ? $_GET["fun"] : "listar";
+$fun = "listar";
+if (isset($_GET["fun"])) {
+    $fun = $_GET["fun"];
+}
 
 // Título da aba do navegador (WCAG 2.4.2). Na página do produto vai o nome dele.
 $titulos = array(
@@ -26,11 +29,17 @@ $titulos = array(
     "historico" => "Histórico de estoque",
     "listar"    => "Catálogo",
 );
-$tituloPagina = isset($titulos[$fun]) ? $titulos[$fun] : "Catálogo";
+$tituloPagina = "Catálogo";
+if (isset($titulos[$fun])) {
+    $tituloPagina = $titulos[$fun];
+}
 if ($fun == "exibir") {
     require_once __DIR__ . "/modelo/produto/ProdutoDAO.php";
     $produtoTitulo = (new ProdutoDAO())->exibir(idDaUrl());
-    $tituloPagina  = $produtoTitulo !== null ? $produtoTitulo->getNome() : "Produto";
+    $tituloPagina = "Produto";
+    if ($produtoTitulo !== null) {
+        $tituloPagina = $produtoTitulo->getNome();
+    }
 }
 
 require_once __DIR__ . "/visao/layout/topo.php";

@@ -48,7 +48,11 @@ class CadastrarPedido {
         $p->setValor($produto->getPreco() * $quantidade);
         $p->setOrigem("Site");
         // Sem estoque suficiente o pedido vira encomenda: espera a reposição
-        $p->setEncomenda($quantidade > $produto->getEstoque() ? 1 : 0);
+        if ($quantidade > $produto->getEstoque()) {
+            $p->setEncomenda(1);
+        } else {
+            $p->setEncomenda(0);
+        }
 
         $dao = new PedidoDAO();
         $dao->cadastrar($p);

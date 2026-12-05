@@ -9,10 +9,18 @@
 <section class="hero">
     <div class=" heroInterna container">
         <div class="heroline">
-            <h2 id="txtLSheadLine">Nossos serviços</h2>
-            <h2>Tudo o que sua lavoura precisa em um só lugar</h2>
+            <p id="txtLSheadLine">Nossos serviços</p>
+            <h1>Tudo o que sua lavoura precisa <span class="realce">em um só lugar</span></h1>
             <p>Da escolha do trator até a manutenção na safra, a AgroCoffee acompanha você em cada etapa. Atendimento especializado, peças originais e condições de pagamento que cabem no seu bolso.</p>
-            <a class="buyNow-btn" href="#contato">Solicitar orçamento</a>
+            <div class="heroAcoes">
+                <a class="buyNow-btn" href="#contato">Solicitar orçamento</a>
+                <a class="botaoContorno" href="produto.php?fun=listar">Ver catálogo</a>
+            </div>
+            <ul class="heroBeneficios">
+                <li>Peças originais</li>
+                <li>Oficina própria</li>
+                <li>Revisão antes da entrega</li>
+            </ul>
         </div>
         <div class="heroImg">
             <img src="assets/img/headline.jpg" alt="Trator trabalhando em lavoura de café">

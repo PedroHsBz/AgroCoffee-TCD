@@ -6,3 +6,8 @@ config.local.php
 
 # Biblioteca PHPMailer (baixada à parte)
 lib/
+
+# Configurações do editor (PhpStorm)
+.idea/
+
+.claude

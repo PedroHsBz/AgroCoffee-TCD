@@ -20,7 +20,15 @@ class SalvarFornecedor {
         $dao = new FornecedorDAO();
 
         if (!enviado()) {
-            $f = idDaUrl() ? $dao->exibir(idDaUrl()) : new Fornecedor();
+            if (idDaUrl()) {
+                $f = $dao->exibir(idDaUrl());
+                if ($f === null) {
+                    naoEncontrado("Fornecedor");
+                    return;
+                }
+            } else {
+                $f = new Fornecedor();
+            }
             require __DIR__ . "/../../visao/fornecedor/form.php";
             return;
         }
@@ -31,7 +39,11 @@ class SalvarFornecedor {
         $f->setCnpj(campo("cnpj"));
         $f->setTelefone(campo("telefone"));
         $f->setEmail(campo("email"));
-        $f->setAtivo(isset($_POST["ativo"]) ? 1 : 0);
+        if (isset($_POST["ativo"])) {
+            $f->setAtivo(1);
+        } else {
+            $f->setAtivo(0);
+        }
 
         if ($f->getNome() == "" || $f->getTelefone() == "") {
             $erro = "Informe o nome e o telefone.";

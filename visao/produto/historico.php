@@ -21,11 +21,12 @@
                 <th>Quantidade</th>
                 <th>Saldo</th>
                 <th>Motivo</th>
+                <th></th>
             </tr>
             <?php foreach ($movimentos as $m): ?>
                 <tr>
                     <td><?php echo date("d/m/Y H:i", strtotime($m["data"])); ?></td>
-                    <td><a href="produto.php?fun=estoque&id=<?php echo $m["produto_id"]; ?>"><?php echo texto($m["produto_nome"]); ?></a></td>
+                    <td><?php echo texto($m["produto_nome"]); ?></td>
                     <td>
                         <?php if ($m["tipo"] == "Entrada"): ?>
                             <span class="status verde">Entrada</span>
@@ -36,10 +37,11 @@
                     <td><?php echo $m["quantidade"]; ?></td>
                     <td><?php echo $m["saldo"]; ?></td>
                     <td><?php echo texto($m["motivo"]); ?></td>
+                    <td><a href="produto.php?fun=estoque&id=<?php echo $m["produto_id"]; ?>">Ver estoque</a></td>
                 </tr>
             <?php endforeach; ?>
         </table>
     <?php endif; ?>
 
-    <p><a href="produto.php?fun=gerenciar">Voltar aos produtos</a></p>
+    <p><a class="linkVoltar" href="produto.php?fun=gerenciar">Voltar aos produtos</a></p>
 </main>

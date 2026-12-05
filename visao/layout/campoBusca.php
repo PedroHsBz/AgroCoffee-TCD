@@ -7,7 +7,10 @@
             $campo       (campo escolhido; vazio = todos)
    ============================================================ */
 
-$campoAtual = isset($campo) ? $campo : "";
+$campoAtual = "";
+if (isset($campo)) {
+    $campoAtual = $campo;
+}
 ?>
 <select name="campo" aria-label="Buscar em">
     <option value="">Todos os campos</option>

@@ -33,11 +33,16 @@
                     <?php endif; ?>
                 </td>
                 <td>
-                    <a href="usuario.php?fun=salvar&id=<?php echo $u->getId(); ?>">Alterar</a> |
+                    <a href="usuario.php?fun=salvar&id=<?php echo $u->getId(); ?>">Alterar</a>
+                    <!-- Ativar/desativar só por formulário (POST), nunca por link -->
                     <?php if ($u->getAtivo() == 1): ?>
-                        <a href="usuario.php?fun=ativar&id=<?php echo $u->getId(); ?>&ativo=0">Desativar</a>
+                        <form class="formAcao" method="post" action="usuario.php?fun=ativar&id=<?php echo $u->getId(); ?>&ativo=0">
+                            <button class="acaoLink acaoPerigo" type="submit" name="confirmar">Desativar</button>
+                        </form>
                     <?php else: ?>
-                        <a href="usuario.php?fun=ativar&id=<?php echo $u->getId(); ?>&ativo=1">Ativar</a>
+                        <form class="formAcao" method="post" action="usuario.php?fun=ativar&id=<?php echo $u->getId(); ?>&ativo=1">
+                            <button class="acaoLink" type="submit" name="confirmar">Ativar</button>
+                        </form>
                     <?php endif; ?>
                 </td>
             </tr>

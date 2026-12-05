@@ -6,7 +6,9 @@
     Espera do CONTROLE: $lista (array de Produto) e $busca (opcional)
    ============================================================ */
 
-$busca = isset($busca) ? $busca : "";
+if (!isset($busca)) {
+    $busca = "";
+}
 ?>
 <main class="conteudo">
     <h2>Produtos e estoque</h2>
@@ -46,11 +48,11 @@ $busca = isset($busca) ? $busca : "";
                         <?php echo $p->getEstoque(); ?>
                     <?php endif; ?>
                 </td>
-                <td><?php echo $p->getAtivo() == 1 ? "Visível" : "Oculto"; ?></td>
+                <td><?php if ($p->getAtivo() == 1) { echo "Visível"; } else { echo "Oculto"; } ?></td>
                 <td>
-                    <a href="produto.php?fun=salvar&id=<?php echo $p->getId(); ?>">Alterar</a> |
-                    <a href="produto.php?fun=estoque&id=<?php echo $p->getId(); ?>">Estoque</a> |
-                    <a href="produto.php?fun=excluir&id=<?php echo $p->getId(); ?>">Excluir</a>
+                    <a href="produto.php?fun=salvar&id=<?php echo $p->getId(); ?>">Alterar</a>
+                    <a href="produto.php?fun=estoque&id=<?php echo $p->getId(); ?>">Estoque</a>
+                    <a class="acaoPerigo" href="produto.php?fun=excluir&id=<?php echo $p->getId(); ?>">Excluir</a>
                 </td>
             </tr>
         <?php endforeach; ?>

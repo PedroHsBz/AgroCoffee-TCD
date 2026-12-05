@@ -33,7 +33,10 @@ class NovoPedido {
         $quantidade = (int) campo("quantidade");
         $novoNome   = campo("novo_nome");
         $novoCpfCnpj = campo("novo_cpf_cnpj");
-        $novoTipo    = campo("novo_tipo") == "Jurídica" ? "Jurídica" : "Física";
+        $novoTipo = "Física";
+        if (campo("novo_tipo") == "Jurídica") {
+            $novoTipo = "Jurídica";
+        }
 
         // Cliente: o escolhido na lista ou um novo
         $clienteId = campo("cliente_id");
@@ -73,12 +76,19 @@ class NovoPedido {
         $p->setQuantidade($quantidade);
         $p->setValor($produto->getPreco() * $quantidade);
         $p->setOrigem(campo("origem"));
-        $p->setEncomenda($quantidade > $produto->getEstoque() ? 1 : 0);
+        if ($quantidade > $produto->getEstoque()) {
+            $p->setEncomenda(1);
+        } else {
+            $p->setEncomenda(0);
+        }
 
         $dao = new PedidoDAO();
         $dao->cadastrar($p);
 
-        $status = $p->getEncomenda() == 1 ? "Encomenda registrada. Registre o orçamento de reposição do produto." : "Pedido registrado.";
+        $status = "Pedido registrado.";
+        if ($p->getEncomenda() == 1) {
+            $status = "Encomenda registrada. Registre o orçamento de reposição do produto.";
+        }
         $filtro = "";
         $busca  = "";
         $lista  = $dao->listar("");

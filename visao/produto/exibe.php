@@ -6,7 +6,7 @@
     Espera do CONTROLE: $produto (Produto)
    ============================================================ */
 ?>
-<main class="conteudo">
+<main class="conteudo container">
     <div class="detalheProduto">
         <img src="<?php echo texto($produto->getImagem()); ?>" alt="<?php echo texto($produto->getNome()); ?>">
 
@@ -28,7 +28,7 @@
                     <th>Em estoque</th>
                     <td>
                         <?php if ($produto->getEstoque() == 0): ?>
-                            <span class="semEstoque">Sem estoque (sob encomenda)</span>
+                            <span class="status amarelo">Sob encomenda</span>
                         <?php else: ?>
                             <?php echo $produto->getEstoque(); ?> unidade(s)
                         <?php endif; ?>
@@ -55,7 +55,7 @@
                 <p><a class="botao" href="usuario.php?fun=logar">Entre para fazer o pedido</a></p>
             <?php endif; ?>
 
-            <p><a href="produto.php?fun=listar">Voltar ao catálogo</a></p>
+            <p><a class="linkVoltar" href="produto.php?fun=listar">Voltar ao catálogo</a></p>
         </div>
     </div>
 </main>

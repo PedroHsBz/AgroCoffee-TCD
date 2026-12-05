@@ -16,7 +16,10 @@
 session_start();
 require_once __DIR__ . "/controle/Acesso.php";
 
-$fun = isset($_GET["fun"]) ? $_GET["fun"] : "";
+$fun = "";
+if (isset($_GET["fun"])) {
+    $fun = $_GET["fun"];
+}
 
 // Título da aba do navegador (WCAG 2.4.2)
 $titulos = array(
@@ -27,7 +30,10 @@ $titulos = array(
     "exibir" => "Detalhe do pedido",
     "listar" => "Pedidos",
 );
-$tituloPagina = isset($titulos[$fun]) ? $titulos[$fun] : "Pedidos";
+$tituloPagina = "Pedidos";
+if (isset($titulos[$fun])) {
+    $tituloPagina = $titulos[$fun];
+}
 
 require_once __DIR__ . "/visao/layout/topo.php";
 

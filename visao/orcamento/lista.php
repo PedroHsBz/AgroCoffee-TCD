@@ -5,7 +5,9 @@
     Espera do CONTROLE: $lista (array de Orcamento) e $busca (opcional)
    ============================================================ */
 
-$busca = isset($busca) ? $busca : "";
+if (!isset($busca)) {
+    $busca = "";
+}
 ?>
 <main class="conteudo">
     <h2>Orçamentos de reposição</h2>
@@ -34,16 +36,18 @@ $busca = isset($busca) ? $busca : "";
             <th>Qtd.</th>
             <th>Total</th>
             <th>Status</th>
+            <th></th>
         </tr>
         <?php foreach ($lista as $o): ?>
             <tr>
-                <td><a href="orcamento.php?fun=exibir&id=<?php echo $o->getId(); ?>">#<?php echo $o->getId(); ?></a></td>
+                <td>#<?php echo $o->getId(); ?></td>
                 <td><?php echo dataBr($o->getData()); ?></td>
                 <td><?php echo texto($o->getFornecedorNome()); ?></td>
                 <td><?php echo texto($o->getProdutoNome()); ?></td>
                 <td><?php echo $o->getQuantidade(); ?></td>
                 <td><?php echo dinheiro($o->getTotal()); ?></td>
                 <td><span class="status <?php echo corStatus($o->getStatus()); ?>"><?php echo $o->getStatus(); ?></span></td>
+                <td><a href="orcamento.php?fun=exibir&id=<?php echo $o->getId(); ?>">Detalhes</a></td>
             </tr>
         <?php endforeach; ?>
     </table>

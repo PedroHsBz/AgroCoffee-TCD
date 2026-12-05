@@ -4,8 +4,9 @@
  *  Camada: CONTROLE
  *
  *  O gerente ativa ou desativa um usuário (usuário desativado não entra).
- *    usuario.php?fun=ativar&id=3&ativo=0  -> desativa
- *    usuario.php?fun=ativar&id=3&ativo=1  -> ativa
+ *    POST em usuario.php?fun=ativar&id=3&ativo=0  -> desativa
+ *    POST em usuario.php?fun=ativar&id=3&ativo=1  -> ativa
+ *  Só muda com o formulário enviado (botão "confirmar"); por link não faz nada.
  * ========================================================================== */
 
 require_once __DIR__ . "/../../modelo/usuario/UsuarioDAO.php";
@@ -17,13 +18,23 @@ class AtivarUsuario {
         if (!exigirAcesso(array("gerente"))) return;
 
         $dao   = new UsuarioDAO();
-        $ativo = parametro("ativo") == "1" ? 1 : 0;
+        $ativo = 0;
+        if (parametro("ativo") == "1") {
+            $ativo = 1;
+        }
 
-        if (idDaUrl() == usuarioLogado()->getId()) {
+        if (!enviado("confirmar")) {
+            // Aberto por link (GET): não muda nada, só mostra a lista
+        } elseif ($dao->exibir(idDaUrl()) === null) {
+            $erro = "Usuário não encontrado.";
+        } elseif (idDaUrl() == usuarioLogado()->getId()) {
             $erro = "Você não pode desativar o seu próprio usuário.";
         } else {
             $dao->alterarAtivo(idDaUrl(), $ativo);
-            $status = $ativo == 1 ? "Usuário ativado." : "Usuário desativado.";
+            $status = "Usuário desativado.";
+            if ($ativo == 1) {
+                $status = "Usuário ativado.";
+            }
         }
 
         $lista = $dao->listar();

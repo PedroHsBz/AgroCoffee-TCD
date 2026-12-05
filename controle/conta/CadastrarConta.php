@@ -23,7 +23,12 @@ class CadastrarConta {
         $c->setTipo(campo("tipo"));
         $c->setDescricao(campo("descricao"));
         $c->setValor(campo("valor"));
-        $c->setVencimento(campo("vencimento") == "" ? null : campo("vencimento"));   // vazio = sem vencimento
+        // vazio = sem vencimento
+        if (campo("vencimento") == "") {
+            $c->setVencimento(null);
+        } else {
+            $c->setVencimento(campo("vencimento"));
+        }
 
         if (trim($c->getDescricao()) == "") {
             $erro = "Informe a descrição.";

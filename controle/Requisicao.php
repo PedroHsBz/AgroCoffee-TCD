@@ -10,12 +10,19 @@
 
 // id que veio na URL (?id=3) como número; 0 se não veio.
 function idDaUrl() {
-    return isset($_GET["id"]) ? (int) $_GET["id"] : 0;
+    if (isset($_GET["id"])) {
+        return (int) $_GET["id"];
+    }
+    return 0;
 }
 
 // Valor de um campo do formulário (POST) sem espaços nas pontas; "" se não veio.
+// Uma lista (nome[]=...) também vira "": só um formulário forjado manda isso.
 function campo($nome) {
-    return isset($_POST[$nome]) ? trim($_POST[$nome]) : "";
+    if (isset($_POST[$nome]) && is_string($_POST[$nome])) {
+        return trim($_POST[$nome]);
+    }
+    return "";
 }
 
 // Para as telas: o mesmo campo() já protegido com htmlspecialchars, para
@@ -27,7 +34,10 @@ function valorCampo($nome) {
 
 // Valor de um parâmetro da URL (GET), como busca e filtros; "" se não veio.
 function parametro($nome) {
-    return isset($_GET[$nome]) ? trim($_GET[$nome]) : "";
+    if (isset($_GET[$nome]) && is_string($_GET[$nome])) {
+        return trim($_GET[$nome]);
+    }
+    return "";
 }
 
 // true se o formulário foi enviado pelo botão com este name.
@@ -38,5 +48,5 @@ function enviado($botao = "enviar") {
 // Mostra a mensagem padrão quando o registro pedido não existe.
 // Exemplo: naoEncontrado("Pedido")  ->  "Pedido não encontrado."
 function naoEncontrado($oQue) {
-    echo "<main class='conteudo'><p class='erro'>" . htmlspecialchars($oQue) . " não encontrado.</p></main>";
+    echo "<main class='conteudo container'><p class='erro'>" . htmlspecialchars($oQue) . " não encontrado.</p></main>";
 }

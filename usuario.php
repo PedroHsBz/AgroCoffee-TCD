@@ -15,7 +15,10 @@
 session_start();
 require_once __DIR__ . "/controle/Acesso.php";
 
-$fun = isset($_GET["fun"]) ? $_GET["fun"] : "";
+$fun = "";
+if (isset($_GET["fun"])) {
+    $fun = $_GET["fun"];
+}
 
 // O "sair" vem antes do topo para o menu já aparecer deslogado
 if ($fun == "sair") {
@@ -34,7 +37,18 @@ $titulos = array(
     "ativar" => "Usuários",
     "logar" => "Entrar",
 );
-$tituloPagina = isset($titulos[$fun]) ? $titulos[$fun] : "Entrar";
+$tituloPagina = "Entrar";
+if (isset($titulos[$fun])) {
+    $tituloPagina = $titulos[$fun];
+}
+
+// O login também vem antes do topo: se a senha conferir, o header() já leva ao início.
+// Vale para "logar" e para qualquer outro fun que cai no default do switch.
+$login = null;
+if ($fun == "logar" || !isset($titulos[$fun])) {
+    require_once __DIR__ . "/controle/usuario/LoginUsuario.php";
+    $login = new LoginUsuario();
+}
 
 require_once __DIR__ . "/visao/layout/topo.php";
 
@@ -69,8 +83,7 @@ switch ($fun) {
 
     case "logar":
     default:
-        require_once __DIR__ . "/controle/usuario/LoginUsuario.php";
-        new LoginUsuario();
+        $login->mostrar();
         break;
 }
 

@@ -6,7 +6,7 @@
     Espera do CONTROLE: $produto (Produto) e $movimentos (array)
    ============================================================ */
 ?>
-<main class="conteudo container">
+<main class="conteudo">
     <h2>Estoque: <?php echo texto($produto->getNome()); ?></h2>
     <p class="destaque">Quantidade atual: <?php echo $produto->getEstoque(); ?></p>
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
@@ -54,5 +54,5 @@
         <?php endforeach; ?>
     </table>
 
-    <p><a href="produto.php?fun=gerenciar">Voltar</a></p>
+    <p><a class="linkVoltar" href="produto.php?fun=gerenciar">Voltar</a></p>
 </main>

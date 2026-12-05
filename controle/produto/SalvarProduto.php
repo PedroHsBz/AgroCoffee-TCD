@@ -20,7 +20,15 @@ class SalvarProduto {
         $dao = new ProdutoDAO();
 
         if (!enviado()) {
-            $p = idDaUrl() ? $dao->exibir(idDaUrl()) : new Produto();
+            if (idDaUrl()) {
+                $p = $dao->exibir(idDaUrl());
+                if ($p === null) {
+                    naoEncontrado("Produto");
+                    return;
+                }
+            } else {
+                $p = new Produto();
+            }
             require __DIR__ . "/../../visao/produto/form.php";
             return;
         }
@@ -35,7 +43,11 @@ class SalvarProduto {
         $p->setHoras(campo("horas"));
         $p->setPreco(campo("preco"));
         $p->setDescricao(campo("descricao"));
-        $p->setAtivo(isset($_POST["ativo"]) ? 1 : 0);
+        if (isset($_POST["ativo"])) {
+            $p->setAtivo(1);
+        } else {
+            $p->setAtivo(0);
+        }
         $p->setImagem(campo("imagemAtual"));   // mantém a foto antiga se não enviar outra
 
         /* ----------- Upload da foto ----------- */

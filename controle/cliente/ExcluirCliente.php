@@ -5,7 +5,7 @@
  *
  *  Exclusão em 2 passos, igual à agenda:
  *    1. cliente.php?fun=excluir&id=3           -> pede confirmação
- *    2. cliente.php?fun=excluir&id=3&conf=sim  -> exclui e volta para a lista
+ *    2. cliente.php?fun=excluir&id=3  (POST, botão "confirmar") -> exclui e volta para a lista
  * ========================================================================== */
 
 require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
@@ -28,7 +28,7 @@ class ExcluirCliente {
         }
 
         // Passo 2 — confirmado: exclui e mostra a lista
-        if (parametro("conf") == "sim") {
+        if (enviado("confirmar")) {
             $erro = $dao->excluir($cliente);
             if ($erro === null) {
                 $status = "Cliente " . $cliente->getNome() . " excluído.";

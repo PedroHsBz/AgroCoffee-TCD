@@ -20,7 +20,10 @@ class MeusPedidos {
         $cliente    = $clienteDAO->buscarPorUsuario(usuarioLogado()->getId());
 
         $dao   = new PedidoDAO();
-        $lista = $cliente === null ? array() : $dao->listarDoCliente($cliente->getId());
+        $lista = array();
+        if ($cliente !== null) {
+            $lista = $dao->listarDoCliente($cliente->getId());
+        }
         require __DIR__ . "/../../visao/pedido/meus.php";
     }
 }

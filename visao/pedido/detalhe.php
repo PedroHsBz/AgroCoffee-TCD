@@ -11,7 +11,7 @@ $telefone = "55" . preg_replace("/[^0-9]/", "", $pedido->getClienteTelefone());
 $texto    = "Olá, " . $pedido->getClienteNome() . "! Seu pedido #" . $pedido->getId() . " na AgroCoffee está: " . $pedido->getStatus() . ".";
 $whatsapp = "https://wa.me/" . $telefone . "?text=" . urlencode($texto);
 ?>
-<main class="conteudo">
+<main class="conteudo container">
     <h2>Pedido #<?php echo $pedido->getId(); ?></h2>
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
@@ -62,5 +62,5 @@ $whatsapp = "https://wa.me/" . $telefone . "?text=" . urlencode($texto);
         <p><a class="botao" href="<?php echo $whatsapp; ?>" target="_blank">Avisar o cliente no WhatsApp</a></p>
     <?php endif; ?>
 
-    <p><a href="pedido.php?fun=listar">Voltar aos pedidos</a></p>
+    <p><a class="linkVoltar" href="pedido.php?fun=listar">Voltar aos pedidos</a></p>
 </main>

@@ -5,19 +5,27 @@
  *
  *      pagina.php?fun=sobre     -> Sobre Nós
  *      pagina.php?fun=servicos  -> Serviços
+ *      pagina.php?fun=creditos  -> Créditos das imagens
  * ========================================================================== */
 
 session_start();
 require_once __DIR__ . "/controle/Acesso.php";
 
-$fun = isset($_GET["fun"]) ? $_GET["fun"] : "";
+$fun = "";
+if (isset($_GET["fun"])) {
+    $fun = $_GET["fun"];
+}
 
 // Título da aba do navegador (WCAG 2.4.2)
 $titulos = array(
     "sobre" => "Sobre nós",
     "servicos" => "Serviços",
+    "creditos" => "Créditos das imagens",
 );
-$tituloPagina = isset($titulos[$fun]) ? $titulos[$fun] : "Página inicial";
+$tituloPagina = "Página inicial";
+if (isset($titulos[$fun])) {
+    $tituloPagina = $titulos[$fun];
+}
 
 require_once __DIR__ . "/visao/layout/topo.php";
 
@@ -29,6 +37,10 @@ switch ($fun) {
 
     case "servicos":
         require_once __DIR__ . "/visao/pagina/servicos.php";
+        break;
+
+    case "creditos":
+        require_once __DIR__ . "/visao/pagina/creditos.php";
         break;
 
     default:

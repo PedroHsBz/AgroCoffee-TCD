@@ -25,7 +25,7 @@
             </div>
         </div>
         <div class="rodapeInf">
-            <p>© 2026 AgroCoffee. Projeto fictício para fins didáticos.</p>
+            <p>© 2026 AgroCoffee. Projeto fictício para fins didáticos. · <a href="pagina.php?fun=creditos">Créditos das imagens</a></p>
         </div>
     </div>
 </footer>
@@ -35,10 +35,11 @@
 // (início, sobre, serviços, catálogo e produto). Nas telas do menu do
 // usuário (pedidos, contas, cadastros...) ele não aparece.
 $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
-$funAtual    = isset($_GET["fun"]) ? $_GET["fun"] : "";
-$paginaPublica = $paginaAtual == "index.php"
-    || $paginaAtual == "pagina.php"
-    || ($paginaAtual == "produto.php" && in_array($funAtual, array("", "listar", "exibir")));
+$funAtual    = "";
+if (isset($_GET["fun"])) {
+    $funAtual = $_GET["fun"];
+}
+$paginaPublica = $paginaAtual == "index.php" || $paginaAtual == "pagina.php"  || ($paginaAtual == "produto.php" && in_array($funAtual, array("", "listar", "exibir")));
 ?>
 <?php if ($paginaPublica): ?>
     <a class="whats" href="https://wa.me/5534999990000" target="_blank" rel="noopener" aria-label="Falar com a loja pelo WhatsApp (abre em outra aba)"><img src="assets/img/whatsapp.png" alt=""></a>

@@ -13,7 +13,8 @@
 
     <form class="busca" method="get" action="cliente.php">
         <input type="hidden" name="fun" value="listar">
-        <?php $camposBusca = ClienteDAO::camposBusca(); require __DIR__ . "/../layout/campoBusca.php"; ?>
+        <?php $camposBusca = ClienteDAO::camposBusca();
+        require __DIR__ . "/../layout/campoBusca.php"; ?>
         <input type="text" name="busca" value="<?php echo texto($busca); ?>" placeholder="Digite o que procura">
         <button class="botao" type="submit">Buscar</button>
         <?php if ($busca != ""): ?>
@@ -33,15 +34,20 @@
         </tr>
         <?php foreach ($lista as $c): ?>
             <tr>
-                <td><a href="cliente.php?fun=exibir&id=<?php echo $c->getId(); ?>"><?php echo texto($c->getNome()); ?></a></td>
+                <td><?php echo texto($c->getNome()); ?></td>
                 <td><?php echo $c->getTipo(); ?></td>
                 <td><?php echo texto($c->getCpfCnpj()); ?></td>
                 <td><?php echo texto($c->getTelefone()); ?></td>
                 <td><?php echo texto($c->getEmail()); ?></td>
-                <td><?php echo $c->getUsuarioId() != null ? "Sim" : "Não"; ?></td>
+                <td><?php if ($c->getUsuarioId() != null) {
+                        echo "Sim";
+                    } else {
+                        echo "Não";
+                    } ?></td>
                 <td>
-                    <a href="cliente.php?fun=salvar&id=<?php echo $c->getId(); ?>">Alterar</a> |
-                    <a href="cliente.php?fun=excluir&id=<?php echo $c->getId(); ?>">Excluir</a>
+                    <a href="cliente.php?fun=exibir&id=<?php echo $c->getId(); ?>">Detalhes</a>
+                    <a href="cliente.php?fun=salvar&id=<?php echo $c->getId(); ?>">Alterar</a>
+                    <a class="acaoPerigo" href="cliente.php?fun=excluir&id=<?php echo $c->getId(); ?>">Excluir</a>
                 </td>
             </tr>
         <?php endforeach; ?>

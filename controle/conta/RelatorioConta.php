@@ -18,8 +18,14 @@ class RelatorioConta {
 
         if (!exigirAcesso(array("financeiro", "gerente"))) return;
 
-        $de   = parametro("de") != "" ? parametro("de") : date("Y-m-01");
-        $ate  = parametro("ate") != "" ? parametro("ate") : date("Y-m-t");
+        $de = date("Y-m-01");
+        if (parametro("de") != "") {
+            $de = parametro("de");
+        }
+        $ate = date("Y-m-t");
+        if (parametro("ate") != "") {
+            $ate = parametro("ate");
+        }
         $hoje = date("Y-m-d");
 
         if ($de > $ate) {

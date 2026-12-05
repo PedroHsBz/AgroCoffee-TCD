@@ -18,7 +18,7 @@
             </p>
         </div>
         <div class="acoesRelatorio naoImprimir">
-            <button class="botao botaoSecundario" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
+            <button class="botao botaoSecundario" type="button" id="botaoImprimir">Imprimir / salvar PDF</button>
             <a class="botaoContorno" href="conta.php?fun=listar">Voltar às contas</a>
         </div>
     </div>
@@ -83,17 +83,23 @@
                 <th>Situação</th>
             </tr>
             <?php foreach ($lista as $c): ?>
-                <?php $juros = $c->getStatus() == "Aberta" ? $c->calcularJuros(date("Y-m-d")) : $c->getJuros(); ?>
+                <?php
+                if ($c->getStatus() == "Aberta") {
+                    $juros = $c->calcularJuros(date("Y-m-d"));
+                } else {
+                    $juros = $c->getJuros();
+                }
+                ?>
                 <tr>
                     <td><?php echo $c->getTipo(); ?></td>
                     <td><?php echo texto($c->getDescricao()); ?></td>
                     <td><?php echo vencimentoBr($c->getVencimento()); ?></td>
                     <td><?php echo dinheiro($c->getValor()); ?></td>
-                    <td><?php echo $juros > 0 ? dinheiro($juros) : "-"; ?></td>
+                    <td><?php if ($juros > 0) { echo dinheiro($juros); } else { echo "-"; } ?></td>
                     <td><?php echo dinheiro($c->getValor() + $juros); ?></td>
                     <td>
                         <?php if ($c->getStatus() == "Paga"): ?>
-                            <?php echo $c->getTipo() == "Pagar" ? "Paga" : "Recebida"; ?> em <?php echo dataBr($c->getPagoEm()); ?>
+                            <?php if ($c->getTipo() == "Pagar") { echo "Paga"; } else { echo "Recebida"; } ?> em <?php echo dataBr($c->getPagoEm()); ?>
                         <?php elseif ($c->getVencimento() != null && $c->getVencimento() < date("Y-m-d")): ?>
                             <span class="status vermelho">Vencida</span>
                         <?php else: ?>

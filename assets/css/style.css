@@ -1,3 +1,5 @@
+/* ===== Base ===== */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 
 :root {
@@ -5,9 +7,7 @@
     --verde: #2d6a4f;
     --verdeClaro: #52b788;
     --laranja: #f77f00;
-    --laranjaHover: #d96f00;
-    /* Laranja escurecido para texto e botões: contraste de 4,98:1 com o branco
-       (o --laranja fica só nos detalhes decorativos) */
+
     --laranjaForte: #b35500;
     --laranjaForteHover: #9a4900;
     --bege: #fbf7f0;
@@ -55,24 +55,12 @@ img {
     max-width: 100%;
 }
 
-/* Foco do teclado sempre visível (WCAG 2.4.7) */
 a:focus-visible,
 button:focus-visible,
 .botao:focus-visible {
     outline: 3px solid var(--verdeEscuro);
     outline-offset: 3px;
 }
-
-/* Dentro da lista verde do menu o contorno fica branco */
-.barraUsuario a:focus-visible {
-    outline: 3px solid white;
-    outline-offset: -3px;
-}
-
-
-/* ==========================================================================
-   ANIMAÇÕES (keyframes)
-   ========================================================================== */
 
 @keyframes subir {
     from { opacity: 0; translate: 0 40px; }
@@ -89,41 +77,11 @@ button:focus-visible,
     to   { opacity: 1; translate: 0 0; scale: 1; }
 }
 
-@keyframes flutuar {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-14px); }
-}
-
 @keyframes descer {
     from { opacity: 0; transform: translateY(-12px); }
     to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulsar {
-    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
-    70%  { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-}
-
-@keyframes brilho {
-    from { left: -80%; }
-    to   { left: 130%; }
-}
-
-@keyframes bolha {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50%      { transform: translate(30px, -20px) scale(1.08); }
-}
-
-@keyframes gradienteMove {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-/* Revelar ao rolar: o JS (assets/js/animacoes.js) coloca a classe .js no <html>
-   e a classe .visivel em cada elemento quando ele entra na tela.
-   Sem JS, nada fica escondido. */
 .js :is(.card, .cardProduto, .atalho, .caixaResumo, section:not(.hero) > h2, .headline, #contato > p, #contato > a):not(.visivel) {
     opacity: 0;
 }
@@ -133,9 +91,12 @@ button:focus-visible,
     animation-delay: var(--atraso, 0s);
 }
 
-/* ==========================================================================
-   NAVBAR
-   ========================================================================== */
+/* ===== Topo e menu ===== */
+
+.barraUsuario a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -3px;
+}
 
 header {
     position: sticky;
@@ -146,7 +107,6 @@ header {
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--borda);
     transition: box-shadow .3s, background .3s;
-    animation: descer .6s var(--curva) both;
 }
 
 header.rolou {
@@ -170,13 +130,9 @@ header.rolou {
 }
 
 .imgLogo {
-    display: block;
-    height: 80px;
-    transition: height .3s var(--curva), transform .3s;
-}
-
-header.rolou .imgLogo {
-    height: 58px;
+    display: block; /* block: tira o espaço vazio que toda imagem em linha deixa embaixo */
+    height: 64px;
+    transition: transform .3s;
 }
 
 .imgLogo:hover {
@@ -199,7 +155,6 @@ header.rolou .imgLogo {
     padding: 10px 14px;
 }
 
-/* Linha laranja que cresce do centro no hover */
 .menu a::after {
     content: "";
     position: absolute;
@@ -238,18 +193,16 @@ header.rolou .imgLogo {
     box-shadow: 0 10px 22px rgba(27, 67, 50, .3);
 }
 
-/* Menu do usuário logado: botão ☰ no topo (onde ficava o Sair) que abre uma
-   lista para baixo, com o Sair no fim. Usa o Dropdown do Bootstrap 5 (só o JS):
-   o Bootstrap põe/tira a classe .show e posiciona a lista (Popper);
-   o visual abaixo é do AgroCoffee. */
-
 .menuConta {
-    position: relative;       /* a lista abre logo abaixo do botão */
+    position: relative;
     flex: 0 0 auto;
 }
 
 .barraUsuario {
-    position: absolute;       /* o Popper do Bootstrap calcula o lugar exato */
+    display: none; /* none: esconde o menu até o clique no botão (a classe .show abre) */
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
     z-index: 300;
     min-width: 240px;
     max-height: calc(100vh - 120px);
@@ -263,9 +216,9 @@ header.rolou .imgLogo {
 }
 
 .barraUsuario a {
-    position: relative;       /* o texto fica por cima da pílula */
+    position: relative;
     z-index: 1;
-    display: block;
+    display: block; /* block: cada link ocupa a linha inteira do menu, o que aumenta a área de clique */
     color: white;
     text-decoration: none;
     border-radius: 999px;
@@ -273,20 +226,17 @@ header.rolou .imgLogo {
     transition: color .25s;
 }
 
-/* Linha que separa o Sair dos outros itens (.dropdown-divider do Bootstrap) */
-.barraUsuario .dropdown-divider {
+.barraUsuario hr {
     width: 100%;
     margin: 6px 0;
     border: 0;
     border-top: 1px solid rgba(255, 255, 255, .25);
 }
 
-/* Página atual: texto em negrito (a pílula fica atrás dele) */
 .barraUsuario a.ativo {
     font-weight: 700;
 }
 
-/* Pílula clara que desliza entre os links (movida pelo animacoes.js) */
 .pilula {
     position: absolute;
     top: 0;
@@ -305,20 +255,8 @@ header.rolou .imgLogo {
     transition: none;
 }
 
-/* Sem JavaScript, o link da página atual ainda fica marcado */
-html:not(.js) .barraUsuario a.ativo {
-    background: rgba(255, 255, 255, .18);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .pilula {
-        transition: opacity .2s;
-    }
-}
-
-/* Botão ☰ Menu com o mesmo visual do antigo botão Sair / Entrar */
 .botaoMenu {
-    display: inline-block;
+    display: inline-block; /* inline-block: fica em linha como um botão, mas aceita padding e altura */
     background: var(--verdeEscuro);
     color: white;
     border: none;
@@ -340,30 +278,484 @@ html:not(.js) .barraUsuario a.ativo {
     box-shadow: 0 10px 22px rgba(27, 67, 50, .3);
 }
 
-/* Fechado por padrão; o Bootstrap acrescenta .show ao abrir */
-.barraUsuario {
-    display: none;
-}
-
-/* O Bootstrap lê esta variável para alinhar a lista pela direita do botão
-   (no CSS dele vem pronta; como só usamos o JS, declaramos aqui) */
-.dropdown-menu-end {
-    --bs-position: end;
-}
-
 .barraUsuario.show {
     display: flex;
     animation: aparecer .25s var(--curva);
 }
 
-@keyframes aparecer {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+.cabecalhoRelatorio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
 }
 
-/* ==========================================================================
-   HOME / SOBRE / SERVIÇOS
-   ========================================================================== */
+.cabecalhoRelatorio h2 {
+    margin: 0;
+}
+
+.logo-rodape {
+    padding: 30px 40px;
+    font-size: 18px;
+}
+
+/* ===== Componentes gerais ===== */
+
+.conteudo {
+    padding: 40px 5%;
+    min-height: 60vh;
+    animation: aparecer .5s ease both;
+}
+
+.conteudo h2 {
+    font-size: 32px;
+    margin-top: 0;
+}
+
+.destaque {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.mensagem,
+.erro {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 5px solid;
+    animation: descer .45s var(--curva) both;
+}
+
+.mensagem {
+    background: var(--fundoVerde);
+    color: var(--verdeEscuro);
+    border-color: var(--verdeClaro);
+}
+
+.erro {
+    background: var(--fundoVermelho);
+    color: var(--vermelho);
+    border-color: var(--vermelho);
+}
+
+.botao {
+    display: inline-block; /* inline-block: fica em linha como um botão, mas aceita padding e altura mínima */
+    background: var(--laranjaForte);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(247, 127, 0, .25);
+    transition: background .25s, transform .25s var(--curva), box-shadow .25s;
+}
+
+.botao:hover {
+    color: white;
+    background: var(--laranjaForteHover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(247, 127, 0, .35);
+}
+
+.botao:active {
+    transform: translateY(0) scale(.97);
+}
+
+.botaoPerigo {
+    background: var(--vermelho);
+    box-shadow: 0 4px 12px rgba(179, 38, 30, .25);
+}
+
+.botaoPerigo:hover {
+    background: #8f1d17;
+    box-shadow: 0 8px 18px rgba(179, 38, 30, .35);
+}
+
+.botaoSecundario,
+.busca .botao,
+.filtros .botao {
+    background: transparent;
+    border: 1.5px solid var(--verde);
+    color: var(--verde);
+    box-shadow: none;
+}
+
+.botaoSecundario:hover,
+.busca .botao:hover,
+.filtros .botao:hover {
+    background: var(--fundoVerde);
+    color: var(--verdeEscuro);
+    box-shadow: none;
+}
+
+.tabela {
+    display: block; /* block: vira um quadro com rolagem lateral, para a tabela larga não empurrar a página */
+    overflow-x: auto;
+    width: 100%;
+    margin: 20px 0;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    animation: subir .6s var(--curva) .1s both;
+}
+
+.tabela > tbody {
+    display: table; /* table: devolve o jeito de tabela às linhas dentro do quadro com rolagem */
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tabela th,
+.tabela td {
+    border-bottom: 1px solid var(--borda);
+    padding: 14px 18px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabela td {
+    font-variant-numeric: tabular-nums;
+}
+
+.tabela tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela th {
+    background: var(--fundoVerde);
+    color: var(--verdeEscuro);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabela tr:not(:has(td)) th {
+    border-bottom: 2px solid var(--verdeClaro);
+}
+
+.tabela td:first-child {
+    font-weight: 600;
+}
+
+.tabela tr:nth-child(odd) td {
+    background: #fafcfb;
+}
+
+.tabela tr td {
+    transition: background .2s;
+}
+
+.tabela tr:hover td {
+    background: #eef7f1;
+}
+
+.formAcao {
+    display: inline; /* inline: o formulário de ativar/desativar fica na mesma linha dos outros botões */
+}
+
+.tabela td:last-child .acaoLink {
+    margin-left: 6px;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.tabela td:last-child a:not(.botao),
+.tabela td:last-child .acaoLink {
+    display: inline-flex; /* inline-flex: botão pequeno em linha, com o texto centralizado na altura */
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 16px;
+    border: 1.5px solid var(--verde);
+    border-radius: 999px;
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+}
+
+.tabela td:last-child a:not(.botao):hover,
+.tabela td:last-child .acaoLink:hover {
+    background: var(--verde);
+    color: white;
+}
+
+.tabela td:last-child a:not(.botao) + a {
+    margin-left: 6px;
+}
+
+.tabela td:last-child .acaoPerigo {
+    border-color: var(--vermelho);
+    color: var(--vermelho);
+}
+
+.tabela td:last-child .acaoPerigo:hover {
+    background: var(--vermelho);
+    color: white;
+}
+
+.tabela td:last-child:has(> a) {
+    white-space: nowrap;
+}
+
+.status {
+    display: inline-flex; /* inline-flex: selo em linha, com a bolinha e o texto alinhados no centro */
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.verde {
+    background: var(--fundoVerde);
+    color: var(--verdeEscuro);
+}
+
+.vermelho {
+    background: var(--fundoVermelho);
+    color: var(--vermelho);
+}
+
+.amarelo {
+    background: var(--fundoAmarelo);
+    color: var(--amarelo);
+}
+
+.formulario {
+    max-width: 640px;
+    margin: 20px 0;
+    padding: 30px;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    background: white;
+    box-shadow: var(--sombra);
+    text-align: left;
+    animation: subir .6s var(--curva) both;
+}
+
+.conteudo > .formulario:only-child {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.formulario label {
+    display: block; /* block: cada rótulo fica numa linha, acima do seu campo */
+    margin: 14px 0 6px;
+    font-weight: 600;
+}
+
+.formulario a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.formulario a:hover {
+    color: var(--laranja);
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    background: var(--fundo);
+    transition: border-color .25s, box-shadow .25s, background .25s;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus,
+.busca input[type="text"]:focus,
+.filtros input[type="text"]:focus {
+    outline: none;
+    border-color: var(--verdeClaro);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(82, 183, 136, .2);
+}
+
+.formulario button {
+    margin: 22px 10px 0 0;
+    vertical-align: top;
+}
+
+.formulario .checkbox input {
+    width: auto;
+}
+
+.acoes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.acoes .formulario {
+    flex: 1;
+}
+
+.busca {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    max-width: 950px;
+    margin: 20px 0;
+}
+
+.busca input[type="text"],
+.filtros input[type="text"] {
+    flex: 1;
+    padding: 11px 16px;
+    border: 1.5px solid var(--borda);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.filtros select,
+.busca select {
+    padding: 10px 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--verdeEscuro);
+    background: var(--fundo);
+    cursor: pointer;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.filtros select:focus,
+.busca select:focus {
+    outline: none;
+    border-color: var(--verdeClaro);
+    box-shadow: 0 0 0 4px rgba(82, 183, 136, .2);
+}
+
+.filtro {
+    display: inline-block; /* inline-block: pílula em linha que aceita padding */
+    padding: 8px 16px;
+    border: 1.5px solid var(--verde);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background .25s, color .25s, transform .25s;
+}
+
+.filtro:hover {
+    background: var(--fundoVerde);
+    transform: translateY(-2px);
+}
+
+.filtro.ativo {
+    background: var(--verde);
+    color: white;
+}
+
+.filtros {
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.filtros input[type="text"] {
+    min-width: 200px;
+}
+
+.tabelaContas td .status {
+    margin-top: 4px;
+}
+
+.acoesRelatorio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.botaoContorno {
+    display: inline-flex; /* inline-flex: botão em linha com o texto centralizado na altura */
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1.5px solid var(--verde);
+    border-radius: 999px;
+    color: var(--verde);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s, color .25s;
+}
+
+.botaoContorno:hover {
+    background: var(--fundoVerde);
+    color: var(--verdeEscuro);
+}
+
+a.linkVoltar {
+    display: inline-flex; /* inline-flex: fica na linha como um link, mas alinha a seta e o texto no centro */
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 20px 8px 14px;
+    border-radius: 999px;
+    background: var(--fundoVerde);
+    color: var(--verdeEscuro);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s, color .25s;
+}
+
+a.linkVoltar::before {
+    content: "←";
+    font-size: 18px;
+    line-height: 1;
+    transition: transform .25s var(--curva);
+}
+
+a.linkVoltar:hover {
+    background: var(--verdeEscuro);
+    color: white;
+}
+
+a.linkVoltar:hover::before {
+    transform: translateX(-4px);
+}
+
+.formulario a.linkVoltar {
+    margin-top: 22px;
+    vertical-align: top;
+}
+
+/* ===== Páginas institucionais (home, sobre, serviços) ===== */
 
 .hero {
     position: relative;
@@ -389,24 +781,76 @@ html:not(.js) .barraUsuario a.ativo {
     gap: 16px;
 }
 
-/* Entrada em sequência dos textos do hero */
 .heroline > * {
     animation: subir .8s var(--curva) both;
 }
 
 .heroline > *:nth-child(1) { animation-delay: .15s; }
+
 .heroline > *:nth-child(2) { animation-delay: .3s; }
+
 .heroline > *:nth-child(3) { animation-delay: .45s; }
+
 .heroline > *:nth-child(4) { animation-delay: .6s; }
 
+.heroline > *:nth-child(5) { animation-delay: .75s; }
+
+.realce {
+    color: var(--laranjaForte);
+}
+
+.heroAcoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.heroAcoes .botaoContorno {
+    min-height: 56px;
+    padding: 14px 28px;
+    font-size: 16px;
+}
+
+.heroBeneficios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.heroBeneficios li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--verdeEscuro);
+}
+
+.heroBeneficios li::before {
+    content: "✓";
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--verdeClaro);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
 #txtLSheadLine {
-    display: inline-block;
+    display: inline-block; /* inline-block: a etiqueta tem só a largura do texto, com fundo e padding */
     font-size: 15px;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--laranjaForte);
-    background: rgba(247, 127, 0, .1);
     padding: 6px 14px;
     border-radius: 999px;
     margin: 0;
@@ -419,12 +863,8 @@ html:not(.js) .barraUsuario a.ativo {
     line-height: 1.12;
     text-align: left;
     margin: 0;
-    background: linear-gradient(90deg, var(--verdeEscuro), var(--verde) 60%, var(--laranja));
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: subir .8s var(--curva) .3s both, gradienteMove 8s ease-in-out 1.2s infinite;
+    color: var(--verdeEscuro);
+    letter-spacing: -.01em;
 }
 
 .heroline p {
@@ -436,6 +876,7 @@ html:not(.js) .barraUsuario a.ativo {
 }
 
 .heroImg {
+    position: relative;
     flex: 45;
     display: flex;
     justify-content: center;
@@ -444,45 +885,28 @@ html:not(.js) .barraUsuario a.ativo {
 
 .heroImg img {
     width: 100%;
-    max-width: 440px;
-    border-radius: 28px;
+    max-width: 480px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 24px;
     box-shadow: var(--sombraForte);
-    animation: flutuar 6s ease-in-out 1.3s infinite;
 }
 
 .buyNow-btn {
-    position: relative;
-    overflow: hidden;
-    display: inline-block;
-    /* Degradê nos tons escuros: o texto branco fica com contraste de 4,98:1 ou mais */
+    display: inline-block; /* inline-block: botão em linha que aceita padding */
     background: linear-gradient(135deg, var(--laranjaForte), var(--laranjaForteHover));
     color: white;
     padding: 18px 34px;
-    border-radius: 999px;
+    border-radius: 25px;
     font-weight: 800;
     font-size: 17px;
     letter-spacing: .03em;
     text-decoration: none;
     text-transform: uppercase;
-    box-shadow: 0 10px 24px rgba(247, 127, 0, .35);
     transition: transform .3s var(--curva), box-shadow .3s;
 }
 
-/* Faixa de brilho que passa pelo botão */
-.buyNow-btn::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -80%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .45), transparent);
-    transform: skewX(-20deg);
-    animation: brilho 3.5s ease-in-out 2s infinite;
-}
-
 .buyNow-btn:hover {
-    color: white;
     transform: translateY(-3px) scale(1.03);
     box-shadow: 0 16px 30px rgba(247, 127, 0, .45);
 }
@@ -496,10 +920,9 @@ section h2 {
     margin: 64px 0 36px;
 }
 
-/* Barrinha laranja embaixo dos títulos das seções */
 section:not(.hero) > h2::after {
     content: "";
-    display: block;
+    display: block; /* block: a linha laranja vira um bloco próprio, embaixo do título */
     width: 64px;
     height: 4px;
     margin: 14px auto 0;
@@ -523,9 +946,7 @@ section:not(.hero) > h2::after {
     box-shadow: var(--sombra);
     transition: transform .45s var(--curva), box-shadow .45s, background .45s;
     padding-bottom: 16px;
-    /* Os dois textos (normal e do hover) ficam na mesma linha da grade:
-       o card já nasce com a altura do maior e não cresce no hover,
-       então o rodapé não se mexe */
+
     display: grid;
     grid-template-rows: auto auto;
 }
@@ -541,7 +962,7 @@ section:not(.hero) > h2::after {
 }
 
 .img-card {
-    display: block;
+    display: block; /* block: tira o espaço vazio que toda imagem em linha deixa embaixo */
     width: 100%;
     height: 220px;
     object-fit: cover;
@@ -568,7 +989,7 @@ section:not(.hero) > h2::after {
 }
 
 .texto-oculto {
-    visibility: hidden;       /* escondido, mas já ocupa espaço */
+    visibility: hidden;
     opacity: 0;
     font-size: 16px;
     text-align: left;
@@ -622,230 +1043,127 @@ section:not(.hero) > h2::after {
     margin-bottom: 30px;
 }
 
-/* ==========================================================================
-   PÁGINAS DO SISTEMA
-   ========================================================================== */
+/* ===== Catálogo e produto ===== */
 
-.conteudo {
-    padding: 40px 5%;
-    min-height: 60vh;
-    animation: aparecer .5s ease both;
-}
-
-.conteudo h2 {
-    font-size: 32px;
-    margin-top: 0;
-}
-
-.destaque {
-    font-size: 18px;
-    font-weight: 600;
-}
-
-/* Mensagens de sucesso e erro */
-.mensagem,
-.erro {
-    padding: 12px 16px;
+.fotoAtual {
+    width: 150px;
     border-radius: 10px;
-    border-left: 5px solid;
-    animation: descer .45s var(--curva) both;
 }
 
-.mensagem {
-    background: var(--fundoVerde);
-    color: var(--verdeEscuro);
-    border-color: var(--verdeClaro);
+.gradeProdutos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    padding: 0;
 }
 
-.erro {
-    background: var(--fundoVermelho);
-    color: var(--vermelho);
-    border-color: var(--vermelho);
-}
-
-/* Botões */
-.botao {
-    display: inline-block;
-    background: var(--laranjaForte);
-    color: white;
-    border: none;
-    border-radius: 999px;
-    min-height: 44px;         /* área de toque mínima */
-    padding: 12px 24px;
-    font-size: 16px;
-    font-weight: 600;
-    font-family: inherit;
-    text-decoration: none;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(247, 127, 0, .25);
-    transition: background .25s, transform .25s var(--curva), box-shadow .25s;
-}
-
-.botao:hover {
-    color: white;
-    background: var(--laranjaForteHover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(247, 127, 0, .35);
-}
-
-.botao:active {
-    transform: translateY(0) scale(.97);
-}
-
-.botaoPerigo {
-    background: var(--vermelho);
-    box-shadow: 0 4px 12px rgba(179, 38, 30, .25);
-}
-
-.botaoPerigo:hover {
-    background: #8f1d17;
-    box-shadow: 0 8px 18px rgba(179, 38, 30, .35);
-}
-
-.botaoSecundario {
-    background: var(--verde);
-    box-shadow: 0 4px 12px rgba(45, 106, 79, .25);
-}
-
-.botaoSecundario:hover {
-    background: var(--verdeEscuro);
-    box-shadow: 0 8px 18px rgba(45, 106, 79, .35);
-}
-
-/* Tabelas */
-.tabela {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin: 20px 0;
+.cardProduto {
+    display: flex;
+    flex-direction: column;
     background: white;
-    border: 1px solid var(--borda);
-    border-radius: 14px;
+    border: 3px solid var(--borda);
+    border-radius: 16px;
     overflow: hidden;
     box-shadow: var(--sombra);
-    animation: subir .6s var(--curva) .1s both;
+    transition: transform .4s var(--curva), box-shadow .4s;
 }
 
-.tabela th,
-.tabela td {
-    border-bottom: 1px solid var(--borda);
-    padding: 12px 14px;
-    text-align: left;
+.cardProduto:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--sombraForte);
 }
 
-.tabela tr:last-child td {
-    border-bottom: none;
+.cardProduto img {
+    display: block; /* block: tira o espaço vazio que toda imagem em linha deixa embaixo */
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform .7s var(--curva);
 }
 
-.tabela th {
-    background: var(--verdeEscuro);
-    color: white;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: .03em;
-    text-transform: uppercase;
+.cardProduto:hover img {
+    transform: scale(1.08);
 }
 
-.tabela tr {
-    transition: background .2s;
+.corpoCard {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    background: white;
 }
 
-.tabela tr:hover td {
-    background: var(--fundoVerde);
+.corpoCard .botao {
+    margin-top: auto;
+    align-self: flex-start;
 }
 
-/* Etiquetas de status */
-.status {
-    display: inline-block;
-    padding: 3px 12px;
-    border-radius: 999px;
+.corpoCard h3 {
+    margin: 5px 0;
+}
+
+.categoria {
+    color: var(--verde);
     font-size: 13px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin: 0;
 }
 
-.verde {
-    background: var(--fundoVerde);
-    color: var(--verdeEscuro);
+.preco {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--laranjaForte);
+    margin: 8px 0 14px;
 }
 
-.vermelho {
-    background: var(--fundoVermelho);
-    color: var(--vermelho);
-}
-
-.amarelo {
-    background: var(--fundoAmarelo);
+.semEstoque {
     color: var(--amarelo);
+    font-weight: 600;
 }
 
-/* Formulários */
-.formulario {
-    max-width: 640px;
-    margin: 20px 0;
-    padding: 30px;
-    border: 1px solid var(--borda);
+.detalheProduto {
+    display: flex;
+    gap: 36px;
+    animation: subir .7s var(--curva) both;
+}
+
+.detalheProduto img {
+    width: 45%;
     border-radius: 18px;
-    background: white;
-    box-shadow: var(--sombra);
-    text-align: left;
-    animation: subir .6s var(--curva) both;
+    object-fit: cover;
+    box-shadow: var(--sombraForte);
 }
 
-/* Formulário sozinho na página (cadastros, login...): centralizado no container.
-   Em telas com mais conteúdo (ex.: estoque) ele segue alinhado com o resto. */
-.conteudo > .formulario:only-child {
-    margin-left: auto;
-    margin-right: auto;
+.detalheProduto > div {
+    flex: 1;
 }
 
-.formulario label {
-    display: block;
-    margin: 14px 0 6px;
-    font-weight: 600;
+.detalheProduto h1 {
+    font-size: 32px;
+    margin: 4px 0 0;
 }
 
-.formulario a {
-    text-decoration: none;
-    font-weight: 600;
+.detalheProduto a:not(.botao),
+.rodape a {
+    display: inline-flex; /* inline-flex: link em linha que aceita altura mínima de 44px (área de toque) */
+    align-items: center;
+    min-height: 44px;
 }
 
-.formulario a:hover {
-    color: var(--laranja);
-}
-
-.formulario input,
-.formulario select,
-.formulario textarea {
-    width: 100%;
-    padding: 11px 12px;
+.formPedido input {
+    width: 80px;
+    min-height: 44px;
+    padding: 9px;
+    margin: 0 10px;
     border: 1.5px solid var(--borda);
     border-radius: 10px;
-    font-family: inherit;
-    font-size: 15px;
-    background: var(--fundo);
-    transition: border-color .25s, box-shadow .25s, background .25s;
 }
 
-.formulario input:focus,
-.formulario select:focus,
-.formulario textarea:focus,
-.busca input[type="text"]:focus,
-.filtros input[type="text"]:focus {
-    outline: none;
-    border-color: var(--verdeClaro);
-    background: white;
-    box-shadow: 0 0 0 4px rgba(82, 183, 136, .2);
-}
+/* ===== Pedidos ===== */
 
-.formulario button {
-    margin: 22px 10px 0 0;
-}
-
-.formulario .checkbox input {
-    width: auto;
-}
-
-/* Campos de "cliente novo" no registro de pedido */
 .caixaNovo {
     margin-top: 15px;
     padding: 15px;
@@ -859,101 +1177,8 @@ section:not(.hero) > h2::after {
     margin: 0;
 }
 
-.fotoAtual {
-    width: 150px;
-    border-radius: 10px;
-}
+/* ===== Início do usuário ===== */
 
-/* Concluir e cancelar lado a lado */
-.acoes {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.acoes .formulario {
-    flex: 1;
-}
-
-/* Filtros das listas */
-.filtros {
-    margin: 20px 0;
-}
-
-/* Caixa de busca das listas */
-.busca {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    max-width: 820px;
-    margin: 20px 0;
-}
-
-.busca input[type="text"],
-.filtros input[type="text"] {
-    flex: 1;
-    padding: 11px 16px;
-    border: 1.5px solid var(--borda);
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 15px;
-    transition: border-color .25s, box-shadow .25s;
-}
-
-.filtros select,
-.busca select {
-    padding: 10px 12px;
-    border: 1.5px solid var(--borda);
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 15px;
-    color: var(--verdeEscuro);
-    background: var(--fundo);
-    cursor: pointer;
-    transition: border-color .25s, box-shadow .25s;
-}
-
-.filtros select:focus,
-.busca select:focus {
-    outline: none;
-    border-color: var(--verdeClaro);
-    box-shadow: 0 0 0 4px rgba(82, 183, 136, .2);
-}
-
-.filtro {
-    display: inline-block;
-    padding: 8px 16px;
-    border: 1.5px solid var(--verde);
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: background .25s, color .25s, transform .25s;
-}
-
-.filtro:hover {
-    background: var(--fundoVerde);
-    transform: translateY(-2px);
-}
-
-.filtro.ativo {
-    background: var(--verde);
-    color: white;
-}
-
-/* Dia do pagamento + botão na lista de contas */
-.formPagamento {
-    display: flex;
-    gap: 8px;
-}
-
-.formPagamento input {
-    padding: 8px;
-    border: 1px solid var(--borda);
-    border-radius: 8px;
-}
-
-/* Atalhos da página inicial do usuário */
-/* Página inicial do usuário: faixa de boas-vindas */
 .boasVindas {
     padding: 28px 32px;
     margin-bottom: 30px;
@@ -974,7 +1199,7 @@ section:not(.hero) > h2::after {
 }
 
 .boasVindas .perfilEtiqueta {
-    display: inline-block;
+    display: inline-block; /* inline-block: etiqueta com a largura do texto, com fundo e padding */
     padding: 4px 12px;
     border-radius: 999px;
     background: rgba(255, 255, 255, .18);
@@ -985,7 +1210,6 @@ section:not(.hero) > h2::after {
     text-transform: uppercase;
 }
 
-/* Atalhos agrupados por área */
 .grupoAtalhos {
     margin-bottom: 28px;
 }
@@ -1021,7 +1245,6 @@ section:not(.hero) > h2::after {
     transition: transform .35s var(--curva), box-shadow .35s, border-color .35s, color .35s;
 }
 
-/* Faixa laranja que aparece na lateral */
 .atalho::before {
     content: "";
     position: absolute;
@@ -1045,7 +1268,6 @@ section:not(.hero) > h2::after {
     transform: scaleY(1);
 }
 
-/* Ícone num círculo verde-claro */
 .iconeAtalho {
     flex: 0 0 48px;
     display: grid;
@@ -1079,7 +1301,6 @@ section:not(.hero) > h2::after {
     color: var(--verde);
 }
 
-/* Seta que aparece deslizando no hover */
 .setaAtalho {
     font-size: 20px;
     color: var(--laranjaForte);
@@ -1094,51 +1315,90 @@ section:not(.hero) > h2::after {
     transform: translateX(0);
 }
 
-/* ===== RELATÓRIO ===== */
+/* ===== Contas e relatório ===== */
 
-/* Relatório financeiro: cabeçalho (título + ações) e painel do período */
-.cabecalhoRelatorio {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    margin-bottom: 18px;
+.resumoContas {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    margin: 0 0 20px;
 }
 
-.cabecalhoRelatorio h2 {
-    margin: 0;
+.caixaPagar {
+    border-left: 5px solid var(--vermelho);
+}
+
+.caixaReceber {
+    border-left: 5px solid var(--verdeClaro);
+}
+
+.tipoConta {
+    display: inline-block; /* inline-block: etiqueta com a largura do texto, com fundo e padding */
+    margin-bottom: 4px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.tipoPagar {
+    background: var(--fundoVermelho);
+    color: var(--vermelho);
+}
+
+.tipoReceber {
+    background: var(--fundoVerde);
+    color: var(--verdeEscuro);
+}
+
+.descricaoConta {
+    display: block; /* block: fica numa linha própria dentro da célula */
+}
+
+.detalheConta {
+    display: block; /* block: fica numa linha própria dentro da célula */
+    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--verde);
+}
+
+.jurosConta {
+    color: var(--vermelho);
+}
+
+.valorConta {
+    display: block; /* block: fica numa linha própria dentro da célula */
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.formPagamento {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.formPagamento input {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1.5px solid var(--borda);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--verdeEscuro);
+}
+
+.formPagamento .botao {
+    min-height: 40px;
+    padding: 8px 18px;
+    font-size: 15px;
+    white-space: nowrap;
 }
 
 .periodoInfo {
     margin: 6px 0 0;
     color: var(--verde);
-}
-
-.acoesRelatorio {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-}
-
-/* Botão só com contorno (ação secundária, como "Voltar") */
-.botaoContorno {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 10px 22px;
-    border: 1.5px solid var(--verde);
-    border-radius: 999px;
-    color: var(--verde);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background .25s, color .25s;
-}
-
-.botaoContorno:hover {
-    background: var(--fundoVerde);
-    color: var(--verdeEscuro);
 }
 
 .painelPeriodo {
@@ -1210,165 +1470,23 @@ section:not(.hero) > h2::after {
 
 .caixaResumo span,
 .caixaResumo small {
-    display: block;
+    display: block; /* block: cada texto do quadro de resumo fica numa linha */
     color: var(--verde);
 }
 
 .caixaResumo strong {
-    display: block;
+    display: block; /* block: o valor fica numa linha própria, abaixo do título */
     font-size: 24px;
     margin: 5px 0;
 }
 
-/* Na impressão some o menu, o rodapé e os botões */
-@media print {
-    body {
-        padding-top: 0;
-    }
-
-    .navbar,
-    header,
-    footer,
-    .whats,
-    .naoImprimir {
-        display: none;
-    }
-
-    * {
-        animation: none !important;
-        opacity: 1 !important;
-    }
-}
-
-/* ==========================================================================
-   CATÁLOGO
-   ========================================================================== */
-
-.gradeProdutos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 24px;
-    padding: 0;
-}
-
-.cardProduto {
-    display: flex;
-    flex-direction: column;
-    background: white;
-    border: 1px solid var(--borda);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: var(--sombra);
-    transition: transform .4s var(--curva), box-shadow .4s;
-}
-
-.cardProduto:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--sombraForte);
-}
-
-.cardProduto img {
-    display: block;
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    transition: transform .7s var(--curva);
-}
-
-.cardProduto:hover img {
-    transform: scale(1.08);
-}
-
-.corpoCard {
-    position: relative;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 18px;
-    background: white;
-}
-
-.corpoCard .botao {
-    margin-top: auto;
-    align-self: flex-start;
-}
-
-.corpoCard h3 {
-    margin: 5px 0;
-}
-
-.categoria {
-    color: var(--verde);
-    font-size: 13px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .05em;
-    margin: 0;
-}
-
-.preco {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--laranjaForte);
-    margin: 8px 0 14px;
-}
-
-.semEstoque {
-    color: var(--vermelho);
-    font-weight: 600;
-}
-
-.detalheProduto {
-    display: flex;
-    gap: 36px;
-    animation: subir .7s var(--curva) both;
-}
-
-.detalheProduto img {
-    width: 45%;
-    border-radius: 18px;
-    object-fit: cover;
-    box-shadow: var(--sombraForte);
-}
-
-.detalheProduto > div {
-    flex: 1;
-}
-
-/* Nome do produto: virou <h1>, mantém o tamanho que tinha como <h2> */
-.detalheProduto h1 {
-    font-size: 32px;
-    margin: 4px 0 0;
-}
-
-/* Links soltos do detalhe e do rodapé com área de toque de 44 px */
-.detalheProduto a:not(.botao),
-.rodape a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-}
-
-.formPedido input {
-    width: 80px;
-    min-height: 44px;
-    padding: 9px;
-    margin: 0 10px;
-    border: 1.5px solid var(--borda);
-    border-radius: 10px;
-}
-
-/* ==========================================================================
-   RODAPÉ
-   ========================================================================== */
+/* ===== Rodapé e WhatsApp ===== */
 
 .rodape {
     color: white;
     margin-top: 80px;
     padding-bottom: 20px;
-    background: linear-gradient(110deg, var(--verdeEscuro), var(--verde), #e07a00, var(--verdeEscuro));
-    background-size: 300% 300%;
-    animation: gradienteMove 18s ease infinite;
+    background: linear-gradient(110deg, var(--verdeEscuro), var(--verde));
     text-align: center;
 }
 
@@ -1377,7 +1495,6 @@ section:not(.hero) > h2::after {
     grid-template-columns: repeat(3, 1fr);
 }
 
-/* Marca do rodapé: era <h1>; virou <p> com a mesma aparência */
 .agencia {
     font-size: 2em;
     font-weight: 700;
@@ -1413,11 +1530,6 @@ section:not(.hero) > h2::after {
     font-size: 14px;
 }
 
-.logo-rodape {
-    padding: 30px 40px;
-    font-size: 18px;
-}
-
 .whats {
     position: fixed;
     bottom: 20px;
@@ -1425,12 +1537,11 @@ section:not(.hero) > h2::after {
     z-index: 200;
     display: flex;
     border-radius: 50%;
-    animation: pulsar 2.2s infinite;
     transition: transform .3s var(--curva);
 }
 
 .whats img {
-    display: block;
+    display: block; /* block: tira o espaço vazio embaixo da imagem para o círculo ficar certo */
     width: 60px;
     height: 60px;
 }
@@ -1439,9 +1550,7 @@ section:not(.hero) > h2::after {
     transform: scale(1.12) rotate(-8deg);
 }
 
-/* ==========================================================================
-   CELULAR
-   ========================================================================== */
+/* ===== Celular ===== */
 
 @media (max-width: 800px) {
     .cabecalho {
@@ -1497,13 +1606,39 @@ section:not(.hero) > h2::after {
         width: 100%;
     }
 
-    .tabela {
-        display: block;
-        overflow-x: auto;
+
+    .tabela td,
+    .tabela th {
+        white-space: nowrap;
     }
+
 
     .busca {
         flex-wrap: wrap;
+    }
+
+    .busca select {
+        flex-basis: 100%;
+    }
+
+    .busca input[type="text"] {
+        min-width: 0;
+    }
+
+
+    .filtros:has(> .filtro) {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .filtro {
+        flex: none;
+    }
+
+
+    .conteudo > .botao {
+        margin: 0 6px 10px 0;
     }
 
     .rodapeSup {
@@ -1511,7 +1646,62 @@ section:not(.hero) > h2::after {
     }
 }
 
-/* Quem prefere menos movimento (configuração do sistema) fica sem animações */
+@media (max-width: 640px) {
+    .tabela.cartoes {
+        overflow: visible;
+        background: none;
+        border: none;
+        box-shadow: none;
+    }
+
+    .tabela.cartoes > tbody {
+        display: block; /* block: no celular as linhas deixam de ser tabela para virar cartões */
+    }
+
+    .tabela.cartoes tr:first-child {
+        display: none; /* none: esconde a linha de títulos; cada célula mostra o seu rótulo */
+    }
+
+
+    .tabela.cartoes tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 12px;
+        padding: 6px 0;
+        background: white;
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+        box-shadow: var(--sombra);
+    }
+
+    .tabela.cartoes tr td {
+        display: block; /* block: cada célula vira um item do cartão */
+        padding: 8px 16px;
+        border-bottom: none;
+        background: transparent;
+        white-space: normal;
+        min-width: 0;
+    }
+
+    .tabela.cartoes tr td:first-child,
+    .tabela.cartoes tr td:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .tabela.cartoes td[data-label]:not([data-label=""])::before {
+        content: attr(data-label);
+        display: block; /* block: o nome da coluna fica numa linha, acima do valor */
+        margin-bottom: 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: var(--verde);
+    }
+}
+
+/* ===== Movimento reduzido ===== */
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -1523,5 +1713,25 @@ section:not(.hero) > h2::after {
 
     .js :is(.card, .cardProduto, .atalho, .caixaResumo, section:not(.hero) > h2, .headline, #contato > p, #contato > a):not(.visivel) {
         opacity: 1;
+    }
+}
+
+/* ===== Impressão ===== */
+
+@media print {
+    body {
+        padding-top: 0;
+    }
+
+    header,
+    footer,
+    .whats,
+    .naoImprimir {
+        display: none; /* none: na impressão some o que não é conteúdo (menu, rodapé, botões) */
+    }
+
+    * {
+        animation: none !important;
+        opacity: 1 !important;
     }
 }

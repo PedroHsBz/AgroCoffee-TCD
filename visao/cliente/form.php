@@ -9,7 +9,7 @@ $novo = $c->getId() == "";
 ?>
 <main class="conteudo container">
     <form class="formulario" method="post" action="cliente.php?fun=salvar">
-        <h2><?php echo $novo ? "Novo cliente" : "Alterar cliente"; ?></h2>
+        <h2><?php if ($novo) { echo "Novo cliente"; } else { echo "Alterar cliente"; } ?></h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
         <input type="hidden" name="id" value="<?php echo $c->getId(); ?>">
@@ -35,6 +35,6 @@ $novo = $c->getId() == "";
         <p>Se este cliente criar conta no site com o mesmo CPF/CNPJ, a conta é ligada a este cadastro.</p>
 
         <button class="botao" type="submit" name="enviar">Salvar</button>
-        <a href="cliente.php?fun=listar">Voltar</a>
+        <a class="linkVoltar" href="cliente.php?fun=listar">Voltar</a>
     </form>
 </main>

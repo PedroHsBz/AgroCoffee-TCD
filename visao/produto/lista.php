@@ -12,7 +12,7 @@
 
     <form class="busca" method="get" action="produto.php">
         <input type="hidden" name="fun" value="listar">
-        <input type="text" name="busca" value="<?php echo texto($busca); ?>" placeholder="Buscar por marca, modelo, categoria, ano...">
+        <input type="text" name="busca" class="filtroCatalogo" value="<?php echo texto($busca); ?>" placeholder="Buscar por marca, modelo, categoria, ano...">
         <button class="botao" type="submit">Buscar</button>
         <?php if ($busca != ""): ?>
             <a href="produto.php?fun=listar">Limpar</a>
@@ -32,7 +32,7 @@
                     <h3><?php echo texto($p->getNome()); ?></h3>
                     <p class="preco"><?php echo dinheiro($p->getPreco()); ?></p>
                     <?php if ($p->getEstoque() == 0): ?>
-                        <p class="semEstoque">Sem estoque - sob encomenda</p>
+                        <p><span class="status amarelo">Sob encomenda</span></p>
                     <?php endif; ?>
                     <a class="botao" href="produto.php?fun=exibir&id=<?php echo $p->getId(); ?>">Ver detalhes</a>
                 </div>
