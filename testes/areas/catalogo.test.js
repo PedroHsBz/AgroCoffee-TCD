@@ -17,7 +17,7 @@ describe("Catálogo", () => {
         }
     });
 
-    it("busca por marca mostra só os produtos daquela marca", async () => {
+    it("busca por marca mostra só os produtos   daquela marca", async () => {
         await ir(d, "produto.php?fun=listar");
         await preencher(d, { busca: "Case" });
         await clicar(d, By.css(".busca button"));
