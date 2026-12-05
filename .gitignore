@@ -4,9 +4,6 @@ assets/img/produtos/
 # Senha do Gmail usada para enviar e-mail: não versionar
 config.local.php
 
-# Biblioteca PHPMailer (baixada à parte)
-lib/
-
 # Configurações do editor (PhpStorm)
 .idea/
 
