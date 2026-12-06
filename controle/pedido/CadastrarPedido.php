@@ -7,9 +7,9 @@
  *  O valor é calculado aqui: preço do produto x quantidade.
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/pedido/PedidoDAO.php";
-require_once __DIR__ . "/../../modelo/produto/ProdutoDAO.php";
-require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
+require_once __DIR__ . "/../../modelo/vendas/PedidoDAO.php";
+require_once __DIR__ . "/../../modelo/estoque/ProdutoDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/ClienteDAO.php";
 
 class CadastrarPedido {
 

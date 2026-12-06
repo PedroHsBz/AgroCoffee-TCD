@@ -8,7 +8,7 @@
  *    usuario.php?fun=salvar&id=3   -> alterar o usuário 3
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/usuario/UsuarioDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/UsuarioDAO.php";
 
 class SalvarUsuario {
 

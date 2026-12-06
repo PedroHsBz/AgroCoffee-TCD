@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Testes unitários (CT-01 a CT-04). Rodar na pasta testes: npm run unit -->
+<phpunit colors="false" cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="unit">
+            <directory>unit</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

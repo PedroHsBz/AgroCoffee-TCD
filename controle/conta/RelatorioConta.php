@@ -10,7 +10,7 @@
  *  salvo em PDF pelo navegador.
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/conta/ContaDAO.php";
+require_once __DIR__ . "/../../modelo/financeiro/ContaDAO.php";
 
 class RelatorioConta {
 

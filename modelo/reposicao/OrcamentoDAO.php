@@ -13,7 +13,7 @@
 require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Orcamento.php";
-require_once __DIR__ . "/../produto/ProdutoDAO.php";
+require_once __DIR__ . "/../estoque/ProdutoDAO.php";
 
 class OrcamentoDAO extends DAO {
 

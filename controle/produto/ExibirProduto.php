@@ -7,7 +7,7 @@
  *  formulário de pedido (que envia para pedido.php?fun=cadastrar).
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/produto/ProdutoDAO.php";
+require_once __DIR__ . "/../../modelo/estoque/ProdutoDAO.php";
 
 class ExibirProduto {
 

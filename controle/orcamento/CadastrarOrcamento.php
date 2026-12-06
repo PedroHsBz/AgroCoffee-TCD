@@ -8,9 +8,9 @@
  *    orcamento.php?fun=cadastrar&produto=3  -> já vem com o produto escolhido
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/orcamento/OrcamentoDAO.php";
-require_once __DIR__ . "/../../modelo/produto/ProdutoDAO.php";
-require_once __DIR__ . "/../../modelo/fornecedor/FornecedorDAO.php";
+require_once __DIR__ . "/../../modelo/reposicao/OrcamentoDAO.php";
+require_once __DIR__ . "/../../modelo/estoque/ProdutoDAO.php";
+require_once __DIR__ . "/../../modelo/reposicao/FornecedorDAO.php";
 
 class CadastrarOrcamento {
 

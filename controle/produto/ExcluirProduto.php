@@ -8,7 +8,7 @@
  *    2. produto.php?fun=excluir&id=3  (POST, botão "confirmar") -> exclui e volta para a lista
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/produto/ProdutoDAO.php";
+require_once __DIR__ . "/../../modelo/estoque/ProdutoDAO.php";
 
 class ExcluirProduto {
 

@@ -5,12 +5,12 @@
  *
  *  O vendedor registra um pedido que chegou pelo WhatsApp ou no balcão.
  *  Ele escolhe um cliente da lista OU cadastra um cliente novo na hora
- *  (nome e telefone, CPF/CNPJ opcional), sem precisar criar login.
+ *  (nome, telefone e CPF/CNPJ, obrigatório pelo RF01), sem precisar criar login.
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/pedido/PedidoDAO.php";
-require_once __DIR__ . "/../../modelo/produto/ProdutoDAO.php";
-require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
+require_once __DIR__ . "/../../modelo/vendas/PedidoDAO.php";
+require_once __DIR__ . "/../../modelo/estoque/ProdutoDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/ClienteDAO.php";
 require_once __DIR__ . "/../Validacao.php";
 
 class NovoPedido {
@@ -45,6 +45,8 @@ class NovoPedido {
             $erro = "Escolha um cliente da lista ou cadastre um novo.";
         } elseif ($clienteId == "" && campo("novo_telefone") == "") {
             $erro = "Informe o telefone do cliente novo.";
+        } elseif ($clienteId == "" && $novoCpfCnpj == "") {
+            $erro = "Informe o CPF ou o CNPJ do cliente novo.";   // RF01
         } elseif ($clienteId == "" && !documentoValido($novoTipo, $novoCpfCnpj)) {
             $erro = erroDocumento($novoTipo);
         } elseif ($clienteId == "" && $clienteDAO->cpfCnpjEmUso($novoCpfCnpj)) {

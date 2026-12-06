@@ -8,13 +8,13 @@
  *    - Rejeitar: precisa informar o motivo
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/orcamento/OrcamentoDAO.php";
+require_once __DIR__ . "/../../modelo/reposicao/OrcamentoDAO.php";
 
 class ExibirOrcamento {
 
     public function __construct() {
 
-        if (!exigirAcesso(array("vendedor", "financeiro", "gerente"))) return;
+        if (!exigirAcesso(array("vendedor", "gerente"))) return;
 
         $dao       = new OrcamentoDAO();
         $id        = idDaUrl();

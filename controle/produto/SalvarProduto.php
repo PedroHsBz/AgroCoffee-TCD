@@ -9,7 +9,7 @@
  *  A foto é enviada por upload (igual ao cadastro de contato da agenda).
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/produto/ProdutoDAO.php";
+require_once __DIR__ . "/../../modelo/estoque/ProdutoDAO.php";
 
 class SalvarProduto {
 

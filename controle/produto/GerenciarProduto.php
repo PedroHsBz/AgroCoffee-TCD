@@ -7,7 +7,7 @@
  *  financeiro e gerente, com links para alterar e mexer no estoque.
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/produto/ProdutoDAO.php";
+require_once __DIR__ . "/../../modelo/estoque/ProdutoDAO.php";
 
 class GerenciarProduto {
 

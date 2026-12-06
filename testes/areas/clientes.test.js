@@ -6,6 +6,7 @@ const {
 } = require("../apoio");
 
 const NOME = "Cliente Selenium " + Date.now();
+const CPF = String(Date.now()).slice(-11);   // 11 números, diferente a cada execução
 
 describe("Clientes", () => {
     let d;
@@ -27,9 +28,17 @@ describe("Clientes", () => {
         assert.equal(await erro(d), "CPF inválido: pessoa física precisa de um CPF com 11 números.");
     });
 
+    it("não salva sem CPF ou CNPJ (RF01)", async () => {
+        await ir(d, "cliente.php?fun=salvar");
+        await semValidacaoDoNavegador(d);
+        await preencher(d, { nome: NOME, telefone: "(34) 99999-1111" });
+        await enviar(d);
+        assert.equal(await erro(d), "Informe o CPF ou o CNPJ.");
+    });
+
     it("cadastra um cliente", async () => {
         await ir(d, "cliente.php?fun=salvar");
-        await preencher(d, { nome: NOME, telefone: "(34) 99999-1111" });
+        await preencher(d, { nome: NOME, telefone: "(34) 99999-1111", cpf_cnpj: CPF });
         await enviar(d);
         assert.equal(await mensagem(d), "Cliente " + NOME + " cadastrado.");
     });

@@ -10,7 +10,7 @@
  *    cliente.php?fun=salvar&id=3   -> alterar o cliente 3
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/ClienteDAO.php";
 require_once __DIR__ . "/../Validacao.php";
 
 class SalvarCliente {
@@ -49,6 +49,8 @@ class SalvarCliente {
 
         if ($c->getNome() == "" || $c->getTelefone() == "") {
             $erro = "Informe o nome e o telefone.";
+        } elseif ($c->getCpfCnpj() == "") {
+            $erro = "Informe o CPF ou o CNPJ.";   // RF01: obrigatório também no balcão
         } elseif (!documentoValido($c->getTipo(), $c->getCpfCnpj())) {
             $erro = erroDocumento($c->getTipo());
         } elseif ($dao->cpfCnpjEmUso($c->getCpfCnpj(), (int) $c->getId())) {

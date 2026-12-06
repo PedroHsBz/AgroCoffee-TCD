@@ -10,6 +10,7 @@
 
 require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
+require_once __DIR__ . "/EstoqueMovimento.php";
 require_once __DIR__ . "/Produto.php";
 
 class ProdutoDAO extends DAO {
@@ -189,14 +190,14 @@ class ProdutoDAO extends DAO {
         return true;
     }
 
-    // Histórico de movimentações de um produto (array de arrays)
+    // Histórico de movimentações de um produto (array de EstoqueMovimento)
     public function listarMovimentos($produtoId) {
         $stmt = $this->con->prepare(
             "SELECT * FROM estoque_movimento WHERE produto_id = :id ORDER BY data DESC, id DESC"
         );
         $stmt->bindValue(":id", $produtoId);
         $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return array_map(array($this, "montarMovimento"), $stmt->fetchAll(PDO::FETCH_ASSOC));
     }
 
     // Histórico geral: movimentações de todos os produtos, já com o nome do produto
@@ -207,7 +208,22 @@ class ProdutoDAO extends DAO {
                JOIN produto p ON p.id = m.produto_id
               ORDER BY m.data DESC, m.id DESC"
         );
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return array_map(array($this, "montarMovimento"), $stmt->fetchAll(PDO::FETCH_ASSOC));
+    }
+
+    private function montarMovimento($linha) {
+        $m = new EstoqueMovimento();
+        $m->setId($linha["id"]);
+        $m->setProdutoId($linha["produto_id"]);
+        if (isset($linha["produto_nome"])) {
+            $m->setProdutoNome($linha["produto_nome"]);
+        }
+        $m->setTipo($linha["tipo"]);
+        $m->setQuantidade($linha["quantidade"]);
+        $m->setSaldo($linha["saldo"]);
+        $m->setMotivo($linha["motivo"]);
+        $m->setData($linha["data"]);
+        return $m;
     }
 
     private function bindDados($stmt, Produto $p) {

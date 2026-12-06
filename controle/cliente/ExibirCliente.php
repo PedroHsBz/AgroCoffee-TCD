@@ -6,8 +6,8 @@
  *  Ficha do cliente com o histórico de pedidos dele (site e balcão).
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
-require_once __DIR__ . "/../../modelo/pedido/PedidoDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/ClienteDAO.php";
+require_once __DIR__ . "/../../modelo/vendas/PedidoDAO.php";
 
 class ExibirCliente {
 

@@ -11,7 +11,7 @@
 -- =====================================================
 
 DROP DATABASE IF EXISTS agrocoffee;
-CREATE DATABASE agrocoffee CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE agrocoffee;
 USE agrocoffee;
 
 -- -----------------------------------------------------
@@ -176,7 +176,7 @@ INSERT INTO usuario (id, nome, email, senha, perfil) VALUES
 
 INSERT INTO cliente (nome, tipo, cpf_cnpj, telefone, email, usuario_id) VALUES
 ('Carlos Cliente',     'Física',   '529.982.247-25', '(34) 99999-0000', 'cliente@agrocoffee.test', 4),
-('José da Fazenda',    'Física',   NULL,             '(34) 98888-1111', NULL,                      NULL),
+('José da Fazenda',    'Física',   '111.444.777-35', '(34) 98888-1111', NULL,                      NULL),
 ('Fazenda Boa Vista Ltda', 'Jurídica', '45.997.418/0001-53', '(34) 3851-2200', 'compras@boavista.test', NULL);
 
 INSERT INTO fornecedor (nome, cnpj, telefone, email) VALUES

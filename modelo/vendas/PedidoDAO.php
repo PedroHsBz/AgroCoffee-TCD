@@ -12,7 +12,7 @@
 require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Pedido.php";
-require_once __DIR__ . "/../produto/ProdutoDAO.php";
+require_once __DIR__ . "/../estoque/ProdutoDAO.php";
 
 class PedidoDAO extends DAO {
 
@@ -163,10 +163,7 @@ class PedidoDAO extends DAO {
             $stmt->bindValue(":id", $p->getId());
             $stmt->execute();
 
-            // Valor de cada parcela (arredondado para baixo); a diferença dos
-            // centavos fica na última. Ex.: 100,00 em 3x = 33,33 + 33,33 + 33,34
-            // (o round() interno evita erro de casas decimais, como 28,999999 virar 28)
-            $valorParcela = floor(round($p->getValor() * 100 / $parcelas, 6)) / 100;
+            $valores = self::dividirParcelas($p->getValor(), $parcelas);
 
             $stmt = $this->con->prepare(
                 "INSERT INTO conta (tipo, descricao, valor, vencimento, pedido_id, numero_parcela, total_parcelas)
@@ -174,11 +171,7 @@ class PedidoDAO extends DAO {
             );
 
             for ($i = 1; $i <= $parcelas; $i++) {
-                if ($i == $parcelas) {
-                    $valor = round($p->getValor() - $valorParcela * ($parcelas - 1), 2);
-                } else {
-                    $valor = $valorParcela;
-                }
+                $valor = $valores[$i - 1];
 
                 // À vista: número e total ficam vazios (NULL)
                 $descricao = "Venda do pedido #" . $p->getId() . " - " . $p->getClienteNome();
@@ -192,7 +185,7 @@ class PedidoDAO extends DAO {
 
                 $stmt->bindValue(":descricao",  $descricao);
                 $stmt->bindValue(":valor",      $valor);
-                $stmt->bindValue(":vencimento", $this->somarMeses($vencimento, $i - 1));
+                $stmt->bindValue(":vencimento", self::somarMeses($vencimento, $i - 1));
                 $stmt->bindValue(":pedido",     $p->getId());
                 $stmt->bindValue(":numero",     $numero);
                 $stmt->bindValue(":total",      $total);
@@ -207,9 +200,24 @@ class PedidoDAO extends DAO {
         }
     }
 
+    // Valor de cada parcela (arredondado para baixo); a diferença dos
+    // centavos fica na última. Ex.: 100,00 em 3x = 33,33 + 33,33 + 33,34
+    // (o round() interno evita erro de casas decimais, como 28,999999 virar 28)
+    // Estática para o teste unitário (CT-02) rodar sem banco.
+    public static function dividirParcelas($valor, $parcelas) {
+        $valorParcela = floor(round($valor * 100 / $parcelas, 6)) / 100;
+        $valores = array();
+        for ($i = 1; $i < $parcelas; $i++) {
+            $valores[] = $valorParcela;
+        }
+        $valores[] = round($valor - $valorParcela * ($parcelas - 1), 2);
+        return $valores;
+    }
+
     // Soma meses a uma data mantendo o dia. Se o mês não tiver esse dia
     // (ex.: 31 em fevereiro), usa o último dia do mês.
-    private function somarMeses($data, $meses) {
+    // Estática para o teste unitário (CT-03) rodar sem banco.
+    public static function somarMeses($data, $meses) {
         $dia = (int) date("d", strtotime($data));
         $mes = (int) date("m", strtotime($data)) + $meses;
         $ano = (int) date("Y", strtotime($data));

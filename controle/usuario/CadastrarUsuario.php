@@ -10,8 +10,8 @@
  *  ligada ao cliente que já existe (e ele passa a ver os pedidos do balcão).
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/usuario/UsuarioDAO.php";
-require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/UsuarioDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/ClienteDAO.php";
 require_once __DIR__ . "/../Validacao.php";
 
 class CadastrarUsuario {

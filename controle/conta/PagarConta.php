@@ -7,7 +7,7 @@
  *  Se a conta for de um orçamento, o estoque recebe os produtos.
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/conta/ContaDAO.php";
+require_once __DIR__ . "/../../modelo/financeiro/ContaDAO.php";
 
 class PagarConta {
 

@@ -1,11 +1,13 @@
 {
   "name": "agrocoffee-testes",
   "private": true,
-  "description": "Testes automatizados (Selenium WebDriver) do AgroCoffee",
+  "description": "Testes automatizados do AgroCoffee: unitários (PHPUnit) e de interface (Selenium WebDriver)",
   "scripts": {
     "test": "node --test --test-concurrency=1 \"**/*.test.js\"",
     "fluxo": "node --test fluxo-completo.test.js",
-    "areas": "node --test --test-concurrency=1 \"areas/*.test.js\""
+    "areas": "node --test --test-concurrency=1 \"areas/*.test.js\"",
+    "unit": "C:\\xampp\\php\\php.exe phpunit.phar --testdox",
+    "unit:instalar": "curl -sSfL -o phpunit.phar https://phar.phpunit.de/phpunit-12.phar"
   },
   "dependencies": {
     "selenium-webdriver": "^4.27.0"

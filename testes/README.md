@@ -1,45 +1,55 @@
-# Testes automatizados do AgroCoffee (Selenium WebDriver)
+# Testes do AgroCoffee
 
-Os testes abrem o Google Chrome e usam o sistema como uma pessoa:
-clicam, preenchem formulários e conferem as mensagens na tela.
+Os testes seguem o plano do TCD (casos CT-01 a CT-20) e ficam todos nesta pasta.
 
-## Como rodar
+| Pasta ou arquivo | Ferramenta | Casos | Como roda |
+|---|---|---|---|
+| `unit/` | PHPUnit | CT-01 a CT-04 (juros, parcelas, vencimentos, CPF e CNPJ) | `npm run unit` |
+| `roteiros/` | Roteiros manuais em Markdown | CT-05 a CT-20 | à mão, preenchendo o resultado obtido |
+| `selenium-ide/AgroCoffee.side` | Selenium IDE (extensão do navegador) | login, pedido, conclusão (CT-07) e encomenda (CT-12) | abrir o arquivo no Selenium IDE e clicar em Run all |
+| `jmeter/ct18_catalogo.jmx` | Apache JMeter | CT-18, tempo do catálogo | abrir no JMeter e executar |
+| `fluxo-completo.test.js` e `areas/` | Selenium WebDriver (Node.js) | fluxos de cada perfil | `npm test`, `npm run fluxo`, `npm run areas` |
 
-Pré-requisitos: XAMPP com **Apache e MySQL ligados**, Google Chrome e Node.js 20+.
+A gestão dos casos (um card por caso, com tipo e prioridade, e uma issue para cada falha) fica no GitHub Issues e no GitHub Projects do repositório.
+
+## Endereço do sistema
+
+Os testes usam o endereço do manual de instalação: **http://localhost/AgroCoffee/**
+(pasta C:\xampp\htdocs\AgroCoffee). Se o sistema estiver em outra pasta, troque o endereço:
+
+1. Selenium WebDriver: antes de rodar, no PowerShell, `$env:BASE_URL="http://localhost/SiteEmHtmlOrCss/AgroCoffee-TCD/"` (com a barra no fim).
+2. Selenium IDE: no campo de URL do projeto, no topo da janela.
+3. JMeter: na variável BASE do plano de teste (por exemplo `/SiteEmHtmlOrCss/AgroCoffee-TCD`).
+
+## Antes de rodar
+
+1. XAMPP com **Apache e MySQL ligados**.
+2. Banco importado de novo a partir do `banco/agrocoffee.sql` quando o roteiro pedir.
+3. Na primeira vez, dentro desta pasta:
 
 ```powershell
 cd C:\xampp\htdocs\SiteEmHtmlOrCss\AgroCoffee-TCD\testes
-npm install          # só na primeira vez
-npm test             # roda tudo
-npm run fluxo        # só o fluxo completo (para o seminário)
-npm run areas        # só os testes isolados de cada área
+npm install
+npm run unit:instalar
 ```
 
-Opções (variáveis de ambiente, no PowerShell):
+O `npm install` baixa o Selenium WebDriver, e o `npm run unit:instalar` baixa o `phpunit.phar` (PHPUnit 12). Os dois ficam fora do git.
+
+## Comandos
 
 ```powershell
-$env:DEVAGAR=800; npm run fluxo     # pausa de 0,8 s entre os passos (para apresentar)
-$env:HEADLESS=1; npm test           # roda sem abrir a janela do Chrome
+npm run unit       # testes unitários (PHPUnit), não precisam do banco
+npm run areas      # testes de interface por área
+npm run fluxo      # fluxo completo: cliente, vendedor e financeiro
+npm test           # todos os testes de interface
 ```
 
-## O que cada teste cobre
+Opções dos testes de interface: `$env:HEADLESS=1` roda sem abrir o Chrome e `$env:DEVAGAR=800` faz uma pausa entre os passos, para apresentar.
 
-| Arquivo | Perfil | O que testa | Grava no banco? |
-|---|---|---|---|
-| `fluxo-completo.test.js` | cliente → vendedor → financeiro | Cliente faz pedido, vendedor conclui em 2 parcelas, financeiro vê as 2 contas a receber | **Sim** (1 pedido e 2 contas) |
-| `areas/acesso.test.js` | todos | Senha errada, menu de cada perfil, acesso negado | Não |
-| `areas/catalogo.test.js` | visitante | Lista, busca, busca vazia, ficha do produto, produto inexistente | Não |
-| `areas/produtos.test.js` | vendedor | Validações, cadastrar com foto, alterar, excluir | Não (cria e exclui) |
-| `areas/clientes.test.js` | vendedor | Validações, CPF inválido, cadastrar, buscar, alterar, excluir | Não (cria e exclui) |
-| `areas/fornecedores.test.js` | vendedor | Lista, validação, fornecedor inexistente | Não |
-| `areas/pedidos.test.js` | vendedor | Filtro por status, detalhe, validação do pedido de balcão | Não |
-| `areas/orcamentos.test.js` | vendedor | Lista e detalhe, validação, vendedor não aprova | Não |
-| `areas/contas.test.js` | financeiro | Totais, filtro "A pagar", validação, relatório com datas inválidas | Não |
-| `areas/usuarios.test.js` | gerente | Senha curta, gerente não desativa a si mesmo, "ativar" por link não muda nada | Não |
+## O que grava no banco
 
-Toda página aberta também é conferida contra erro do PHP (Fatal, Warning, Notice).
+1. Testes unitários: nada.
+2. `areas/`: produtos e clientes criam um registro de teste e o excluem no fim; as outras áreas só leem e validam.
+3. `fluxo-completo.test.js` e o Selenium IDE: gravam pedidos, a conclusão e as contas a receber. Para voltar aos dados de exemplo, importe de novo o `banco/agrocoffee.sql`.
 
-Para voltar o banco aos dados de exemplo depois do fluxo completo,
-importe de novo o `banco/agrocoffee.sql` no phpMyAdmin.
-
-O fluxo completo salva prints de cada passo em `testes/prints/` (bom para os slides).
+O fluxo completo salva prints de cada passo em `testes/prints/`.

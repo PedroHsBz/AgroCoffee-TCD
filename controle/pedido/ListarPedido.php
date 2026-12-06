@@ -7,7 +7,7 @@
  *    pedido.php?fun=listar&status=Pendente  -> filtra pelo status
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/pedido/PedidoDAO.php";
+require_once __DIR__ . "/../../modelo/vendas/PedidoDAO.php";
 
 class ListarPedido {
 

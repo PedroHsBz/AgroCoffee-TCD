@@ -26,8 +26,8 @@ $novo = $c->getId() == "";
         <label>Telefone</label>
         <input type="text" name="telefone" value="<?php echo texto($c->getTelefone()); ?>" placeholder="(34) 99999-0000" required>
 
-        <label>CPF ou CNPJ (opcional)</label>
-        <input type="text" name="cpf_cnpj" value="<?php echo texto($c->getCpfCnpj()); ?>" placeholder="CPF ou CNPJ">
+        <label>CPF ou CNPJ</label>
+        <input type="text" name="cpf_cnpj" value="<?php echo texto($c->getCpfCnpj()); ?>" placeholder="CPF ou CNPJ" required>
 
         <label>E-mail (opcional)</label>
         <input type="email" name="email" value="<?php echo texto($c->getEmail()); ?>">

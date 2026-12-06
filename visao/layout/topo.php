@@ -141,7 +141,9 @@ $logado = usuarioLogado();
             if (temAcesso(array("vendedor", "financeiro", "gerente"))) {
                 $linksMenu[] = array("produto.php?fun=gerenciar", "Produtos");
                 $linksMenu[] = array("produto.php?fun=historico", "Histórico de estoque");
-                $linksMenu[] = array("orcamento.php?fun=listar", "Orçamentos");
+                if (temAcesso(array("vendedor", "gerente"))) {
+                    $linksMenu[] = array("orcamento.php?fun=listar", "Orçamentos");
+                }
                 $linksMenu[] = array("fornecedor.php?fun=listar", "Fornecedores");
             }
             if (temAcesso(array("financeiro", "gerente"))) {

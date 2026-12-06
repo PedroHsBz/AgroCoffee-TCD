@@ -7,7 +7,7 @@
  *    cliente.php?fun=listar&busca=jose
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/ClienteDAO.php";
 
 class ListarCliente {
 

@@ -9,7 +9,7 @@
  *    - Senão, depois do topo, mostrar() exibe o form (com o erro, se houver).
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/usuario/UsuarioDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/UsuarioDAO.php";
 
 class LoginUsuario {
 

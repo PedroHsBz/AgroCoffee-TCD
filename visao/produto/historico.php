@@ -3,7 +3,7 @@
     historico.php
     Camada: VISÃO -> Produto
     Histórico de movimentações de estoque de todos os produtos.
-    Espera do CONTROLE: $movimentos (array)
+    Espera do CONTROLE: $movimentos (array de EstoqueMovimento)
    ============================================================ */
 ?>
 <main class="conteudo">
@@ -25,19 +25,19 @@
             </tr>
             <?php foreach ($movimentos as $m): ?>
                 <tr>
-                    <td><?php echo date("d/m/Y H:i", strtotime($m["data"])); ?></td>
-                    <td><?php echo texto($m["produto_nome"]); ?></td>
+                    <td><?php echo date("d/m/Y H:i", strtotime($m->getData())); ?></td>
+                    <td><?php echo texto($m->getProdutoNome()); ?></td>
                     <td>
-                        <?php if ($m["tipo"] == "Entrada"): ?>
+                        <?php if ($m->getTipo() == "Entrada"): ?>
                             <span class="status verde">Entrada</span>
                         <?php else: ?>
                             <span class="status vermelho">Saída</span>
                         <?php endif; ?>
                     </td>
-                    <td><?php echo $m["quantidade"]; ?></td>
-                    <td><?php echo $m["saldo"]; ?></td>
-                    <td><?php echo texto($m["motivo"]); ?></td>
-                    <td><a href="produto.php?fun=estoque&id=<?php echo $m["produto_id"]; ?>">Ver estoque</a></td>
+                    <td><?php echo $m->getQuantidade(); ?></td>
+                    <td><?php echo $m->getSaldo(); ?></td>
+                    <td><?php echo texto($m->getMotivo()); ?></td>
+                    <td><a href="produto.php?fun=estoque&id=<?php echo $m->getProdutoId(); ?>">Ver estoque</a></td>
                 </tr>
             <?php endforeach; ?>
         </table>

@@ -7,7 +7,7 @@
  *  O usuário fica guardado na sessão com serialize() (igual à agenda).
  * ========================================================================== */
 
-require_once __DIR__ . "/../modelo/usuario/Usuario.php";
+require_once __DIR__ . "/../modelo/usuarios/Usuario.php";
 require_once __DIR__ . "/Requisicao.php";
 
 // Devolve o Usuario logado, ou null se ninguém entrou.

@@ -9,8 +9,8 @@
 // Confere se o documento combina com o tipo de pessoa:
 //   Física   -> CPF com 11 números
 //   Jurídica -> CNPJ com 14 números
-// Pontos, traços e barras são ignorados. Documento vazio é aceito
-// (no balcão ele é opcional); quem exige preenchimento confere antes.
+// Pontos, traços e barras são ignorados. O documento é obrigatório (RF01):
+// quem chama confere antes se ele veio vazio.
 function documentoValido($tipo, $documento) {
     if ($documento == "") {
         return true;

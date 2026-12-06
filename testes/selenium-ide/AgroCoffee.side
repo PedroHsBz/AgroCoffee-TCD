@@ -1,0 +1,499 @@
+{
+  "id": "agrocoffee-tcd",
+  "version": "2.0",
+  "name": "AgroCoffee",
+  "url": "http://localhost/AgroCoffee",
+  "tests": [
+    {
+      "id": "agro0001",
+      "name": "CT-05 Login por perfil",
+      "commands": [
+        {
+          "id": "agro0002",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=sair",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0003",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=logar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0004",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"email\"]",
+          "targets": [],
+          "value": "vendedor@agrocoffee.test"
+        },
+        {
+          "id": "agro0005",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"senha\"]",
+          "targets": [],
+          "value": "agro123"
+        },
+        {
+          "id": "agro0006",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[name=\"enviar\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0007",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a[href=\"usuario.php?fun=sair\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0008",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.barraUsuario a[href=\"pedido.php?fun=listar\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0009",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "css=.barraUsuario a[href=\"conta.php?fun=listar\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0010",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=sair",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0011",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=logar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0012",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"email\"]",
+          "targets": [],
+          "value": "financeiro@agrocoffee.test"
+        },
+        {
+          "id": "agro0013",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"senha\"]",
+          "targets": [],
+          "value": "agro123"
+        },
+        {
+          "id": "agro0014",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[name=\"enviar\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0015",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a[href=\"usuario.php?fun=sair\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0016",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.barraUsuario a[href=\"conta.php?fun=listar\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0017",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "css=.barraUsuario a[href=\"orcamento.php?fun=listar\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "agro0018",
+      "name": "Pedido com estoque (cliente)",
+      "commands": [
+        {
+          "id": "agro0019",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=sair",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0020",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=logar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0021",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"email\"]",
+          "targets": [],
+          "value": "cliente@agrocoffee.test"
+        },
+        {
+          "id": "agro0022",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"senha\"]",
+          "targets": [],
+          "value": "agro123"
+        },
+        {
+          "id": "agro0023",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[name=\"enviar\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0024",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a[href=\"usuario.php?fun=sair\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0025",
+          "comment": "",
+          "command": "open",
+          "target": "/produto.php?fun=exibir&id=1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0026",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=form.formPedido button[type=\"submit\"]",
+          "targets": [],
+          "value": "Fazer pedido"
+        },
+        {
+          "id": "agro0027",
+          "comment": "",
+          "command": "type",
+          "target": "css=form.formPedido input[name=\"quantidade\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "agro0028",
+          "comment": "",
+          "command": "click",
+          "target": "css=form.formPedido button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0029",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=p.mensagem",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0030",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//p[@class='mensagem' and contains(., 'Pedido enviado!')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0031",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//table[contains(@class,'tabela')]//tr[2]/td[6]",
+          "targets": [],
+          "value": "Pendente"
+        },
+        {
+          "id": "agro0032",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//table[contains(@class,'tabela')]//tr[2]/td[3]//span[contains(., 'Encomenda')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "agro0033",
+      "name": "CT-07 Concluir pedido com estoque (vendedor)",
+      "commands": [
+        {
+          "id": "agro0034",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=sair",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0035",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=logar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0036",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"email\"]",
+          "targets": [],
+          "value": "vendedor@agrocoffee.test"
+        },
+        {
+          "id": "agro0037",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"senha\"]",
+          "targets": [],
+          "value": "agro123"
+        },
+        {
+          "id": "agro0038",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[name=\"enviar\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0039",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a[href=\"usuario.php?fun=sair\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0040",
+          "comment": "",
+          "command": "open",
+          "target": "/pedido.php?fun=listar&status=Pendente",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0041",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'tabela')]//a[normalize-space()='Detalhes'])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0042",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[name=\"parcelas\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0043",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"parcelas\"]",
+          "targets": [],
+          "value": "2"
+        },
+        {
+          "id": "agro0044",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[name=\"concluir\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0045",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=p.mensagem",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0046",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//p[@class='mensagem' and contains(., '2 contas a receber geradas')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "agro0047",
+      "name": "CT-12 Encomenda sem estoque (cliente)",
+      "commands": [
+        {
+          "id": "agro0048",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=sair",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0049",
+          "comment": "",
+          "command": "open",
+          "target": "/usuario.php?fun=logar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0050",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"email\"]",
+          "targets": [],
+          "value": "cliente@agrocoffee.test"
+        },
+        {
+          "id": "agro0051",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[name=\"senha\"]",
+          "targets": [],
+          "value": "agro123"
+        },
+        {
+          "id": "agro0052",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[name=\"enviar\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0053",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a[href=\"usuario.php?fun=sair\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0054",
+          "comment": "",
+          "command": "open",
+          "target": "/produto.php?fun=exibir&id=5",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0055",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=form.formPedido button[type=\"submit\"]",
+          "targets": [],
+          "value": "Encomendar"
+        },
+        {
+          "id": "agro0056",
+          "comment": "",
+          "command": "click",
+          "target": "css=form.formPedido button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0057",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=p.mensagem",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "agro0058",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//p[@class='mensagem' and contains(., 'Encomenda registrada!')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "agro0059",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//table[contains(@class,'tabela')]//tr[2]/td[6]",
+          "targets": [],
+          "value": "Pendente"
+        },
+        {
+          "id": "agro0060",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//table[contains(@class,'tabela')]//tr[2]/td[3]//span[contains(., 'Encomenda')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "agro0061",
+      "name": "Login, pedido e conclusão",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "agro0001",
+        "agro0018",
+        "agro0033",
+        "agro0047"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost/AgroCoffee/"
+  ],
+  "plugins": []
+}

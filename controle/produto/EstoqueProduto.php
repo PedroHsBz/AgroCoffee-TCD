@@ -8,7 +8,7 @@
  *    produto.php?fun=estoque&id=3
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/produto/ProdutoDAO.php";
+require_once __DIR__ . "/../../modelo/estoque/ProdutoDAO.php";
 
 class EstoqueProduto {
 

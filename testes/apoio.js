@@ -5,7 +5,7 @@
  *  não mostrou erro do PHP.
  *
  *  Variáveis de ambiente (opcionais):
- *    BASE_URL  endereço do sistema (padrão: localhost/SiteEmHtmlOrCss/AgroCoffee-TCD/)
+ *    BASE_URL  endereço do sistema (padrão: http://localhost/AgroCoffee/, como no manual)
  *    HEADLESS  1 = roda sem abrir a janela do Chrome
  *    DEVAGAR   milissegundos de pausa entre os passos (para apresentar)
  * ========================================================================== */
@@ -16,7 +16,7 @@ const assert = require("node:assert/strict");
 const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 
-const BASE = process.env.BASE_URL || "http://localhost/SiteEmHtmlOrCss/AgroCoffee-TCD/";
+const BASE = process.env.BASE_URL || "http://localhost/AgroCoffee/";   // endereço do manual de instalação
 const SENHA = "agro123";
 const USUARIOS = {
     cliente: "cliente@agrocoffee.test",

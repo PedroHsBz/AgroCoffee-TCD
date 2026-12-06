@@ -6,7 +6,7 @@
  *  Lista de usuários (somente gerente).
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/usuario/UsuarioDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/UsuarioDAO.php";
 
 class ListarUsuario {
 

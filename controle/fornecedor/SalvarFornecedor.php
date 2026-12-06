@@ -9,7 +9,7 @@
  *  Fornecedor inativo não aparece na hora de registrar orçamento.
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/fornecedor/FornecedorDAO.php";
+require_once __DIR__ . "/../../modelo/reposicao/FornecedorDAO.php";
 
 class SalvarFornecedor {
 

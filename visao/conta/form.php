@@ -8,7 +8,7 @@
 ?>
 <main class="conteudo container">
     <form class="formulario" method="post" action="conta.php?fun=cadastrar">
-        <h2>Cadastrar conta</h2>
+        <h2>Nova conta</h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
         <label>Tipo</label>

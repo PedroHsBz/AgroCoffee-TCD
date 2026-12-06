@@ -6,7 +6,7 @@
  *  O financeiro cadastra uma conta avulsa (aluguel, energia, serviço...).
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/conta/ContaDAO.php";
+require_once __DIR__ . "/../../modelo/financeiro/ContaDAO.php";
 
 class CadastrarConta {
 

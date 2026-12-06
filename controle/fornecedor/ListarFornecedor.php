@@ -6,7 +6,7 @@
  *  Lista de fornecedores (vendedor, financeiro e gerente), com busca.
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/fornecedor/FornecedorDAO.php";
+require_once __DIR__ . "/../../modelo/reposicao/FornecedorDAO.php";
 
 class ListarFornecedor {
 

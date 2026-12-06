@@ -7,7 +7,7 @@
  *    conta.php?fun=listar&tipo=Pagar&status=Aberta
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/conta/ContaDAO.php";
+require_once __DIR__ . "/../../modelo/financeiro/ContaDAO.php";
 
 class ListarConta {
 

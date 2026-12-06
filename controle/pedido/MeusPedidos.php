@@ -7,8 +7,8 @@
  *  se o cadastro dele foi ligado à conta do site).
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/pedido/PedidoDAO.php";
-require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
+require_once __DIR__ . "/../../modelo/vendas/PedidoDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/ClienteDAO.php";
 
 class MeusPedidos {
 

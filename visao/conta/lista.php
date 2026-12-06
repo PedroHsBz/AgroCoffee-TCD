@@ -29,7 +29,7 @@ $hoje = date("Y-m-d");
             </p>
         </div>
         <div class="acoesRelatorio">
-            <a class="botao" href="conta.php?fun=cadastrar">+ Cadastrar conta</a>
+            <a class="botao" href="conta.php?fun=cadastrar">+ Nova conta</a>
             <a class="botaoContorno" href="conta.php?fun=relatorio">Relatório</a>
         </div>
     </div>
@@ -132,7 +132,7 @@ $hoje = date("Y-m-d");
                             <input type="hidden" name="id" value="<?php echo $c->getId(); ?>">
                             <input type="date" name="pago_em" value="<?php echo $hoje; ?>" max="<?php echo $hoje; ?>" required
                                    aria-label="Data do <?php if ($c->getTipo() == "Pagar") { echo "pagamento"; } else { echo "recebimento"; } ?>">
-                            <button class="botao" type="submit"><?php if ($c->getTipo() == "Pagar") { echo "Pagar"; } else { echo "Receber"; } ?></button>
+                            <button class="botao" type="submit"><?php if ($c->getTipo() == "Pagar") { echo "Registrar pagamento"; } else { echo "Registrar recebimento"; } ?></button>
                         </form>
                     <?php else: ?>
                         <span class="detalheConta">Concluída</span>

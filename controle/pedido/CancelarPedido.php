@@ -9,8 +9,8 @@
  *    2. pedido.php?fun=cancelar&id=5  (POST, botão "confirmar") -> cancela
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/pedido/PedidoDAO.php";
-require_once __DIR__ . "/../../modelo/cliente/ClienteDAO.php";
+require_once __DIR__ . "/../../modelo/vendas/PedidoDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/ClienteDAO.php";
 
 class CancelarPedido {
 

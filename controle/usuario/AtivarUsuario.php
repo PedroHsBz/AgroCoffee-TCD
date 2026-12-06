@@ -9,7 +9,7 @@
  *  Só muda com o formulário enviado (botão "confirmar"); por link não faz nada.
  * ========================================================================== */
 
-require_once __DIR__ . "/../../modelo/usuario/UsuarioDAO.php";
+require_once __DIR__ . "/../../modelo/usuarios/UsuarioDAO.php";
 
 class AtivarUsuario {
 

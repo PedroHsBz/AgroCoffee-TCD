@@ -1,2 +1,4 @@
 node_modules/
 prints/
+phpunit.phar
+.phpunit.cache/

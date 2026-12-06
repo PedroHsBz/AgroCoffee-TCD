@@ -3,7 +3,7 @@
     estoque.php
     Camada: VISÃO -> Produto
     Estoque de um produto: formulário de entrada/saída e histórico.
-    Espera do CONTROLE: $produto (Produto) e $movimentos (array)
+    Espera do CONTROLE: $produto (Produto) e $movimentos (array de EstoqueMovimento)
    ============================================================ */
 ?>
 <main class="conteudo">
@@ -45,11 +45,11 @@
         </tr>
         <?php foreach ($movimentos as $m): ?>
             <tr>
-                <td><?php echo date("d/m/Y H:i", strtotime($m["data"])); ?></td>
-                <td><?php echo $m["tipo"]; ?></td>
-                <td><?php echo $m["quantidade"]; ?></td>
-                <td><?php echo $m["saldo"]; ?></td>
-                <td><?php echo texto($m["motivo"]); ?></td>
+                <td><?php echo date("d/m/Y H:i", strtotime($m->getData())); ?></td>
+                <td><?php echo $m->getTipo(); ?></td>
+                <td><?php echo $m->getQuantidade(); ?></td>
+                <td><?php echo $m->getSaldo(); ?></td>
+                <td><?php echo texto($m->getMotivo()); ?></td>
             </tr>
         <?php endforeach; ?>
     </table>

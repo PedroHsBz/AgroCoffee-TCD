@@ -45,18 +45,19 @@ if (temAcesso(array("vendedor", "financeiro", "gerente"))) {
     $estoque = array(
         array("produto.php?fun=gerenciar", "Produtos e estoque", "Cadastro, entradas e saídas", "produtos"),
         array("produto.php?fun=historico", "Histórico de estoque", "Todas as movimentações", "historico"),
-        array("orcamento.php?fun=listar", "Orçamentos", "Reposição com os fornecedores", "orcamento"),
         array("fornecedor.php?fun=listar", "Fornecedores", "Quem fornece os produtos", "fornecedores"),
     );
+    // Orçamentos: só vendedor e gerente (o financeiro paga pela tela de Contas)
     if (temAcesso(array("vendedor", "gerente"))) {
         array_unshift($estoque, array("orcamento.php?fun=cadastrar", "Registrar orçamento", "Pedir reposição de um produto", "novo"));
+        $estoque[] = array("orcamento.php?fun=listar", "Orçamentos", "Reposição com os fornecedores", "orcamento");
     }
     $grupos["Estoque e reposição"] = $estoque;
 }
 if (temAcesso(array("financeiro", "gerente"))) {
     $grupos["Financeiro"] = array(
         array("conta.php?fun=listar&status=Aberta", "Contas em aberto", "A pagar e a receber, com juros", "contas"),
-        array("conta.php?fun=cadastrar", "Cadastrar conta", "Despesas avulsas", "cadastrarConta"),
+        array("conta.php?fun=cadastrar", "Nova conta", "Despesas avulsas", "cadastrarConta"),
         array("conta.php?fun=relatorio", "Relatório financeiro", "Resumo do período, para imprimir", "relatorio"),
     );
 }

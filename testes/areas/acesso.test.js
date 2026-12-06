@@ -38,6 +38,15 @@ describe("Acesso", () => {
         });
     }
 
+    it("financeiro não vê nem abre os orçamentos (só vendedor e gerente)", async () => {
+        await entrar(d, "financeiro");
+        const links = (await linksDoMenu(d)).join(" ");
+        assert.ok(!links.includes("orcamento.php"), "financeiro não deveria ver Orçamentos");
+        await ir(d, "orcamento.php?fun=listar");
+        assert.match(await textoDaPagina(d), /Acesso negado/);
+        await sair(d);
+    });
+
     it("cliente não vê nem abre telas de funcionário", async () => {
         await entrar(d, "cliente");
         const links = (await linksDoMenu(d)).join(" ");

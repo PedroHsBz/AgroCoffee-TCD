@@ -34,7 +34,7 @@ if (isset($titulos[$fun])) {
     $tituloPagina = $titulos[$fun];
 }
 if ($fun == "exibir") {
-    require_once __DIR__ . "/modelo/produto/ProdutoDAO.php";
+    require_once __DIR__ . "/modelo/estoque/ProdutoDAO.php";
     $produtoTitulo = (new ProdutoDAO())->exibir(idDaUrl());
     $tituloPagina = "Produto";
     if ($produtoTitulo !== null) {

@@ -43,7 +43,7 @@
             <label>Telefone</label>
             <input type="text" name="novo_telefone" value="<?php echo valorCampo("novo_telefone"); ?>" placeholder="(34) 99999-0000">
 
-            <label>CPF ou CNPJ (opcional)</label>
+            <label>CPF ou CNPJ</label>
             <input type="text" name="novo_cpf_cnpj" value="<?php echo valorCampo("novo_cpf_cnpj"); ?>" placeholder="CPF ou CNPJ">
         </div>
 
