@@ -27,8 +27,16 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Apache JMeter 5.6.3, com 10 usuários simultâneos e 50 repetições cada, num total de 1000 requisições e 0% de erro.
+
+| Página | Requisições | Média | Mínimo | Máximo | Erros |
+|---|---|---|---|---|---|
+| Catálogo | 500 | 13 ms | 4 ms | 123 ms | 0 |
+| Detalhe do produto | 500 | 12 ms | 4 ms | 32 ms | 0 |
+| Total | 1000 | 12 ms | 4 ms | 123 ms | 0 |
+
+O tempo médio ficou muito abaixo do limite de 2 s do RNF02, e nenhuma resposta passou de 2 s nem mostrou erro do PHP. O teste rodou no computador de desenvolvimento, com o servidor e o JMeter na mesma máquina, então os tempos não incluem a rede.
 
 **Também automatizado em:** testes/jmeter/ct18_catalogo.jmx  

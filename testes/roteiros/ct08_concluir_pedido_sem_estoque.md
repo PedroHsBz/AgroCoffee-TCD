@@ -30,6 +30,10 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Mensagem "Estoque insuficiente para concluir o pedido." O pedido de 3 unidades continuou Pendente, o estoque continuou 2 e não surgiram movimentos de estoque nem contas novas (7 movimentos e 5 contas antes e depois).
+
+Diferença em relação às precondições: o estoque caiu de 3 para 2 pela conclusão do pedido do CT-07, e não por um pedido de balcão do José da Fazenda. O efeito sobre o estoque é o mesmo.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.

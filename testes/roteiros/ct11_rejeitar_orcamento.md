@@ -29,6 +29,8 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Com o motivo em branco o navegador não enviou o formulário (campo obrigatório). Com "Preço acima do mercado": mensagem "Orçamento rejeitado.", status Rejeitado com o motivo gravado e nenhuma conta a pagar gerada para o orçamento.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.

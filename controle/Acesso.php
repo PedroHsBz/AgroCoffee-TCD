@@ -10,6 +10,9 @@
 require_once __DIR__ . "/../modelo/usuarios/Usuario.php";
 require_once __DIR__ . "/Requisicao.php";
 
+// Horário de Brasília: o PHP do XAMPP vem com Europe/Berlin, e o "hoje" do sistema virava o dia seguinte depois das 20h
+date_default_timezone_set("America/Sao_Paulo");
+
 // Devolve o Usuario logado, ou null se ninguém entrou.
 function usuarioLogado() {
     if (isset($_SESSION["usuario"])) {

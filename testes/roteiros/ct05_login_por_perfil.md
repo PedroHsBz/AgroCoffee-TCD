@@ -31,8 +31,10 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Cliente viu Início e Meus pedidos. Vendedor viu Início, Pedidos, Clientes, Produtos, Histórico de estoque, Orçamentos e Fornecedores. Financeiro viu Início, Produtos, Histórico de estoque, Fornecedores, Contas e Relatório, sem Orçamentos. Gerente viu todos esses e mais Usuários. Com a senha errada apareceu "E-mail ou senha incorretos." e o usuário continuou fora do sistema.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.
 
 **Também automatizado em:** testes/areas/acesso.test.js  

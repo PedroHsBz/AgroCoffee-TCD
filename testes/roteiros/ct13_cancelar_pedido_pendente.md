@@ -28,6 +28,8 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Passo 1: "Pedido #3 cancelado." com o motivo "Cancelado pelo cliente". Passo 2: "Pedido cancelado." com o motivo "Cliente desistiu" no pedido #2. Passo 3: "Este pedido não pode ser cancelado." e o pedido #1 continuou Concluído.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.

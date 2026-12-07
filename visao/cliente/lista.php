@@ -9,7 +9,7 @@
     <h2>Clientes</h2>
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
-    <a class="botao" href="cliente.php?fun=salvar">+ Novo cliente</a>
+    <a class="botao" href="cliente.php?fun=salvar">Novo cliente</a>
 
     <form class="busca" method="get" action="cliente.php">
         <input type="hidden" name="fun" value="listar">

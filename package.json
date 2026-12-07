@@ -1,0 +1,11 @@
+{
+  "name": "agrocoffee",
+  "private": true,
+  "description": "Atalhos: os testes ficam na pasta testes; estes comandos só repassam para lá.",
+  "scripts": {
+    "test": "npm --prefix testes test",
+    "areas": "npm --prefix testes run areas",
+    "fluxo": "npm --prefix testes run fluxo",
+    "unit": "npm --prefix testes run unit"
+  }
+}

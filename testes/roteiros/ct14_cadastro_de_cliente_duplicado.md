@@ -28,8 +28,10 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Passo 1: "Já existe um cliente com este CPF/CNPJ." Passo 2: "Este e-mail já está cadastrado." Passo 3: "Informe o CPF ou o CNPJ." O número de clientes continuou 3.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.
 
 **Também automatizado em:** testes/areas/clientes.test.js (passo 3)  

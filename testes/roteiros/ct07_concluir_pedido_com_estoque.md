@@ -33,8 +33,12 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Mensagem "Pedido concluído. Estoque baixado e 2 contas a receber geradas, uma por parcela." Estoque do John Deere 5075E foi de 3 para 2, com um movimento de Saída de 1 unidade e saldo 2 ("Venda do pedido #1"). Pedido 1 Concluído. Duas contas a receber de R$ 144.950,00, parcela 1/2 vencendo em 06/12/2026 e parcela 2/2 em 06/01/2027. A gravação em conjunto (transação) também foi confirmada pelo CT-08, em que a falha não gravou nada.
+
+Na primeira execução, às 20h37, as datas saíram como 07/12/2026 por causa do fuso horário do PHP (issue #21). Depois da correção, o reteste passou.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.
 
 **Também automatizado em:** testes/fluxo-completo.test.js (os passos de tela)  

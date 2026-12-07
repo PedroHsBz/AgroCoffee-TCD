@@ -623,7 +623,7 @@ header.rolou {
     display: flex;
     gap: 10px;
     align-items: center;
-    max-width: 950px;
+    max-width: 2000px;
     margin: 20px 0;
 }
 
@@ -1450,12 +1450,13 @@ section:not(.hero) > h2::after {
 .resumo {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
-    margin: 20px 0;
+    gap: 50px;
+    margin: 30px 30px;
 }
 
 .caixaResumo {
     padding: 18px;
+    width: 250px;
     border: 1px solid var(--borda);
     border-radius: 14px;
     background: white;

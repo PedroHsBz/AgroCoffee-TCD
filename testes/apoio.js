@@ -92,7 +92,8 @@ async function semValidacaoDoNavegador(d) {
 async function clicar(d, localizador) {
     const html = await d.findElement(By.css("html"));
     await d.findElement(localizador).click();
-    await d.wait(until.stalenessOf(html), 10000, "a página não mudou depois do clique");
+    // Qualquer erro ao ler o <html> antigo quer dizer que ele já saiu (o Chrome novo nem sempre devolve "stale")
+    await d.wait(() => html.getTagName().then(() => false, () => true), 10000, "a página não mudou depois do clique");
     await semErroPHP(d);
     await pausa();
 }

@@ -33,8 +33,10 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Período padrão de 01/12/2026 a 31/12/2026. Com o período de 01/10/2026 a 31/01/2027: A receber em aberto R$ 294.268,00 com R$ 168,00 de juros, A pagar em aberto R$ 10.390,40, 2 contas vencidas, Recebido e Pago no período R$ 0,00. Os totais bateram com as contas abertas no banco. Na visualização de impressão, o topo, o menu, o painel de período e os botões ficaram escondidos.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.
 
 **Também automatizado em:** testes/areas/contas.test.js (abre o relatório e aguenta datas inválidas)  

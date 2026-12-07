@@ -29,8 +29,14 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Antes de receber, a lista mostrou "+ R$ 168,00 de juros (2 mês/meses)". Mensagem "Recebimento registrado em 06/12/2026. Juros de 2 mês(es) de atraso: R$ 168,00. Total recebido: R$ 4.368,00." Conta Paga com pago_em 06/12/2026 e juros 168.00.
+
+Na primeira execução a mensagem mostrou o código "R**Situação:** (Passou ou Falhou)  
 **Data:**
-**Observação:**
+**Observação:**nbsp;" na tela (issue #22) e a data saiu como 07/12/2026 (issue #21). Depois das correções, o reteste passou.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.
 
 **Também automatizado em:** testes/unit/ContaTest.php (o cálculo dos juros)  

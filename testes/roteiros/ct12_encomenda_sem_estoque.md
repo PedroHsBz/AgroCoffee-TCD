@@ -31,6 +31,8 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** A página do Case IH Magnum 340 mostrou "Sob encomenda", o aviso "Sem estoque no momento. Você pode encomendar..." e o botão Encomendar. Mensagem "Encomenda registrada! O produto será reposto e um vendedor vai entrar em contato pelo telefone (34) 99999-0000." Em Meus pedidos, o pedido #3 apareceu Pendente com a etiqueta Encomenda. O estoque continuou 0. O vendedor viu o atalho Registrar orçamento de reposição.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.

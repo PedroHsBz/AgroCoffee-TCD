@@ -27,6 +27,10 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** O campo de data tem o limite (max) igual a hoje, 06/12/2026. Forçando 07/12/2026, o sistema mostrou "O dia do pagamento não pode ser no futuro." e a conta Aluguel do galpão continuou Aberta.
+
+Na primeira execução, às 20h37, o teste falhou: o PHP estava no fuso de Berlim, considerou 07/12 como hoje e registrou o pagamento (issue #21). Depois da correção, o reteste passou.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.

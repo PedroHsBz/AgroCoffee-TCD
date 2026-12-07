@@ -37,7 +37,8 @@ class PagarConta {
                     $juros  = $conta->calcularJuros($dataPagamento);
                     if ($juros > 0) {
                         $status .= " Juros de " . $conta->calcularMesesAtraso($dataPagamento) . " mês(es) de atraso: "
-                                 . dinheiro($juros) . ". Total recebido: " . dinheiro($conta->getValor() + $juros) . ".";
+                                 . "R$ " . number_format($juros, 2, ",", ".") . ". Total recebido: R$ "
+                                 . number_format($conta->getValor() + $juros, 2, ",", ".") . ".";   // texto puro: a mensagem é escapada na tela
                     }
                 } else {
                     $status = "Pagamento registrado em " . $dia . ".";

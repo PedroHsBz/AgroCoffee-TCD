@@ -29,6 +29,8 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Orçamento de 1 Case IH Magnum 340 a R$ 1.100.000,00 com a Agro Máquinas Cerrado Ltda, vencimento 05/01/2027. Ao aprovar: "Orçamento aprovado. A conta a pagar foi enviada ao financeiro." Orçamento Aprovado e conta a pagar "Orçamento #1 - Agro Máquinas Cerrado Ltda" de R$ 1.100.000,00, vencendo em 05/01/2027 e ligada ao orçamento (orcamento_id 1).
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.

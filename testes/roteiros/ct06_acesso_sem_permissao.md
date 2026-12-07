@@ -26,8 +26,10 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Cliente em conta.php, financeiro em orcamento.php e visitante em pedido.php: nos três apareceu "Acesso negado" e nenhuma tabela de dados foi mostrada.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.
 
 **Também automatizado em:** testes/areas/acesso.test.js  

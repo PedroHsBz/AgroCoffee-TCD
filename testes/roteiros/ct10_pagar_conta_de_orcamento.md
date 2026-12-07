@@ -31,6 +31,8 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou  
+**Data:** 06/12/2026  
+**Observação:** Mensagem "Conta paga em 06/12/2026. Os produtos do orçamento entraram no estoque." Conta Paga com pago_em 06/12/2026, Case IH Magnum 340 foi de 0 para 1, movimento de Entrada com o motivo "Reposição do orçamento #1" e o orçamento ficou Concluído.
+
+Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.
