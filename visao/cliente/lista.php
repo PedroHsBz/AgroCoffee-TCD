@@ -22,7 +22,7 @@
         <button class="botao" type="submit">Buscar</button>
 
         <?php if ($busca != ""): ?>
-            <a href="cliente.php?fun=listar">Limpar</a>
+            <a class="botao" href="cliente.php?fun=listar">Limpar</a>
         <?php endif; ?>
     </form>
 

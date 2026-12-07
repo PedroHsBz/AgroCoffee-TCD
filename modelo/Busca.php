@@ -16,7 +16,8 @@
  *  colocar SQL próprio pelo <select>.
  * ========================================================================== */
 
-function sqlBusca($campos, $campo) {
+function sqlBusca($campos, $campo)
+{
     if (isset($campos[$campo])) {
         return $campos[$campo][1] . " LIKE :busca";
     }

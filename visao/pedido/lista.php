@@ -35,7 +35,7 @@ if (!isset($busca)) {
         <input type="text" name="busca" value="<?php echo texto($busca); ?>" placeholder="Digite o que procura">
         <button class="botao" type="submit">Buscar</button>
         <?php if ($busca != ""): ?>
-            <a href="pedido.php?fun=listar&status=<?php echo urlencode($filtro); ?>">Limpar</a>
+            <a class="botao" href="pedido.php?fun=listar&status=<?php echo urlencode($filtro); ?>">Limpar</a>
         <?php endif; ?>
     </form>
 

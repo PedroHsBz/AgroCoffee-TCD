@@ -13,13 +13,15 @@ require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/EstoqueMovimento.php";
 require_once __DIR__ . "/Produto.php";
 
-class ProdutoDAO extends DAO {
+class ProdutoDAO extends DAO
+{
 
 
 
     // $somenteAtivos = true para o catálogo do site
     // Campos que podem ser escolhidos no "Buscar em" (ver modelo/Busca.php)
-    public static function camposBusca() {
+    public static function camposBusca()
+    {
         return array(
             "id"        => array("Código",    "id"),
             "categoria" => array("Categoria", "categoria"),
@@ -36,7 +38,8 @@ class ProdutoDAO extends DAO {
 
     // $busca: texto procurado (vazio = todos)
     // $campo: em qual campo procurar (vazio = em todos)
-    public function listar($somenteAtivos, $busca = "", $campo = "") {
+    public function listar($somenteAtivos, $busca = "", $campo = "")
+    {
         try {
             $sql = "SELECT * FROM produto WHERE 1 = 1";
             if ($somenteAtivos) {
@@ -63,7 +66,8 @@ class ProdutoDAO extends DAO {
         }
     }
 
-    public function exibir($id) {
+    public function exibir($id)
+    {
         try {
             $stmt = $this->con->prepare("SELECT * FROM produto WHERE id = :id");
             $stmt->bindValue(":id", $id);
@@ -80,7 +84,8 @@ class ProdutoDAO extends DAO {
     }
 
     // O estoque começa em 0; a entrada é feita na tela de estoque.
-    public function cadastrar(Produto $p) {
+    public function cadastrar(Produto $p)
+    {
         try {
             $stmt = $this->con->prepare(
                 "INSERT INTO produto (categoria, marca, modelo, condicao, ano, horas, preco, imagem, descricao, ativo)
@@ -94,7 +99,8 @@ class ProdutoDAO extends DAO {
         }
     }
 
-    public function alterar(Produto $p) {
+    public function alterar(Produto $p)
+    {
         try {
             $stmt = $this->con->prepare(
                 "UPDATE produto SET categoria = :categoria, marca = :marca, modelo = :modelo,
@@ -116,7 +122,8 @@ class ProdutoDAO extends DAO {
      *  Produto que já tem pedido ou orçamento não pode ser excluído
      *  (perderia o histórico de vendas); nesse caso o certo é ocultar.
      * ------------------------------------------------------------------- */
-    public function excluir($id) {
+    public function excluir($id)
+    {
         try {
             $stmt = $this->con->prepare(
                 "SELECT (SELECT COUNT(*) FROM pedido    WHERE produto_id = :id1)
@@ -156,7 +163,8 @@ class ProdutoDAO extends DAO {
      *    $tipo: "Entrada" ou "Saída"
      *  Devolve false se for saída e não houver estoque suficiente.
      * ------------------------------------------------------------------- */
-    public function movimentar($produtoId, $tipo, $quantidade, $motivo) {
+    public function movimentar($produtoId, $tipo, $quantidade, $motivo)
+    {
         $produto = $this->exibir($produtoId);
         if ($produto === null) {
             return false;
@@ -191,7 +199,8 @@ class ProdutoDAO extends DAO {
     }
 
     // Histórico de movimentações de um produto (array de EstoqueMovimento)
-    public function listarMovimentos($produtoId) {
+    public function listarMovimentos($produtoId)
+    {
         $stmt = $this->con->prepare(
             "SELECT * FROM estoque_movimento WHERE produto_id = :id ORDER BY data DESC, id DESC"
         );
@@ -201,7 +210,8 @@ class ProdutoDAO extends DAO {
     }
 
     // Histórico geral: movimentações de todos os produtos, já com o nome do produto
-    public function listarTodosMovimentos() {
+    public function listarTodosMovimentos()
+    {
         $stmt = $this->con->query(
             "SELECT m.*, CONCAT(p.marca, ' ', p.modelo) AS produto_nome
                FROM estoque_movimento m
@@ -211,7 +221,8 @@ class ProdutoDAO extends DAO {
         return array_map(array($this, "montarMovimento"), $stmt->fetchAll(PDO::FETCH_ASSOC));
     }
 
-    private function montarMovimento($linha) {
+    private function montarMovimento($linha)
+    {
         $m = new EstoqueMovimento();
         $m->setId($linha["id"]);
         $m->setProdutoId($linha["produto_id"]);
@@ -226,7 +237,8 @@ class ProdutoDAO extends DAO {
         return $m;
     }
 
-    private function bindDados($stmt, Produto $p) {
+    private function bindDados($stmt, Produto $p)
+    {
         $stmt->bindValue(":categoria", $p->getCategoria());
         $stmt->bindValue(":marca",     $p->getMarca());
         $stmt->bindValue(":modelo",    $p->getModelo());
@@ -239,7 +251,8 @@ class ProdutoDAO extends DAO {
         $stmt->bindValue(":ativo",     $p->getAtivo());
     }
 
-    private function montar($linha) {
+    private function montar($linha)
+    {
         $p = new Produto();
         $p->setId($linha["id"]);
         $p->setCategoria($linha["categoria"]);

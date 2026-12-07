@@ -14,7 +14,8 @@ require_once __DIR__ . "/Requisicao.php";
 date_default_timezone_set("America/Sao_Paulo");
 
 // Devolve o Usuario logado, ou null se ninguém entrou.
-function usuarioLogado() {
+function usuarioLogado()
+{
     if (isset($_SESSION["usuario"])) {
         return unserialize($_SESSION["usuario"]);
     }
@@ -23,7 +24,8 @@ function usuarioLogado() {
 
 // true se o usuário logado tem um dos perfis da lista.
 // Exemplo: temAcesso(array("vendedor", "gerente"))
-function temAcesso($perfis) {
+function temAcesso($perfis)
+{
     $usuario = usuarioLogado();
     return $usuario !== null && in_array($usuario->getPerfil(), $perfis);
 }
@@ -31,7 +33,8 @@ function temAcesso($perfis) {
 // Usada no início de cada controlador: se o perfil não pode abrir a tela,
 // mostra a página de acesso negado e devolve false.
 // Exemplo: if (!exigirAcesso(array("vendedor", "gerente"))) return;
-function exigirAcesso($perfis) {
+function exigirAcesso($perfis)
+{
     if (temAcesso($perfis)) {
         return true;
     }

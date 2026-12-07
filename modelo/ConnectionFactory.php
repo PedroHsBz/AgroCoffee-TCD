@@ -7,7 +7,8 @@
  *  e a mesma conexão é reaproveitada durante a requisição (Singleton).
  * ========================================================================== */
 
-class ConnectionFactory {
+class ConnectionFactory
+{
 
     private static $host  = "localhost";
     private static $user  = "root";
@@ -16,7 +17,8 @@ class ConnectionFactory {
 
     private static $con = null;
 
-    public static function getConnection() {
+    public static function getConnection()
+    {
         if (self::$con === null) {
             try {
                 $dsn = "mysql:host=" . self::$host . ";dbname=" . self::$db . ";charset=utf8mb4";

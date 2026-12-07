@@ -10,12 +10,14 @@
 require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/Usuario.php";
 
-class UsuarioDAO extends DAO {
+class UsuarioDAO extends DAO
+{
 
 
 
     // Devolve o Usuario se e-mail e senha estiverem certos e ele estiver ativo; senão null.
-    public function logar($email, $senha) {
+    public function logar($email, $senha)
+    {
         try {
             $stmt = $this->con->prepare("SELECT * FROM usuario WHERE email = :email AND ativo = 1");
             $stmt->bindValue(":email", $email);
@@ -33,7 +35,8 @@ class UsuarioDAO extends DAO {
     }
 
     // Grava o usuário e devolve o id dele (ou 0 se der erro)
-    public function cadastrar(Usuario $u) {
+    public function cadastrar(Usuario $u)
+    {
         try {
             $stmt = $this->con->prepare(
                 "INSERT INTO usuario (nome, email, senha, perfil)
@@ -52,7 +55,8 @@ class UsuarioDAO extends DAO {
     }
 
     // Altera os dados. Se a senha vier vazia, mantém a senha antiga.
-    public function alterar(Usuario $u) {
+    public function alterar(Usuario $u)
+    {
         try {
             if ($u->getSenha() == "") {
                 $stmt = $this->con->prepare(
@@ -76,7 +80,8 @@ class UsuarioDAO extends DAO {
     }
 
     // Ativa (1) ou desativa (0) o usuário
-    public function alterarAtivo($id, $ativo) {
+    public function alterarAtivo($id, $ativo)
+    {
         try {
             $stmt = $this->con->prepare("UPDATE usuario SET ativo = :ativo WHERE id = :id");
             $stmt->bindValue(":ativo", $ativo);
@@ -88,7 +93,8 @@ class UsuarioDAO extends DAO {
         }
     }
 
-    public function listar() {
+    public function listar()
+    {
         try {
             $stmt  = $this->con->query("SELECT * FROM usuario ORDER BY perfil, nome");
             $lista = array();
@@ -102,7 +108,8 @@ class UsuarioDAO extends DAO {
         }
     }
 
-    public function exibir($id) {
+    public function exibir($id)
+    {
         try {
             $stmt = $this->con->prepare("SELECT * FROM usuario WHERE id = :id");
             $stmt->bindValue(":id", $id);
@@ -119,7 +126,8 @@ class UsuarioDAO extends DAO {
     }
 
     // true se já existe outro usuário com esse e-mail
-    public function emailEmUso($email, $idIgnorado = 0) {
+    public function emailEmUso($email, $idIgnorado = 0)
+    {
         $stmt = $this->con->prepare("SELECT id FROM usuario WHERE email = :email AND id <> :id");
         $stmt->bindValue(":email", $email);
         $stmt->bindValue(":id",    $idIgnorado);
@@ -128,7 +136,8 @@ class UsuarioDAO extends DAO {
     }
 
     // Transforma uma linha do banco em objeto Usuario (sem a senha)
-    private function montar($linha) {
+    private function montar($linha)
+    {
         $u = new Usuario();
         $u->setId($linha["id"]);
         $u->setNome($linha["nome"]);

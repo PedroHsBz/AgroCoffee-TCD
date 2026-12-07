@@ -19,7 +19,8 @@ if (!isset($busca)) {
 
     <form class="busca" method="get" action="produto.php">
         <input type="hidden" name="fun" value="gerenciar">
-        <?php $camposBusca = ProdutoDAO::camposBusca(); require __DIR__ . "/../layout/campoBusca.php"; ?>
+        <?php $camposBusca = ProdutoDAO::camposBusca();
+        require __DIR__ . "/../layout/campoBusca.php"; ?>
         <input type="text" name="busca" value="<?php echo texto($busca); ?>" placeholder="Digite o que procura">
         <button class="botao" type="submit">Buscar</button>
         <?php if ($busca != ""): ?>
@@ -48,7 +49,11 @@ if (!isset($busca)) {
                         <?php echo $p->getEstoque(); ?>
                     <?php endif; ?>
                 </td>
-                <td><?php if ($p->getAtivo() == 1) { echo "Visível"; } else { echo "Oculto"; } ?></td>
+                <td><?php if ($p->getAtivo() == 1) {
+                        echo "Visível";
+                    } else {
+                        echo "Oculto";
+                    } ?></td>
                 <td>
                     <a href="produto.php?fun=salvar&id=<?php echo $p->getId(); ?>">Alterar</a>
                     <a href="produto.php?fun=estoque&id=<?php echo $p->getId(); ?>">Estoque</a>

@@ -12,7 +12,7 @@
     --laranjaForteHover: #9a4900;
     --bege: #fbf7f0;
     --fundo: #f6f8f6;
-    --borda: #d8e2dc;
+    --borda: #a7e0be;
     --vermelho: #b3261e;
     --fundoVermelho: #fbe9e7;
     --fundoVerde: #e3f2e9;
@@ -1052,7 +1052,7 @@ section:not(.hero) > h2::after {
 
 .gradeProdutos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
     gap: 24px;
     padding: 0;
 }
@@ -1076,7 +1076,7 @@ section:not(.hero) > h2::after {
 .cardProduto img {
     display: block; /* block: tira o espaço vazio que toda imagem em linha deixa embaixo */
     width: 100%;
-    height: 200px;
+    height: 300px;
     object-fit: cover;
     transition: transform .7s var(--curva);
 }
@@ -1116,7 +1116,7 @@ section:not(.hero) > h2::after {
     font-size: 24px;
     font-weight: 800;
     color: var(--laranjaForte);
-    margin: 8px 0 14px;
+    margin: 8px 0 8px;
 }
 
 .semEstoque {
@@ -1182,7 +1182,7 @@ section:not(.hero) > h2::after {
 .boasVindas {
     padding: 28px 32px;
     margin-bottom: 30px;
-    border-radius: 20px;
+    border-radius: 10px;
     background: linear-gradient(120deg, var(--verdeEscuro), var(--verde));
     color: white;
     box-shadow: var(--sombraForte);
@@ -1201,12 +1201,12 @@ section:not(.hero) > h2::after {
 .boasVindas .perfilEtiqueta {
     display: inline-block; /* inline-block: etiqueta com a largura do texto, com fundo e padding */
     padding: 4px 12px;
-    border-radius: 999px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, .18);
     color: white;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: .06em;
+    letter-spacing: 2px;
     text-transform: uppercase;
 }
 
@@ -1272,8 +1272,8 @@ section:not(.hero) > h2::after {
     flex: 0 0 48px;
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 60px;
+    height: 60px;
     border-radius: 14px;
     background: var(--fundoVerde);
     color: var(--verde);
@@ -1302,7 +1302,8 @@ section:not(.hero) > h2::after {
 }
 
 .setaAtalho {
-    font-size: 20px;
+    font-size: 30px;
+    line-height: 1;   /* a seta cresce sem aumentar a altura do cartão */
     color: var(--laranjaForte);
     opacity: 0;
     transform: translateX(-6px);

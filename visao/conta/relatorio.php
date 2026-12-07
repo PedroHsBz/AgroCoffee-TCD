@@ -95,11 +95,19 @@
                     <td><?php echo texto($c->getDescricao()); ?></td>
                     <td><?php echo vencimentoBr($c->getVencimento()); ?></td>
                     <td><?php echo dinheiro($c->getValor()); ?></td>
-                    <td><?php if ($juros > 0) { echo dinheiro($juros); } else { echo "-"; } ?></td>
+                    <td><?php if ($juros > 0) {
+                            echo dinheiro($juros);
+                        } else {
+                            echo "-";
+                        } ?></td>
                     <td><?php echo dinheiro($c->getValor() + $juros); ?></td>
                     <td>
                         <?php if ($c->getStatus() == "Paga"): ?>
-                            <?php if ($c->getTipo() == "Pagar") { echo "Paga"; } else { echo "Recebida"; } ?> em <?php echo dataBr($c->getPagoEm()); ?>
+                            <?php if ($c->getTipo() == "Pagar") {
+                                echo "Paga";
+                            } else {
+                                echo "Recebida";
+                            } ?> em <?php echo dataBr($c->getPagoEm()); ?>
                         <?php elseif ($c->getVencimento() != null && $c->getVencimento() < date("Y-m-d")): ?>
                             <span class="status vermelho">Vencida</span>
                         <?php else: ?>

@@ -8,7 +8,8 @@
  *          Aprovado -> Concluído (quando o financeiro paga a conta)
  * ========================================================================== */
 
-class Orcamento {
+class Orcamento
+{
 
     private $id;
     private $fornecedorId;
@@ -22,39 +23,108 @@ class Orcamento {
     private $motivoRejeicao;
     private $data;
 
-    public function getId()                          { return $this->id; }
-    public function setId($id)                       { $this->id = $id; }
+    public function getId()
+    {
+        return $this->id;
+    }
+    public function setId($id)
+    {
+        $this->id = $id;
+    }
 
-    public function getFornecedorId()                { return $this->fornecedorId; }
-    public function setFornecedorId($fornecedorId)   { $this->fornecedorId = $fornecedorId; }
+    public function getFornecedorId()
+    {
+        return $this->fornecedorId;
+    }
+    public function setFornecedorId($fornecedorId)
+    {
+        $this->fornecedorId = $fornecedorId;
+    }
 
-    public function getFornecedorNome()              { return $this->fornecedorNome; }
-    public function setFornecedorNome($nome)         { $this->fornecedorNome = $nome; }
+    public function getFornecedorNome()
+    {
+        return $this->fornecedorNome;
+    }
+    public function setFornecedorNome($nome)
+    {
+        $this->fornecedorNome = $nome;
+    }
 
-    public function getProdutoId()                   { return $this->produtoId; }
-    public function setProdutoId($produtoId)         { $this->produtoId = $produtoId; }
+    public function getProdutoId()
+    {
+        return $this->produtoId;
+    }
+    public function setProdutoId($produtoId)
+    {
+        $this->produtoId = $produtoId;
+    }
 
-    public function getProdutoNome()                 { return $this->produtoNome; }
-    public function setProdutoNome($produtoNome)     { $this->produtoNome = $produtoNome; }
+    public function getProdutoNome()
+    {
+        return $this->produtoNome;
+    }
+    public function setProdutoNome($produtoNome)
+    {
+        $this->produtoNome = $produtoNome;
+    }
 
-    public function getQuantidade()                  { return $this->quantidade; }
-    public function setQuantidade($quantidade)       { $this->quantidade = $quantidade; }
+    public function getQuantidade()
+    {
+        return $this->quantidade;
+    }
+    public function setQuantidade($quantidade)
+    {
+        $this->quantidade = $quantidade;
+    }
 
-    public function getValorUnitario()               { return $this->valorUnitario; }
-    public function setValorUnitario($valor)         { $this->valorUnitario = $valor; }
+    public function getValorUnitario()
+    {
+        return $this->valorUnitario;
+    }
+    public function setValorUnitario($valor)
+    {
+        $this->valorUnitario = $valor;
+    }
 
-    public function getVencimento()                  { return $this->vencimento; }
-    public function setVencimento($vencimento)       { $this->vencimento = $vencimento; }
+    public function getVencimento()
+    {
+        return $this->vencimento;
+    }
+    public function setVencimento($vencimento)
+    {
+        $this->vencimento = $vencimento;
+    }
 
-    public function getStatus()                      { return $this->status; }
-    public function setStatus($status)               { $this->status = $status; }
+    public function getStatus()
+    {
+        return $this->status;
+    }
+    public function setStatus($status)
+    {
+        $this->status = $status;
+    }
 
-    public function getMotivoRejeicao()              { return $this->motivoRejeicao; }
-    public function setMotivoRejeicao($motivo)       { $this->motivoRejeicao = $motivo; }
+    public function getMotivoRejeicao()
+    {
+        return $this->motivoRejeicao;
+    }
+    public function setMotivoRejeicao($motivo)
+    {
+        $this->motivoRejeicao = $motivo;
+    }
 
-    public function getData()                        { return $this->data; }
-    public function setData($data)                   { $this->data = $data; }
+    public function getData()
+    {
+        return $this->data;
+    }
+    public function setData($data)
+    {
+        $this->data = $data;
+    }
 
     // Quantidade x valor unitário
-    public function getTotal()                       { return $this->quantidade * $this->valorUnitario; }
+    public function getTotal()
+    {
+        return $this->quantidade * $this->valorUnitario;
+    }
 }

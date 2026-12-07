@@ -15,7 +15,8 @@ require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Orcamento.php";
 require_once __DIR__ . "/../estoque/ProdutoDAO.php";
 
-class OrcamentoDAO extends DAO {
+class OrcamentoDAO extends DAO
+{
 
 
     private $select = "SELECT o.*, f.nome AS fornecedor_nome,
@@ -25,7 +26,8 @@ class OrcamentoDAO extends DAO {
                          JOIN produto pr   ON pr.id = o.produto_id";
 
 
-    public function cadastrar(Orcamento $o) {
+    public function cadastrar(Orcamento $o)
+    {
         try {
             $stmt = $this->con->prepare(
                 "INSERT INTO orcamento (fornecedor_id, produto_id, quantidade, valor_unitario, vencimento)
@@ -44,7 +46,8 @@ class OrcamentoDAO extends DAO {
     }
 
     // Campos que podem ser escolhidos no "Buscar em" (ver modelo/Busca.php)
-    public static function camposBusca() {
+    public static function camposBusca()
+    {
         return array(
             "numero"     => array("Nº do orçamento", "o.id"),
             "fornecedor" => array("Fornecedor",      "CONCAT_WS(' ', f.nome, f.cnpj)"),
@@ -61,7 +64,8 @@ class OrcamentoDAO extends DAO {
 
     // $busca: texto procurado (vazio = todos)
     // $campo: em qual campo procurar (vazio = em todos)
-    public function listar($busca = "", $campo = "") {
+    public function listar($busca = "", $campo = "")
+    {
         try {
             if ($busca == "") {
                 $stmt = $this->con->query($this->select . " ORDER BY o.id DESC");
@@ -82,7 +86,8 @@ class OrcamentoDAO extends DAO {
         }
     }
 
-    public function exibir($id) {
+    public function exibir($id)
+    {
         try {
             $stmt = $this->con->prepare($this->select . " WHERE o.id = :id");
             $stmt->bindValue(":id", $id);
@@ -99,7 +104,8 @@ class OrcamentoDAO extends DAO {
     }
 
     // Devolve null se deu certo, ou a mensagem de erro.
-    public function aprovar(Orcamento $o) {
+    public function aprovar(Orcamento $o)
+    {
         if ($o->getStatus() != "Pendente") {
             return "Só é possível aprovar orçamentos pendentes.";
         }
@@ -129,7 +135,8 @@ class OrcamentoDAO extends DAO {
         }
     }
 
-    public function rejeitar($id, $motivo) {
+    public function rejeitar($id, $motivo)
+    {
         try {
             $stmt = $this->con->prepare(
                 "UPDATE orcamento SET status = 'Rejeitado', motivo_rejeicao = :motivo
@@ -146,7 +153,8 @@ class OrcamentoDAO extends DAO {
     }
 
     // Chamado dentro da transação do ContaDAO::pagar()
-    public function concluir($id) {
+    public function concluir($id)
+    {
         $o = $this->exibir($id);
         if ($o === null || $o->getStatus() != "Aprovado") {
             return;
@@ -160,7 +168,8 @@ class OrcamentoDAO extends DAO {
         $stmt->execute();
     }
 
-    private function montar($linha) {
+    private function montar($linha)
+    {
         $o = new Orcamento();
         $o->setId($linha["id"]);
         $o->setFornecedorId($linha["fornecedor_id"]);

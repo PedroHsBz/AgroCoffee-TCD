@@ -10,16 +10,43 @@
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
     <table class="tabela">
-        <tr><th>Status</th><td><span class="status <?php echo corStatus($orcamento->getStatus()); ?>"><?php echo $orcamento->getStatus(); ?></span></td></tr>
-        <tr><th>Data</th><td><?php echo dataBr($orcamento->getData()); ?></td></tr>
-        <tr><th>Fornecedor</th><td><?php echo texto($orcamento->getFornecedorNome()); ?></td></tr>
-        <tr><th>Produto</th><td><?php echo texto($orcamento->getProdutoNome()); ?></td></tr>
-        <tr><th>Quantidade</th><td><?php echo $orcamento->getQuantidade(); ?></td></tr>
-        <tr><th>Valor unitário</th><td><?php echo dinheiro($orcamento->getValorUnitario()); ?></td></tr>
-        <tr><th>Total</th><td><?php echo dinheiro($orcamento->getTotal()); ?></td></tr>
-        <tr><th>Vencimento</th><td><?php echo vencimentoBr($orcamento->getVencimento()); ?></td></tr>
+        <tr>
+            <th>Status</th>
+            <td><span class="status <?php echo corStatus($orcamento->getStatus()); ?>"><?php echo $orcamento->getStatus(); ?></span></td>
+        </tr>
+        <tr>
+            <th>Data</th>
+            <td><?php echo dataBr($orcamento->getData()); ?></td>
+        </tr>
+        <tr>
+            <th>Fornecedor</th>
+            <td><?php echo texto($orcamento->getFornecedorNome()); ?></td>
+        </tr>
+        <tr>
+            <th>Produto</th>
+            <td><?php echo texto($orcamento->getProdutoNome()); ?></td>
+        </tr>
+        <tr>
+            <th>Quantidade</th>
+            <td><?php echo $orcamento->getQuantidade(); ?></td>
+        </tr>
+        <tr>
+            <th>Valor unitário</th>
+            <td><?php echo dinheiro($orcamento->getValorUnitario()); ?></td>
+        </tr>
+        <tr>
+            <th>Total</th>
+            <td><?php echo dinheiro($orcamento->getTotal()); ?></td>
+        </tr>
+        <tr>
+            <th>Vencimento</th>
+            <td><?php echo vencimentoBr($orcamento->getVencimento()); ?></td>
+        </tr>
         <?php if ($orcamento->getStatus() == "Rejeitado"): ?>
-            <tr><th>Motivo</th><td><?php echo texto($orcamento->getMotivoRejeicao()); ?></td></tr>
+            <tr>
+                <th>Motivo</th>
+                <td><?php echo texto($orcamento->getMotivoRejeicao()); ?></td>
+            </tr>
         <?php endif; ?>
     </table>
 

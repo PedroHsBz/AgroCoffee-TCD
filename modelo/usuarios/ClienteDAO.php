@@ -11,12 +11,14 @@ require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Cliente.php";
 
-class ClienteDAO extends DAO {
+class ClienteDAO extends DAO
+{
 
 
 
     // Grava o cliente e devolve o id dele (ou 0 se der erro)
-    public function cadastrar(Cliente $c) {
+    public function cadastrar(Cliente $c)
+    {
         try {
             $stmt = $this->con->prepare(
                 "INSERT INTO cliente (nome, tipo, cpf_cnpj, telefone, email, usuario_id)
@@ -32,7 +34,8 @@ class ClienteDAO extends DAO {
         }
     }
 
-    public function alterar(Cliente $c) {
+    public function alterar(Cliente $c)
+    {
         try {
             $stmt = $this->con->prepare(
                 "UPDATE cliente SET nome = :nome, tipo = :tipo, cpf_cnpj = :cpf_cnpj, telefone = :telefone, email = :email
@@ -48,7 +51,8 @@ class ClienteDAO extends DAO {
     }
 
     // Liga um cliente do balcão à conta que ele criou no site
-    public function vincularUsuario($clienteId, $usuarioId) {
+    public function vincularUsuario($clienteId, $usuarioId)
+    {
         $stmt = $this->con->prepare("UPDATE cliente SET usuario_id = :usuario WHERE id = :id");
         $stmt->bindValue(":usuario", $usuarioId);
         $stmt->bindValue(":id",      $clienteId);
@@ -60,7 +64,8 @@ class ClienteDAO extends DAO {
      *  Não exclui cliente que já fez pedido (perderia o histórico de
      *  vendas) nem cliente com conta no site (o login ficaria sem cliente).
      * ------------------------------------------------------------------- */
-    public function excluir(Cliente $c) {
+    public function excluir(Cliente $c)
+    {
         try {
             if ($c->getUsuarioId() != null) {
                 return "Este cliente tem conta no site e não pode ser excluído. Peça ao gerente para desativar o usuário dele.";
@@ -85,7 +90,8 @@ class ClienteDAO extends DAO {
     }
 
     // Campos que podem ser escolhidos no "Buscar em" (ver modelo/Busca.php)
-    public static function camposBusca() {
+    public static function camposBusca()
+    {
         return array(
             "id"       => array("Código",   "id"),
             "nome"     => array("Nome",     "nome"),
@@ -98,7 +104,8 @@ class ClienteDAO extends DAO {
 
     // $busca: texto procurado (vazio = todos)
     // $campo: em qual campo procurar (vazio = em todos)
-    public function listar($busca = "", $campo = "") {
+    public function listar($busca = "", $campo = "")
+    {
         try {
             if ($busca == "") {
                 $stmt = $this->con->query("SELECT * FROM cliente ORDER BY nome");
@@ -123,21 +130,25 @@ class ClienteDAO extends DAO {
         }
     }
 
-    public function exibir($id) {
+    public function exibir($id)
+    {
         return $this->buscarUm("SELECT * FROM cliente WHERE id = :valor", $id);
     }
 
-    public function buscarPorCpfCnpj($cpfCnpj) {
+    public function buscarPorCpfCnpj($cpfCnpj)
+    {
         return $this->buscarUm("SELECT * FROM cliente WHERE cpf_cnpj = :valor", $cpfCnpj);
     }
 
     // Cliente ligado ao usuário logado (usado em "Meus pedidos")
-    public function buscarPorUsuario($usuarioId) {
+    public function buscarPorUsuario($usuarioId)
+    {
         return $this->buscarUm("SELECT * FROM cliente WHERE usuario_id = :valor", $usuarioId);
     }
 
     // true se já existe OUTRO cliente com esse CPF/CNPJ
-    public function cpfCnpjEmUso($cpfCnpj, $idIgnorado = 0) {
+    public function cpfCnpjEmUso($cpfCnpj, $idIgnorado = 0)
+    {
         if ($cpfCnpj == "") {
             return false;
         }
@@ -148,7 +159,8 @@ class ClienteDAO extends DAO {
         return $stmt->fetch() !== false;
     }
 
-    private function buscarUm($sql, $valor) {
+    private function buscarUm($sql, $valor)
+    {
         try {
             $stmt = $this->con->prepare($sql);
             $stmt->bindValue(":valor", $valor);
@@ -164,7 +176,8 @@ class ClienteDAO extends DAO {
         }
     }
 
-    private function bindDados($stmt, Cliente $c) {
+    private function bindDados($stmt, Cliente $c)
+    {
         $stmt->bindValue(":nome",     $c->getNome());
         $stmt->bindValue(":tipo",     $c->getTipo());
         if ($c->getCpfCnpj() == "") {
@@ -180,7 +193,8 @@ class ClienteDAO extends DAO {
         }
     }
 
-    private function montar($linha) {
+    private function montar($linha)
+    {
         $c = new Cliente();
         $c->setId($linha["id"]);
         $c->setNome($linha["nome"]);

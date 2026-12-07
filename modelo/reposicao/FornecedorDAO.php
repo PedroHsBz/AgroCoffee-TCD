@@ -11,11 +11,13 @@ require_once __DIR__ . "/../DAO.php";
 require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Fornecedor.php";
 
-class FornecedorDAO extends DAO {
+class FornecedorDAO extends DAO
+{
 
 
 
-    public function cadastrar(Fornecedor $f) {
+    public function cadastrar(Fornecedor $f)
+    {
         try {
             $stmt = $this->con->prepare(
                 "INSERT INTO fornecedor (nome, cnpj, telefone, email, ativo)
@@ -29,7 +31,8 @@ class FornecedorDAO extends DAO {
         }
     }
 
-    public function alterar(Fornecedor $f) {
+    public function alterar(Fornecedor $f)
+    {
         try {
             $stmt = $this->con->prepare(
                 "UPDATE fornecedor SET nome = :nome, cnpj = :cnpj, telefone = :telefone,
@@ -47,7 +50,8 @@ class FornecedorDAO extends DAO {
 
     // $somenteAtivos = true para o <select> do orçamento
     // Campos que podem ser escolhidos no "Buscar em" (ver modelo/Busca.php)
-    public static function camposBusca() {
+    public static function camposBusca()
+    {
         return array(
             "id"       => array("Código",   "id"),
             "nome"     => array("Nome",     "nome"),
@@ -60,7 +64,8 @@ class FornecedorDAO extends DAO {
 
     // $busca: texto procurado (vazio = todos)
     // $campo: em qual campo procurar (vazio = em todos)
-    public function listar($somenteAtivos, $busca = "", $campo = "") {
+    public function listar($somenteAtivos, $busca = "", $campo = "")
+    {
         try {
             $sql = "SELECT * FROM fornecedor WHERE 1 = 1";
             if ($somenteAtivos) {
@@ -88,7 +93,8 @@ class FornecedorDAO extends DAO {
         }
     }
 
-    public function exibir($id) {
+    public function exibir($id)
+    {
         try {
             $stmt = $this->con->prepare("SELECT * FROM fornecedor WHERE id = :id");
             $stmt->bindValue(":id", $id);
@@ -105,7 +111,8 @@ class FornecedorDAO extends DAO {
     }
 
     // true se já existe OUTRO fornecedor com esse CNPJ
-    public function cnpjEmUso($cnpj, $idIgnorado = 0) {
+    public function cnpjEmUso($cnpj, $idIgnorado = 0)
+    {
         if ($cnpj == "") {
             return false;
         }
@@ -116,7 +123,8 @@ class FornecedorDAO extends DAO {
         return $stmt->fetch() !== false;
     }
 
-    private function bindDados($stmt, Fornecedor $f) {
+    private function bindDados($stmt, Fornecedor $f)
+    {
         $stmt->bindValue(":nome",     $f->getNome());
         if ($f->getCnpj() == "") {
             $stmt->bindValue(":cnpj", null);
@@ -132,7 +140,8 @@ class FornecedorDAO extends DAO {
         $stmt->bindValue(":ativo",    $f->getAtivo());
     }
 
-    private function montar($linha) {
+    private function montar($linha)
+    {
         $f = new Fornecedor();
         $f->setId($linha["id"]);
         $f->setNome($linha["nome"]);

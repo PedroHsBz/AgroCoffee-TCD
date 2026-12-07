@@ -12,7 +12,11 @@ $condicoes  = array("Novo", "Seminovo");
 ?>
 <main class="conteudo container">
     <form class="formulario" method="post" action="produto.php?fun=salvar" enctype="multipart/form-data">
-        <h2><?php if ($novo) { echo "Novo produto"; } else { echo "Alterar produto"; } ?></h2>
+        <h2><?php if ($novo) {
+                echo "Novo produto";
+            } else {
+                echo "Alterar produto";
+            } ?></h2>
         <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
         <input type="hidden" name="id" value="<?php echo $p->getId(); ?>">
@@ -39,10 +43,18 @@ $condicoes  = array("Novo", "Seminovo");
         </select>
 
         <label>Ano</label>
-        <input type="number" name="ano" value="<?php if ($novo) { echo date("Y"); } else { echo $p->getAno(); } ?>" required>
+        <input type="number" name="ano" value="<?php if ($novo) {
+                                                    echo date("Y");
+                                                } else {
+                                                    echo $p->getAno();
+                                                } ?>" required>
 
         <label>Horas de uso</label>
-        <input type="number" name="horas" min="0" value="<?php if ($novo) { echo 0; } else { echo $p->getHoras(); } ?>" required>
+        <input type="number" name="horas" min="0" value="<?php if ($novo) {
+                                                                echo 0;
+                                                            } else {
+                                                                echo $p->getHoras();
+                                                            } ?>" required>
 
         <label>Preço (R$)</label>
         <input type="number" name="preco" step="0.01" min="0" value="<?php echo $p->getPreco(); ?>" required>

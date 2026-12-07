@@ -17,13 +17,34 @@
             <p><?php echo texto($produto->getDescricao()); ?></p>
 
             <table class="tabela">
-                <tr><th>Categoria</th><td><?php echo texto($produto->getCategoria()); ?></td></tr>
-                <tr><th>Marca</th><td><?php echo texto($produto->getMarca()); ?></td></tr>
-                <tr><th>Modelo</th><td><?php echo texto($produto->getModelo()); ?></td></tr>
-                <tr><th>Condição</th><td><?php echo texto($produto->getCondicao()); ?></td></tr>
-                <tr><th>Ano</th><td><?php echo $produto->getAno(); ?></td></tr>
-                <tr><th>Horas de uso</th><td><?php echo number_format($produto->getHoras(), 0, ",", "."); ?> h</td></tr>
-                <tr><th>Preço</th><td><?php echo dinheiro($produto->getPreco()); ?></td></tr>
+                <tr>
+                    <th>Categoria</th>
+                    <td><?php echo texto($produto->getCategoria()); ?></td>
+                </tr>
+                <tr>
+                    <th>Marca</th>
+                    <td><?php echo texto($produto->getMarca()); ?></td>
+                </tr>
+                <tr>
+                    <th>Modelo</th>
+                    <td><?php echo texto($produto->getModelo()); ?></td>
+                </tr>
+                <tr>
+                    <th>Condição</th>
+                    <td><?php echo texto($produto->getCondicao()); ?></td>
+                </tr>
+                <tr>
+                    <th>Ano</th>
+                    <td><?php echo $produto->getAno(); ?></td>
+                </tr>
+                <tr>
+                    <th>Horas de uso</th>
+                    <td><?php echo number_format($produto->getHoras(), 0, ",", "."); ?> h</td>
+                </tr>
+                <tr>
+                    <th>Preço</th>
+                    <td><?php echo dinheiro($produto->getPreco()); ?></td>
+                </tr>
                 <tr>
                     <th>Em estoque</th>
                     <td>

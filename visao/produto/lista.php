@@ -15,7 +15,7 @@
         <input type="text" name="busca" class="filtroCatalogo" value="<?php echo texto($busca); ?>" placeholder="Buscar por marca, modelo, categoria, ano...">
         <button class="botao" type="submit">Buscar</button>
         <?php if ($busca != ""): ?>
-            <a href="produto.php?fun=listar">Limpar</a>
+            <a href="produto.php?fun=listar" class="botao">Limpar</a>
         <?php endif; ?>
     </form>
 
@@ -31,6 +31,7 @@
                     <p class="categoria"><?php echo texto($p->getCategoria()); ?> - <?php echo texto($p->getCondicao()); ?></p>
                     <h3><?php echo texto($p->getNome()); ?></h3>
                     <p class="preco"><?php echo dinheiro($p->getPreco()); ?></p>
+                    <p><?php echo texto($p->getDescricao()); ?></p>
                     <?php if ($p->getEstoque() == 0): ?>
                         <p><span class="status amarelo">Sob encomenda</span></p>
                     <?php endif; ?>

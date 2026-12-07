@@ -13,24 +13,28 @@
 
 require_once __DIR__ . "/ConnectionFactory.php";
 
-abstract class DAO {
+abstract class DAO
+{
 
     protected $con;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->con = ConnectionFactory::getConnection();
     }
 
     // Para os métodos que só leem ou gravam: grava no log e mostra o aviso na tela.
     // Exemplo: $this->erro("cadastrar cliente", $ex);
-    protected function erro($acao, PDOException $ex) {
+    protected function erro($acao, PDOException $ex)
+    {
         echo "<p class='erro'>" . $this->mensagemErro($acao, $ex) . "</p>";
     }
 
     // Para os métodos que devolvem a mensagem ao controlador (concluir, pagar...):
     // grava no log e devolve a frase para o controlador mostrar.
     // Exemplo: return $this->mensagemErro("concluir pedido", $ex);
-    protected function mensagemErro($acao, PDOException $ex) {
+    protected function mensagemErro($acao, PDOException $ex)
+    {
         error_log("AgroCoffee - erro ao " . $acao . ": " . $ex->getMessage());
         return "Não foi possível " . $acao . ". Tente novamente ou fale com o administrador.";
     }

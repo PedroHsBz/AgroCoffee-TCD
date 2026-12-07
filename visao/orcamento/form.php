@@ -40,7 +40,11 @@ if (isset($_POST["produto_id"])) {
         </select>
 
         <label>Quantidade</label>
-        <input type="number" name="quantidade" min="1" value="<?php if (valorCampo("quantidade") == "") { echo 1; } else { echo valorCampo("quantidade"); } ?>" required>
+        <input type="number" name="quantidade" min="1" value="<?php if (valorCampo("quantidade") == "") {
+                                                                    echo 1;
+                                                                } else {
+                                                                    echo valorCampo("quantidade");
+                                                                } ?>" required>
 
         <label>Valor unitário (R$)</label>
         <input type="number" name="valor_unitario" step="0.01" min="0" value="<?php echo valorCampo("valor_unitario"); ?>" required>

@@ -13,11 +13,13 @@ require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Conta.php";
 require_once __DIR__ . "/../reposicao/OrcamentoDAO.php";
 
-class ContaDAO extends DAO {
+class ContaDAO extends DAO
+{
 
 
     // Campos que podem ser escolhidos no "Buscar em" (ver modelo/Busca.php)
-    public static function camposBusca() {
+    public static function camposBusca()
+    {
         return array(
             "id"         => array("Código",    "id"),
             "tipo"       => array("Tipo (Pagar/Receber)", "tipo"),
@@ -34,7 +36,8 @@ class ContaDAO extends DAO {
 
 
     // Conta avulsa (aluguel, energia...) cadastrada pelo financeiro
-    public function cadastrar(Conta $c) {
+    public function cadastrar(Conta $c)
+    {
         try {
             $stmt = $this->con->prepare(
                 "INSERT INTO conta (tipo, descricao, valor, vencimento)
@@ -58,7 +61,8 @@ class ContaDAO extends DAO {
      *    $busca : texto procurado
      *    $campo : em qual campo procurar (vazio = em todos)
      * ------------------------------------------------------------------- */
-    public function listar($tipo, $status, $busca = "", $campo = "") {
+    public function listar($tipo, $status, $busca = "", $campo = "")
+    {
         try {
             $sql = "SELECT * FROM conta WHERE 1 = 1";
             if ($tipo != "") {
@@ -96,7 +100,8 @@ class ContaDAO extends DAO {
         }
     }
 
-    public function exibir($id) {
+    public function exibir($id)
+    {
         try {
             $stmt = $this->con->prepare("SELECT * FROM conta WHERE id = :id");
             $stmt->bindValue(":id", $id);
@@ -114,7 +119,8 @@ class ContaDAO extends DAO {
 
     // Registra o pagamento (ou recebimento) no dia informado.
     // Devolve null se deu certo, ou a mensagem de erro.
-    public function pagar(Conta $c, $dataPagamento) {
+    public function pagar(Conta $c, $dataPagamento)
+    {
         if ($c->getStatus() != "Aberta") {
             return "Esta conta já foi paga.";
         }
@@ -147,7 +153,8 @@ class ContaDAO extends DAO {
      *  foram pagas/recebidas nele. As contas sem vencimento ainda em
      *  aberto também entram, porque podem ser pagas a qualquer momento.
      * ------------------------------------------------------------------- */
-    public function relatorio($de, $ate) {
+    public function relatorio($de, $ate)
+    {
         try {
             $stmt = $this->con->prepare(
                 "SELECT * FROM conta
@@ -173,7 +180,8 @@ class ContaDAO extends DAO {
         }
     }
 
-    private function montar($linha) {
+    private function montar($linha)
+    {
         $c = new Conta();
         $c->setId($linha["id"]);
         $c->setTipo($linha["tipo"]);

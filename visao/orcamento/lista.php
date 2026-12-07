@@ -19,11 +19,12 @@ if (!isset($busca)) {
 
     <form class="busca" method="get" action="orcamento.php">
         <input type="hidden" name="fun" value="listar">
-        <?php $camposBusca = OrcamentoDAO::camposBusca(); require __DIR__ . "/../layout/campoBusca.php"; ?>
+        <?php $camposBusca = OrcamentoDAO::camposBusca();
+        require __DIR__ . "/../layout/campoBusca.php"; ?>
         <input type="text" name="busca" value="<?php echo texto($busca); ?>" placeholder="Digite o que procura">
         <button class="botao" type="submit">Buscar</button>
         <?php if ($busca != ""): ?>
-            <a href="orcamento.php?fun=listar">Limpar</a>
+            <a class="botao" href="orcamento.php?fun=listar">Limpar</a>
         <?php endif; ?>
     </form>
 
