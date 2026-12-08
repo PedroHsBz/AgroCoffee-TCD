@@ -12,9 +12,9 @@
     --laranjaForteHover: #9a4900;
     --bege: #fbf7f0;
     --fundo: #f6f8f6;
-    --borda: #a7e0be;
+    --borda: #c9dcd0;
     --vermelho: #b3261e;
-    --fundoVermelho: #fbe9e7;
+    --fundoVermelho: #fad3cf;
     --fundoVerde: #e3f2e9;
     --amarelo: #8a6100;
     --fundoAmarelo: #fff4d6;
@@ -416,7 +416,7 @@ header.rolou {
 .tabela th,
 .tabela td {
     border-bottom: 1px solid var(--borda);
-    padding: 14px 18px;
+    padding: 14px 15px;
     text-align: left;
     vertical-align: middle;
 }
@@ -472,11 +472,13 @@ header.rolou {
 
 .tabela td:last-child a:not(.botao),
 .tabela td:last-child .acaoLink {
-    display: inline-flex; /* inline-flex: botão pequeno em linha, com o texto centralizado na altura */
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 100px;
     min-height: 36px;
     padding: 6px 16px;
-    border: 1.5px solid var(--verde);
+    border: 2px solid var(--verde);
     border-radius: 999px;
     color: var(--verde);
     font-size: 14px;
@@ -497,6 +499,7 @@ header.rolou {
 }
 
 .tabela td:last-child .acaoPerigo {
+    width: 100px;
     border-color: var(--vermelho);
     color: var(--vermelho);
 }
@@ -513,6 +516,7 @@ header.rolou {
 .status {
     display: inline-flex; /* inline-flex: selo em linha, com a bolinha e o texto alinhados no centro */
     align-items: center;
+    justify-content: center;
     gap: 6px;
     padding: 4px 12px;
     border-radius: 999px;
@@ -530,16 +534,19 @@ header.rolou {
 }
 
 .verde {
+    width: 100px;
     background: var(--fundoVerde);
     color: var(--verdeEscuro);
 }
 
 .vermelho {
+    width: 100px;
     background: var(--fundoVermelho);
     color: var(--vermelho);
 }
 
 .amarelo {
+    width: 150px;    
     background: var(--fundoAmarelo);
     color: var(--amarelo);
 }
@@ -1477,17 +1484,18 @@ section:not(.hero) > h2::after {
 .resumo {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 50px;
-    margin: 30px 30px;
+    gap: 51.9px;
+    margin: 30px 0px;
 }
 
 .caixaResumo {
-    padding: 18px;
+    padding: 10px;
     width: 250px;
     border: 1px solid var(--borda);
     border-radius: 14px;
     background: white;
     box-shadow: var(--sombra);
+    overflow-wrap: anywhere;
     transition: transform .3s var(--curva), box-shadow .3s;
 }
 
@@ -1709,6 +1717,7 @@ section:not(.hero) > h2::after {
         background: transparent;
         white-space: normal;
         min-width: 0;
+        overflow-wrap: anywhere; /* anywhere: e-mail comprido quebra em vez de invadir a coluna do lado */
     }
 
     .tabela.cartoes tr td:first-child,
@@ -1766,6 +1775,59 @@ section:not(.hero) > h2::after {
         border: 1px solid #000; 
         box-shadow: none; 
         width: 250px;
+    }
+
+    .tabela.cartoes {
+        overflow: visible;
+        background: none;
+        border: none;
+        box-shadow: none;
+    }
+
+    .tabela.cartoes > tbody {
+        display: block; /* block: no celular as linhas deixam de ser tabela para virar cartões */
+    }
+
+    .tabela.cartoes tr:first-child {
+        display: none; /* none: esconde a linha de títulos; cada célula mostra o seu rótulo */
+    }
+
+
+    .tabela.cartoes tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 12px;
+        padding: 6px 0;
+        background: white;
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+        box-shadow: var(--sombra);
+    }
+
+    .tabela.cartoes tr td {
+        display: block; /* block: cada célula vira um item do cartão */
+        padding: 8px 16px;
+        border-bottom: none;
+        background: transparent;
+        white-space: normal;
+        min-width: 0;
+        overflow-wrap: anywhere; /* anywhere: e-mail comprido quebra em vez de invadir a coluna do lado */
+    }
+
+    .tabela.cartoes tr td:first-child,
+    .tabela.cartoes tr td:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .tabela.cartoes td[data-label]:not([data-label=""])::before {
+        content: attr(data-label);
+        display: block; /* block: o nome da coluna fica numa linha, acima do valor */
+        margin-bottom: 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: var(--verde);
     }
     
     header,

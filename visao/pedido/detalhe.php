@@ -83,6 +83,7 @@ $whatsapp = "https://wa.me/" . $telefone . "?text=" . urlencode($texto);
 
             <form class="formulario" method="post" action="pedido.php?fun=exibir&id=<?php echo $pedido->getId(); ?>">
                 <h3>Cancelar</h3>
+                <p>Inserir o motivo do cancelamento.</p>
                 <label>Motivo</label>
                 <input type="text" name="motivo" required>
                 <button class="botao botaoPerigo" type="submit" name="cancelar">Cancelar pedido</button>

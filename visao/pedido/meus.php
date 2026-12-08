@@ -11,7 +11,7 @@
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
     <?php if (count($lista) == 0): ?>
-        <p>Você ainda não fez nenhum pedido. <a href="produto.php?fun=listar">Ver catálogo</a></p>
+        <p>Você ainda não fez nenhum pedido. <a class="botao" href="produto.php?fun=listar">Ver catálogo</a></p>
     <?php else: ?>
         <table class="tabela">
             <tr>
