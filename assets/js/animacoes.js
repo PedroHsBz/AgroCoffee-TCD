@@ -143,3 +143,76 @@ $(function () {
 
     moverSemAnimacao();
 });
+
+/* ===== Máscara de CPF/CNPJ =====
+   Segue o tipo escolhido no <select> do mesmo formulário:
+   Física = 000.000.000-00 e Jurídica = 00.000.000/0000-00.
+   Assim o documento chega sempre no formato guardado no banco. */
+var CAMPOS_DOCUMENTO = 'input[name="cpf_cnpj"], input[name="novo_cpf_cnpj"], input[name="cnpj"]';
+var CAMPOS_TIPO      = 'select[name="tipo"], select[name="novo_tipo"]';
+
+function mascararDocumento($campo) {
+    // o campo "cnpj" (fornecedor) é sempre CNPJ; os outros seguem o tipo escolhido
+    var cnpj = $campo.attr("name") === "cnpj" || $campo.closest("form").find(CAMPOS_TIPO).val() === "Jurídica";
+    var n = $campo.val().replace(/\D/g, "").slice(0, cnpj ? 14 : 11);
+
+    if (cnpj) {
+        n = n.replace(/^(\d{2})(\d)/, "$1.$2")
+             .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+             .replace(/\.(\d{3})(\d)/, ".$1/$2")
+             .replace(/(\d{4})(\d)/, "$1-$2");
+    } else {
+        n = n.replace(/(\d{3})(\d)/, "$1.$2")
+             .replace(/(\d{3})(\d)/, "$1.$2")
+             .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    }
+
+    $campo.val(n)
+          .attr("maxlength", cnpj ? 18 : 14)
+          .attr("inputmode", "numeric")
+          .attr("placeholder", cnpj ? "00.000.000/0000-00" : "000.000.000-00");
+}
+
+$(document).on("input", CAMPOS_DOCUMENTO, function () {
+    mascararDocumento($(this));
+});
+
+// Trocou Física/Jurídica: refaz a máscara do campo do mesmo formulário
+$(document).on("change", CAMPOS_TIPO, function () {
+    $(this).closest("form").find(CAMPOS_DOCUMENTO).each(function () {
+        mascararDocumento($(this));
+    });
+});
+
+$(function () {
+    $(CAMPOS_DOCUMENTO).each(function () {
+        mascararDocumento($(this));
+    });
+});
+
+/* ===== Máscara de telefone =====
+   Fixo (10 números) = (34) 3851-2200 e celular (11 números) = (34) 99999-0000. */
+var CAMPOS_TELEFONE = 'input[name="telefone"], input[name="novo_telefone"]';
+
+function mascararTelefone($campo) {
+    var numeros = $campo.val().replace(/\D/g, "").slice(0, 11);
+    var n = numeros.replace(/^(\d{2})(\d)/, "($1) $2");
+
+    if (numeros.length === 11) {   // celular completo: o traço fica depois do 5º número
+        n = n.replace(/(\d{5})(\d{4})$/, "$1-$2");
+    } else {
+        n = n.replace(/(\d{4})(\d{1,4})$/, "$1-$2");
+    }
+
+    $campo.val(n).attr("maxlength", 15).attr("inputmode", "tel");
+}
+
+$(document).on("input", CAMPOS_TELEFONE, function () {
+    mascararTelefone($(this));
+});
+
+$(function () {
+    $(CAMPOS_TELEFONE).each(function () {
+        mascararTelefone($(this));
+    });
+});

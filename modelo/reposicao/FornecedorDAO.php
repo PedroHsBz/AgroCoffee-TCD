@@ -48,6 +48,28 @@ class FornecedorDAO extends DAO
         }
     }
 
+    // Devolve null se excluiu, ou a frase do motivo para o controlador mostrar.
+    public function excluir(Fornecedor $f)
+    {
+        try {
+            $stmt = $this->con->prepare("SELECT COUNT(*) AS total FROM orcamento WHERE fornecedor_id = :id");
+            $stmt->bindValue(":id", $f->getId());
+            $stmt->execute();
+            $linha = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($linha["total"] > 0) {
+                return "Este fornecedor já tem orçamentos e não pode ser excluído. Para não usá-lo mais, altere a situação para inativo.";
+            }
+
+            $stmt = $this->con->prepare("DELETE FROM fornecedor WHERE id = :id");
+            $stmt->bindValue(":id", $f->getId());
+            $stmt->execute();
+            return null;
+        } catch (PDOException $ex) {
+            return $this->mensagemErro("excluir fornecedor", $ex);
+        }
+    }
+
     // $somenteAtivos = true para o <select> do orçamento
     // Campos que podem ser escolhidos no "Buscar em" (ver modelo/Busca.php)
     public static function camposBusca()

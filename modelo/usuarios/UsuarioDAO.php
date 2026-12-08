@@ -8,6 +8,7 @@
  * ========================================================================== */
 
 require_once __DIR__ . "/../DAO.php";
+require_once __DIR__ . "/../Busca.php";
 require_once __DIR__ . "/Usuario.php";
 
 class UsuarioDAO extends DAO
@@ -93,10 +94,31 @@ class UsuarioDAO extends DAO
         }
     }
 
-    public function listar()
+    // Campos da caixa "Buscar em": chave => (rótulo, coluna)
+    public static function camposBusca()
+    {
+        return array(
+            "nome"   => array("Nome",   "nome"),
+            "email"  => array("E-mail", "email"),
+            "perfil" => array("Perfil", "perfil"),
+        );
+    }
+
+    // $busca: texto procurado (vazio = todos)
+    public function listar($busca = "", $campo = "")
     {
         try {
-            $stmt  = $this->con->query("SELECT * FROM usuario ORDER BY perfil, nome");
+            if ($busca == "") {
+                $stmt = $this->con->query("SELECT * FROM usuario ORDER BY perfil, nome");
+            } else {
+                $stmt = $this->con->prepare(
+                    "SELECT * FROM usuario
+                      WHERE " . sqlBusca(self::camposBusca(), $campo) . "
+                      ORDER BY perfil, nome"
+                );
+                $stmt->bindValue(":busca", "%" . $busca . "%");
+                $stmt->execute();
+            }
             $lista = array();
             while ($linha = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $lista[] = $this->montar($linha);

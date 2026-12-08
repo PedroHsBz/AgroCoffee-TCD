@@ -16,19 +16,49 @@ $whatsapp = "https://wa.me/" . $telefone . "?text=" . urlencode($texto);
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
     <table class="tabela">
-        <tr><th>Status</th><td><span class="status <?php echo corStatus($pedido->getStatus()); ?>"><?php echo $pedido->getStatus(); ?></span></td></tr>
-        <tr><th>Data</th><td><?php echo date("d/m/Y H:i", strtotime($pedido->getData())); ?></td></tr>
-        <tr><th>Origem</th><td><?php echo $pedido->getOrigem(); ?></td></tr>
+        <tr>
+            <th>Status</th>
+            <td><span class="status <?php echo corStatus($pedido->getStatus()); ?>"><?php echo $pedido->getStatus(); ?></span></td>
+        </tr>
+        <tr>
+            <th>Data</th>
+            <td><?php echo date("d/m/Y H:i", strtotime($pedido->getData())); ?></td>
+        </tr>
+        <tr>
+            <th>Origem</th>
+            <td><?php echo $pedido->getOrigem(); ?></td>
+        </tr>
         <?php if ($pedido->getEncomenda() == 1): ?>
-            <tr><th>Tipo</th><td><span class="status amarelo">Encomenda</span> pedido feito sem estoque</td></tr>
+            <tr>
+                <th>Tipo</th>
+                <td><span class="status amarelo">Encomenda</span> pedido feito sem estoque</td>
+            </tr>
         <?php endif; ?>
-        <tr><th>Cliente</th><td><?php echo texto($pedido->getClienteNome()); ?></td></tr>
-        <tr><th>Telefone</th><td><?php echo texto($pedido->getClienteTelefone()); ?></td></tr>
-        <tr><th>Produto</th><td><?php echo texto($pedido->getProdutoNome()); ?></td></tr>
-        <tr><th>Quantidade</th><td><?php echo $pedido->getQuantidade(); ?></td></tr>
-        <tr><th>Valor</th><td><?php echo dinheiro($pedido->getValor()); ?></td></tr>
+        <tr>
+            <th>Cliente</th>
+            <td><?php echo texto($pedido->getClienteNome()); ?></td>
+        </tr>
+        <tr>
+            <th>Telefone</th>
+            <td><?php echo texto($pedido->getClienteTelefone()); ?></td>
+        </tr>
+        <tr>
+            <th>Produto</th>
+            <td><?php echo texto($pedido->getProdutoNome()); ?></td>
+        </tr>
+        <tr>
+            <th>Quantidade</th>
+            <td><?php echo $pedido->getQuantidade(); ?></td>
+        </tr>
+        <tr>
+            <th>Valor</th>
+            <td><?php echo dinheiro($pedido->getValor()); ?></td>
+        </tr>
         <?php if ($pedido->getStatus() == "Cancelado"): ?>
-            <tr><th>Motivo</th><td><?php echo texto($pedido->getMotivoCancelamento()); ?></td></tr>
+            <tr>
+                <th>Motivo</th>
+                <td><?php echo texto($pedido->getMotivoCancelamento()); ?></td>
+            </tr>
         <?php endif; ?>
     </table>
 

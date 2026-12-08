@@ -43,8 +43,8 @@ class SalvarCliente {
         } else {
             $c->setTipo("Física");
         }
-        $c->setCpfCnpj(campo("cpf_cnpj"));
-        $c->setTelefone(campo("telefone"));
+        $c->setCpfCnpj(formatarDocumento(campo("cpf_cnpj")));
+        $c->setTelefone(formatarTelefone(campo("telefone")));
         $c->setEmail(campo("email"));
 
         if ($c->getNome() == "" || $c->getTelefone() == "") {

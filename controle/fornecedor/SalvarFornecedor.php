@@ -10,6 +10,7 @@
  * ========================================================================== */
 
 require_once __DIR__ . "/../../modelo/reposicao/FornecedorDAO.php";
+require_once __DIR__ . "/../Validacao.php";
 
 class SalvarFornecedor {
 
@@ -36,8 +37,8 @@ class SalvarFornecedor {
         $f = new Fornecedor();
         $f->setId(campo("id"));
         $f->setNome(campo("nome"));
-        $f->setCnpj(campo("cnpj"));
-        $f->setTelefone(campo("telefone"));
+        $f->setCnpj(formatarDocumento(campo("cnpj")));
+        $f->setTelefone(formatarTelefone(campo("telefone")));
         $f->setEmail(campo("email"));
         if (isset($_POST["ativo"])) {
             $f->setAtivo(1);
@@ -47,6 +48,8 @@ class SalvarFornecedor {
 
         if ($f->getNome() == "" || $f->getTelefone() == "") {
             $erro = "Informe o nome e o telefone.";
+        } elseif (!documentoValido("Jurídica", $f->getCnpj())) {   // opcional, mas se vier precisa de 14 números
+            $erro = "CNPJ inválido: o CNPJ precisa ter 14 números.";
         } elseif ($dao->cnpjEmUso($f->getCnpj(), (int) $f->getId())) {
             $erro = "Já existe um fornecedor com este CNPJ.";
         }

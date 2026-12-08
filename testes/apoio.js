@@ -53,10 +53,15 @@ async function ir(d, caminho) {
 }
 
 async function entrar(d, perfil) {
+    await entrarComo(d, USUARIOS[perfil], SENHA);
+}
+
+// Login com qualquer e-mail (usado pelos testes que criam um usuário novo)
+async function entrarComo(d, email, senha = SENHA) {
     await ir(d, "usuario.php?fun=logar");
-    await preencher(d, { email: USUARIOS[perfil], senha: SENHA });
+    await preencher(d, { email: email, senha: senha });
     await clicar(d, By.css('button[name="enviar"]'));
-    await d.wait(until.urlContains("fun=inicio"), 5000, "o login de " + perfil + " não abriu a página inicial");
+    await d.wait(until.urlContains("fun=inicio"), 5000, "o login de " + email + " não abriu a página inicial");
 }
 
 async function sair(d) {
@@ -135,6 +140,7 @@ async function foto(d, nome) {
 }
 
 module.exports = {
+    entrarComo, SENHA,
     BASE, By, until, assert,
     abrirNavegador, ir, entrar, sair, preencher, semValidacaoDoNavegador,
     clicar, enviar, mensagem, erro, textoDaPagina, linkNaLinha, foto,

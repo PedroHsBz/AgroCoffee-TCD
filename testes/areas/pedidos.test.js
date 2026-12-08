@@ -2,7 +2,7 @@
 // (o pedido de verdade é testado no fluxo-completo.test.js)
 const { describe, it, before, after } = require("node:test");
 const {
-    By, assert, abrirNavegador, ir, entrar, semValidacaoDoNavegador, clicar, enviar, erro, textoDaPagina,
+    By, assert, abrirNavegador, ir, entrar, preencher, semValidacaoDoNavegador, clicar, enviar, mensagem, erro, textoDaPagina,
 } = require("../apoio");
 
 describe("Pedidos", () => {
@@ -41,5 +41,24 @@ describe("Pedidos", () => {
     it("pedido que não existe mostra 'não encontrado'", async () => {
         await ir(d, "pedido.php?fun=exibir&id=999999");
         assert.match(await textoDaPagina(d), /não encontrado/);
+    });
+
+    it("registra um pedido de balcão e depois cancela com motivo", async () => {
+        await ir(d, "pedido.php?fun=novo");
+        const cliente = await d.findElement(By.xpath("//select[@name='cliente_id']/option[contains(., 'José da Fazenda')]")).getAttribute("value");
+        const produto = await d.findElement(By.xpath("//select[@name='produto_id']/option[@value!='']")).getAttribute("value");
+        await preencher(d, { origem: "Balcão", cliente_id: cliente, produto_id: produto, quantidade: 1 });
+        await enviar(d);
+        assert.match(await mensagem(d), /^(Pedido registrado.|Encomenda registrada.)/);
+
+        // A lista vem do mais novo para o mais antigo: o primeiro pedido do José é o que acabou de ser feito
+        await clicar(d, By.xpath("(//tr[td[contains(., 'José da Fazenda')]]//a[normalize-space()='Detalhes'])[1]"));
+        assert.match(await textoDaPagina(d), /Balcão/);
+        assert.match(await textoDaPagina(d), /Pendente/);
+
+        await preencher(d, { motivo: "Teste Selenium" });
+        await enviar(d, "cancelar");
+        assert.equal(await mensagem(d), "Pedido cancelado.");
+        assert.match(await textoDaPagina(d), /Cancelado/);
     });
 });

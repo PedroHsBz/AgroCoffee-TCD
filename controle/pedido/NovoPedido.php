@@ -32,7 +32,7 @@ class NovoPedido {
         $produto    = $produtoDAO->exibir(campo("produto_id"));
         $quantidade = (int) campo("quantidade");
         $novoNome   = campo("novo_nome");
-        $novoCpfCnpj = campo("novo_cpf_cnpj");
+        $novoCpfCnpj = formatarDocumento(campo("novo_cpf_cnpj"));
         $novoTipo = "Física";
         if (campo("novo_tipo") == "Jurídica") {
             $novoTipo = "Jurídica";
@@ -67,7 +67,7 @@ class NovoPedido {
             $c->setNome($novoNome);
             $c->setTipo($novoTipo);
             $c->setCpfCnpj($novoCpfCnpj);
-            $c->setTelefone(campo("novo_telefone"));
+            $c->setTelefone(formatarTelefone(campo("novo_telefone")));
             $c->setEmail("");
             $clienteId = $clienteDAO->cadastrar($c);
         }

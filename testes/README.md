@@ -49,7 +49,11 @@ Opções dos testes de interface: `$env:HEADLESS=1` roda sem abrir o Chrome e `$
 ## O que grava no banco
 
 1. Testes unitários: nada.
-2. `areas/`: produtos e clientes criam um registro de teste e o excluem no fim; as outras áreas só leem e validam.
+2. `areas/`:
+    1. produtos (com as entradas e saídas de estoque), clientes e fornecedores criam um registro de teste e o excluem no fim;
+    2. usuários e cadastro (Cadastre-se) criam um login de teste e o deixam **desativado** no fim, porque usuário não tem exclusão;
+    3. pedidos registra um pedido de balcão e o **cancela** no fim (ele fica no banco como Cancelado, sem mexer no estoque);
+    4. as outras áreas só leem e validam.
 3. `fluxo-completo.test.js` e o Selenium IDE: gravam pedidos, a conclusão e as contas a receber. Para voltar aos dados de exemplo, importe de novo o `banco/agrocoffee.sql`.
 
 O fluxo completo salva prints de cada passo em `testes/prints/`.

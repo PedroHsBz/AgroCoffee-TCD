@@ -26,7 +26,7 @@ class CadastrarUsuario {
         $usuarioDAO = new UsuarioDAO();
         $clienteDAO = new ClienteDAO();
 
-        $cpfCnpj   = campo("cpf_cnpj");
+        $cpfCnpj   = formatarDocumento(campo("cpf_cnpj"));
         $tipo = "Física";
         if (campo("tipo") == "Jurídica") {
             $tipo = "Jurídica";
@@ -66,7 +66,7 @@ class CadastrarUsuario {
             $c->setNome(campo("nome"));
             $c->setTipo($tipo);
             $c->setCpfCnpj($cpfCnpj);
-            $c->setTelefone(campo("telefone"));
+            $c->setTelefone(formatarTelefone(campo("telefone")));
             $c->setEmail(campo("email"));
             $c->setUsuarioId($usuarioId);
             $clienteDAO->cadastrar($c);

@@ -30,6 +30,6 @@
 
 ## Resultado obtido
 
-**Situação:** (Passou ou Falhou)  
-**Data:**
-**Observação:**
+**Situação:** Passou
+**Data:** 06/12/2026 
+**Observação:** 

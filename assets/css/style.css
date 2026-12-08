@@ -561,6 +561,32 @@ header.rolou {
     margin-right: auto;
 }
 
+.formulario.centralizado {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Chamada em destaque: texto e um botão (estoque e usuários) */
+.chamada {
+    display: flex; /* flex: texto à esquerda e botão à direita na mesma linha */
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: left;
+    gap: 12px;
+    max-width: 640px;
+    margin: 20px 0 28px;
+    padding: 18px 24px;
+    border-left: 6px solid var(--laranja);
+    border-radius: 14px;
+    background: var(--fundoVerde);
+}
+
+.chamada p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
 .formulario label {
     display: block; /* block: cada rótulo fica numa linha, acima do seu campo */
     margin: 14px 0 6px;
@@ -923,7 +949,7 @@ section h2 {
 section:not(.hero) > h2::after {
     content: "";
     display: block; /* block: a linha laranja vira um bloco próprio, embaixo do título */
-    width: 64px;
+    width: 100px;
     height: 4px;
     margin: 14px auto 0;
     border-radius: 4px;
@@ -1033,9 +1059,8 @@ section:not(.hero) > h2::after {
 #contato {
     margin: 80px auto 0;
     padding: 20px 20px 70px;
-    max-width: 900px;
-    background: linear-gradient(135deg, var(--fundoVerde), var(--bege));
-    border-radius: 28px;
+    max-width: 1120px;
+    border-radius: 20px;
 }
 
 #contato p {
@@ -1406,7 +1431,8 @@ section:not(.hero) > h2::after {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 16px;
+    justify-content: center;
+    gap: 100px;
     margin: 0 0 22px;
     padding: 18px 20px;
     background: var(--fundo);
@@ -1721,10 +1747,27 @@ section:not(.hero) > h2::after {
 /* ===== Impressão ===== */
 
 @media print {
-    body {
-        padding-top: 0;
+
+    body { 
+        font-size: 11pt; color: #000; 
     }
 
+    .tabela th {
+         background: #ddd; 
+    }
+    
+    .resumo {
+        grid-template-rows: repeat(2, minmax(350p, 1fr));
+        gap: 50px;
+        margin: 10px 10px;
+    }
+
+    .caixaResumo { 
+        border: 1px solid #000; 
+        box-shadow: none; 
+        width: 250px;
+    }
+    
     header,
     footer,
     .whats,

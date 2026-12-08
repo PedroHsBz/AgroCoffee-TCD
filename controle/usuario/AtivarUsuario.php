@@ -37,6 +37,7 @@ class AtivarUsuario {
             }
         }
 
+        $busca = "";
         $lista = $dao->listar();
         require __DIR__ . "/../../visao/usuario/lista.php";
     }

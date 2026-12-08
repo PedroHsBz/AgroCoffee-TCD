@@ -5,6 +5,7 @@
  *
  *      fornecedor.php?fun=listar   -> ListarFornecedor
  *      fornecedor.php?fun=salvar   -> SalvarFornecedor (novo / alterar)
+ *      fornecedor.php?fun=excluir&id=1  -> ExcluirFornecedor
  * ========================================================================== */
 
 session_start();
@@ -18,6 +19,7 @@ if (isset($_GET["fun"])) {
 // Título da aba do navegador (WCAG 2.4.2)
 $titulos = array(
     "salvar" => "Cadastro de fornecedor",
+    "excluir" => "Excluir fornecedor",
     "listar" => "Fornecedores",
 );
 $tituloPagina = "Fornecedores";
@@ -32,6 +34,11 @@ switch ($fun) {
     case "salvar":
         require_once __DIR__ . "/controle/fornecedor/SalvarFornecedor.php";
         new SalvarFornecedor();
+        break;
+
+    case "excluir":
+        require_once __DIR__ . "/controle/fornecedor/ExcluirFornecedor.php";
+        new ExcluirFornecedor();
         break;
 
     case "listar":

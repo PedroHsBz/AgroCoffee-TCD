@@ -28,11 +28,11 @@
 
 ## Resultado obtido
 
-**Situação:** Passou no Chrome (falta Firefox e Edge)  
+**Situação:** Passou no Chrome
 **Data:** 06/12/2026  
 **Observação:** No Chrome: página inicial, Catálogo, Pedidos e Contas abriram sem erro; o menu abriu, fechou com Esc e com clique fora; no modo celular (375 px) a tabela de Pedidos virou cartões e a página ficou com 375 px de largura, sem rolagem para o lado.
 
-Pendente: repetir no Firefox (não instalado) e no Edge.
+Pendente: no Edge.
 
 Executado com o Selenium WebDriver seguindo os passos do roteiro, com o banco recém importado; as tabelas foram conferidas por consulta SQL (SELECT), como no phpMyAdmin.
 

@@ -11,28 +11,31 @@
     <p class="destaque">Quantidade atual: <?php echo $produto->getEstoque(); ?></p>
     <?php require __DIR__ . "/../layout/mensagem.php"; ?>
 
-    <form class="formulario" method="post" action="produto.php?fun=estoque&id=<?php echo $produto->getId(); ?>">
-        <h3>Entrada ou saída manual</h3>
+    <!-- Formulário à esquerda e a chamada para o orçamento à direita -->
+    <div class="linhaTopo">
+        <form class="formulario" method="post" action="produto.php?fun=estoque&id=<?php echo $produto->getId(); ?>">
+            <h3>Entrada ou saída manual</h3>
 
-        <label>Tipo</label>
-        <select name="tipo">
-            <option>Entrada</option>
-            <option>Saída</option>
-        </select>
+            <label>Tipo</label>
+            <select name="tipo">
+                <option>Entrada</option>
+                <option>Saída</option>
+            </select>
 
-        <label>Quantidade</label>
-        <input type="number" name="quantidade" min="1" value="1" required>
+            <label>Quantidade</label>
+            <input type="number" name="quantidade" min="1" value="1" required>
 
-        <label>Motivo</label>
-        <input type="text" name="motivo" placeholder="Ex.: correção de inventário" required>
+            <label>Motivo</label>
+            <input type="text" name="motivo" placeholder="Ex.: correção de inventário" required>
 
-        <button class="botao" type="submit" name="enviar">Registrar</button>
-    </form>
+            <button class="botao" type="submit" name="enviar">Registrar</button>
+        </form>
 
-    <p>
-        Para comprar mais unidades com um fornecedor, use o
-        <a href="orcamento.php?fun=cadastrar&produto=<?php echo $produto->getId(); ?>">orçamento de reposição</a>.
-    </p>
+        <div class="chamada">
+            <p>Precisa comprar mais unidades com um fornecedor?</p>
+            <a class="botaoContorno" href="orcamento.php?fun=cadastrar&produto=<?php echo $produto->getId(); ?>">Fazer orçamento de reposição</a>
+        </div>
+    </div>
 
     <h3>Movimentações</h3>
     <table class="tabela">

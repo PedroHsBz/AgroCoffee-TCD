@@ -74,6 +74,7 @@ class SalvarUsuario {
             $status = "Usuário " . $u->getNome() . " alterado.";
         }
 
+        $busca = "";
         $lista = $dao->listar();
         require __DIR__ . "/../../visao/usuario/lista.php";
     }
