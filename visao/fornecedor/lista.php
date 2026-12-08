@@ -45,8 +45,8 @@
                     <?php endif; ?>
                 </td>
                 <td>
-                    <a href="fornecedor.php?fun=salvar&id=<?php echo $f->getId(); ?>">Alterar</a>
-                    <a class="acaoPerigo" href="fornecedor.php?fun=excluir&id=<?php echo $f->getId(); ?>">Excluir</a>
+                    <a class="acaoLink" href="fornecedor.php?fun=salvar&id=<?php echo $f->getId(); ?>">Alterar</a>
+                    <a class="acaoLink acaoPerigo" href="fornecedor.php?fun=excluir&id=<?php echo $f->getId(); ?>">Excluir</a>
                 </td>
             </tr>
         <?php endforeach; ?>

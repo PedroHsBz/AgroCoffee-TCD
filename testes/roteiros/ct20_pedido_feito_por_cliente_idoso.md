@@ -32,4 +32,4 @@
 
 **Situação:** Passou
 **Data:** 06/12/2026 
-**Observação:** 
+**Observação:** Observação: Teste feito com um cliente de 50 anos,usando o computador. Sem ajuda, a pessoa encontrou o John Deere 5075E pelo catagolo e enviou o pedido de 1 unidade passando por 4 telas (catálogo, produto, confirmação e Meus pedidos).

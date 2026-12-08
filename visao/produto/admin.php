@@ -46,7 +46,7 @@ if (!isset($busca)) {
                     <?php if ($p->getEstoque() == 0): ?>
                         <span class="status vermelho">0</span>
                     <?php else: ?>
-                        <?php echo $p->getEstoque(); ?>
+                        <span class="status verde"><?php echo $p->getEstoque(); ?></span>
                     <?php endif; ?>
                 </td>
                 <td><?php if ($p->getAtivo() == 1) {

@@ -182,7 +182,7 @@ header.rolou {
     padding: 12px 26px;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 999px;
+    border-radius: 10px;
     box-shadow: 0 6px 16px rgba(27, 67, 50, .25);
     transition: background .3s, transform .3s var(--curva), box-shadow .3s;
 }
@@ -210,7 +210,7 @@ header.rolou {
     flex-direction: column;
     gap: 2px;
     padding: 8px;
-    border-radius: 16px;
+    border-radius: 10px;
     background: linear-gradient(160deg, var(--verdeEscuro), var(--verde));
     box-shadow: var(--sombraForte);
 }
@@ -221,7 +221,7 @@ header.rolou {
     display: block; /* block: cada link ocupa a linha inteira do menu, o que aumenta a área de clique */
     color: white;
     text-decoration: none;
-    border-radius: 999px;
+    border-radius: 10px;
     padding: 11px 18px;
     transition: color .25s;
 }
@@ -243,7 +243,7 @@ header.rolou {
     left: 0;
     width: 0;
     height: 0;
-    border-radius: 999px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, .18);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);
     opacity: 0;
@@ -264,7 +264,7 @@ header.rolou {
     font-family: inherit;
     font-size: 16px;
     font-weight: 600;
-    border-radius: 999px;
+    border-radius: 10px;
     cursor: pointer;
     user-select: none;
     box-shadow: 0 6px 16px rgba(27, 67, 50, .25);
@@ -344,11 +344,11 @@ header.rolou {
     background: var(--laranjaForte);
     color: white;
     border: none;
-    border-radius: 999px;
+    border-radius: 10px;
     min-height: 44px;
     padding: 12px 24px;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: bold;
     font-family: inherit;
     text-decoration: none;
     cursor: pointer;
@@ -479,10 +479,10 @@ header.rolou {
     min-height: 36px;
     padding: 6px 16px;
     border: 2px solid var(--verde);
-    border-radius: 999px;
+    border-radius: 10px;
     color: var(--verde);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: bold;
     text-decoration: none;
     white-space: nowrap;
     transition: background .2s, color .2s;
@@ -498,13 +498,16 @@ header.rolou {
     margin-left: 6px;
 }
 
-.tabela td:last-child .acaoPerigo {
+/* a.acaoPerigo: mesmo peso do "a:not(.botao)" acima e vem depois, então o vermelho vence nos links (Excluir) */
+.tabela td:last-child .acaoPerigo,
+.tabela td:last-child a.acaoPerigo {
     width: 100px;
     border-color: var(--vermelho);
     color: var(--vermelho);
 }
 
-.tabela td:last-child .acaoPerigo:hover {
+.tabela td:last-child .acaoPerigo:hover,
+.tabela td:last-child a.acaoPerigo:hover {
     background: var(--vermelho);
     color: white;
 }
@@ -519,9 +522,9 @@ header.rolou {
     justify-content: center;
     gap: 6px;
     padding: 4px 12px;
-    border-radius: 999px;
+    border-radius: 10px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: bold;
     white-space: nowrap;
 }
 
@@ -529,18 +532,18 @@ header.rolou {
     content: "";
     width: 7px;
     height: 7px;
-    border-radius: 50%;
+    border-radius: 10px;
     background: currentColor;
 }
 
 .verde {
-    width: 100px;
+    width: 150px;
     background: var(--fundoVerde);
     color: var(--verdeEscuro);
 }
 
 .vermelho {
-    width: 100px;
+    width: 150px;
     background: var(--fundoVermelho);
     color: var(--vermelho);
 }
@@ -665,7 +668,7 @@ header.rolou {
     flex: 1;
     padding: 11px 16px;
     border: 1.5px solid var(--borda);
-    border-radius: 999px;
+    border-radius: 10px;
     font-family: inherit;
     font-size: 15px;
     transition: border-color .25s, box-shadow .25s;
@@ -675,7 +678,7 @@ header.rolou {
 .busca select {
     padding: 10px 12px;
     border: 1.5px solid var(--borda);
-    border-radius: 999px;
+    border-radius: 10px;
     font-family: inherit;
     font-size: 15px;
     color: var(--verdeEscuro);
@@ -695,7 +698,7 @@ header.rolou {
     display: inline-block; /* inline-block: pílula em linha que aceita padding */
     padding: 8px 16px;
     border: 1.5px solid var(--verde);
-    border-radius: 999px;
+    border-radius: 10px;
     text-decoration: none;
     font-weight: 600;
     transition: background .25s, color .25s, transform .25s;
@@ -740,7 +743,7 @@ header.rolou {
     min-height: 44px;
     padding: 10px 22px;
     border: 1.5px solid var(--verde);
-    border-radius: 999px;
+    border-radius: 10px;
     color: var(--verde);
     font-weight: 600;
     text-decoration: none;
@@ -758,11 +761,11 @@ a.linkVoltar {
     gap: 8px;
     min-height: 44px;
     padding: 8px 20px 8px 14px;
-    border-radius: 999px;
+    border-radius: 10px;
     background: var(--fundoVerde);
     color: var(--verdeEscuro);
     font-size: 15px;
-    font-weight: 600;
+    font-weight: bold;
     text-decoration: none;
     transition: background .25s, color .25s;
 }
@@ -870,7 +873,7 @@ a.linkVoltar:hover::before {
     place-items: center;
     width: 22px;
     height: 22px;
-    border-radius: 50%;
+    border-radius: 25px;
     background: var(--verdeClaro);
     color: white;
     font-size: 13px;
@@ -885,7 +888,7 @@ a.linkVoltar:hover::before {
     text-transform: uppercase;
     color: var(--laranjaForte);
     padding: 6px 14px;
-    border-radius: 999px;
+    border-radius: 10px;
     margin: 0;
 }
 
@@ -1306,7 +1309,7 @@ section:not(.hero) > h2::after {
     place-items: center;
     width: 60px;
     height: 60px;
-    border-radius: 14px;
+    border-radius: 10px;
     background: var(--fundoVerde);
     color: var(--verde);
     transition: background .35s, color .35s;
@@ -1444,7 +1447,7 @@ section:not(.hero) > h2::after {
     padding: 18px 20px;
     background: var(--fundo);
     border: 1px solid var(--borda);
-    border-radius: 16px;
+    border-radius: 10px;
 }
 
 .campoData {
@@ -1463,7 +1466,7 @@ section:not(.hero) > h2::after {
     min-height: 44px;
     padding: 8px 14px;
     border: 1.5px solid var(--borda);
-    border-radius: 12px;
+    border-radius: 10px;
     background: white;
     color: var(--verdeEscuro);
     font-family: inherit;
@@ -1483,16 +1486,15 @@ section:not(.hero) > h2::after {
 
 .resumo {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 51.9px;
+    grid-template-columns: repeat(3, 1fr); /* 3 por linha: os 6 totais ficam em 3 e 3 */
+    gap: 20px;
     margin: 30px 0px;
 }
 
 .caixaResumo {
     padding: 10px;
-    width: 250px;
     border: 1px solid var(--borda);
-    border-radius: 14px;
+    border-radius: 10px;
     background: white;
     box-shadow: var(--sombra);
     overflow-wrap: anywhere;
@@ -1683,6 +1685,11 @@ section:not(.hero) > h2::after {
 }
 
 @media (max-width: 640px) {
+    .resumo {
+        grid-template-columns: 1fr; /* 1fr: no celular os totais ficam um embaixo do outro */
+        gap: 12px;
+    }
+
     .tabela.cartoes {
         overflow: visible;
         background: none;
@@ -1766,9 +1773,10 @@ section:not(.hero) > h2::after {
     }
     
     .resumo {
-        grid-template-rows: repeat(2, minmax(350p, 1fr));
-        gap: 50px;
-        margin: 10px 10px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 2 por linha: os 6 totais ficam em 2 e 3 */
+        gap: 20px;
+        margin: 30px 0px;
     }
 
     .caixaResumo { 
@@ -1790,6 +1798,9 @@ section:not(.hero) > h2::after {
 
     .tabela.cartoes tr:first-child {
         display: none; /* none: esconde a linha de títulos; cada célula mostra o seu rótulo */
+    }
+    .tabela.cartoes tr:nth-child(3) {
+        margin-top: 100px; /* 3º tr: o 1º (títulos) está escondido, então este é o primeiro cartão */
     }
 
 
