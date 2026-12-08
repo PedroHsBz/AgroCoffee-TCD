@@ -2,3 +2,5 @@ node_modules/
 prints/
 phpunit.phar
 .phpunit.cache/
+jmeter/resultado.jtl
+jmeter/relatorio/
